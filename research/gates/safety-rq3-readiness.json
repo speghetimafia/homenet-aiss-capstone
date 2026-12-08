@@ -1,0 +1,367 @@
+{
+  "record_id": "RQ3-SAFETY-GATE-00",
+  "record_kind": "safety_rq3_readiness_gate",
+  "schema_version": "1.0.0",
+  "record_version": 7,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed_frozen",
+  "engineering_acceptance_status": "passed",
+  "research_gate_status": "approved",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [
+      "GSD-PHASE0-VALIDATORS-PASS",
+      "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+    ],
+    "research_gate": [
+      "HUMAN-PHASE0-APPROVAL-20260815",
+      "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+    ],
+    "hypothesis": []
+  },
+  "gate_ref": "RQ3-SAFETY-GATE-00",
+  "created_by_plan": "00-05",
+  "created_date": "2026-08-15",
+  "scope": "Task 3 updates the pending safety/RQ3 gate with an evidence-based proposed RQ3 deferral. Safety approval, RQ3 gate approval, implementation readiness, hypothesis support, and publication evidence remain unapproved.",
+  "safety_gate_status": "approved",
+  "rq3_gate_status": "approved",
+  "rq3_status": "deferred",
+  "adaptation_contract_status": "inactive_deferred",
+  "proposed_disposition": "deferred",
+  "readiness_status": "approved",
+  "decision_authority": "Human safety/scientific reviewer during Plan 00-06 approval gate",
+  "status_separation_rule": "Engineering acceptance must not imply safety approval, research-gate approval, hypothesis support, scientific validation, publication evidence, or paper claim validation.",
+  "tracer": {
+    "safety_trace_id": "SAFETY-TRACE-PASSIVE-BRIDGE-RQ3-001",
+    "topology_id": "TOP-PASSIVE-BRIDGE-001",
+    "malicious_evidence_id": "MAL-EVID-CTRL-REPLAY-001",
+    "confirmed_malicious_criteria_id": "CM-CONTROLLED-REPLAY-001",
+    "adaptation_barrier_id": "ADAPT-BARRIER-RQ3-001",
+    "deception_interface_id": "DECEPTION_EVIDENCE_PROVIDER_INTERFACE"
+  },
+  "coverage": {
+    "topology_boundary": "complete_for_plan_00_06_review_with_exact_values_unresolved",
+    "preferred_passive_capture": "complete_for_plan_00_06_review",
+    "active_capture_exception_process": "complete_for_plan_00_06_review",
+    "threat_model": "complete_for_plan_00_06_review",
+    "permitted_prohibited_testing": "complete_for_plan_00_06_review",
+    "action_semantics": "complete_for_plan_00_06_review",
+    "action_enforcement_separation": "complete_for_plan_00_06_review",
+    "ownership_target_validation": "complete_for_plan_00_06_review",
+    "ttl_rollback_verification": "complete_for_plan_00_06_review",
+    "safety_stop_conditions": "complete_for_plan_00_06_review",
+    "evidence_data_handling": "complete_for_plan_00_06_review",
+    "terminology_rules": "complete_for_plan_00_06_review",
+    "trusted_benign_adversarial_separation": "complete_for_plan_00_06_review",
+    "exception_experiment_path": "complete_for_plan_00_06_review_not_approved",
+    "deception_safety_boundary": "complete_for_plan_00_06_review",
+    "rq3_disposition": "deferred_proposed_for_plan_00_06_review"
+  },
+  "topology_classes": [
+    "TOP-PASSIVE-BRIDGE-001",
+    "TOP-SPAN-MIRROR-001"
+  ],
+  "artifact_hashes": [
+    {
+      "path": "research/safety/safety-validity-contract.md",
+      "sha256": "396cc9d378c9c9ec30cc577d3a1ccab76c2c1b6d1cbf417189be276f8920b154",
+      "status": "task2-proposed"
+    },
+    {
+      "path": "research/safety/terminology-glossary.json",
+      "sha256": "58cf5103e82962c412d2e31a3a90ad3032a609e3fb167c85fef9ed118b0dd99c",
+      "status": "task2-proposed"
+    },
+    {
+      "path": "research/adaptation/adaptation-contract.json",
+      "sha256": "0a53e1a80bcc412879eaee433ef026e51ef7d3d6fe72df423c915673c9cfcc9d",
+      "status": "task3-deferred-proposed"
+    },
+    {
+      "path": "research/adaptation/rq3-disposition.json",
+      "sha256": "7657dfc8c83a4c7a540d74689eb84874e0164ed7a1f97f811f97ef475aedf0f5",
+      "status": "task3-deferred-proposed"
+    }
+  ],
+  "safety_evidence_refs": [
+    "SAFETY-TRACE-PASSIVE-BRIDGE-RQ3-001",
+    "TOP-PASSIVE-BRIDGE-001",
+    "TOP-SPAN-MIRROR-001",
+    "BOUNDARY-ISOLATED-TESTBED-001",
+    "TERM-DETECTOR-AGREEMENT-001",
+    "TERM-NETWORK-ACTION-001",
+    "TERM-VULN-CONTEXT-001",
+    "TERM-DATA-ZONE-001",
+    "TERM-ENGINEERING-STATUS-001"
+  ],
+  "rq3_evidence_refs": [
+    "RQ3",
+    "H3",
+    "GAP-0005",
+    "MAL-EVID-CTRL-REPLAY-001",
+    "CM-CONTROLLED-REPLAY-001",
+    "ADAPT-BARRIER-RQ3-001",
+    "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+    "LEAK-IOT23-ADAPTATION",
+    "DEF-RQ3-HOLDOUT-001",
+    "DEF-RQ3-COMPONENT-001",
+    "DEF-RQ3-CONFIRMATION-001",
+    "DEF-RQ3-SCOPE-001"
+  ],
+  "d27_predicate_outcomes": [
+    {
+      "predicate_id": "D27-LITERATURE-UNRESOLVED-QUESTION",
+      "outcome": "partially_satisfied_bounded_residue_only",
+      "review_effect": "Supports possible future-work framing, but not a Phase 0 research-ready RQ3 contribution by itself."
+    },
+    {
+      "predicate_id": "D27-LEAKAGE-SAFE-REPRODUCIBLE-DESIGN",
+      "outcome": "not_satisfied_critical_blocker",
+      "review_effect": "No RQ3 adaptation experiment may proceed without resolving held-out target and leakage protections."
+    },
+    {
+      "predicate_id": "D27-CAPSTONE-SCOPE-FEASIBILITY",
+      "outcome": "not_satisfied",
+      "review_effect": "End-to-end RQ3 would over-expand Phase 0 and downstream implementation scope relative to the stronger RQ1/RQ2 foundation."
+    },
+    {
+      "predicate_id": "D27-REPRODUCIBILITY-FEASIBILITY",
+      "outcome": "partially_satisfied_but_blocked",
+      "review_effect": "Evidence-ledger structures are present, but RQ3-specific reproducible dataset/split/component/config choices are not locked."
+    },
+    {
+      "predicate_id": "D27-SAFETY-FEASIBILITY",
+      "outcome": "satisfied_as_contract_pending_approval",
+      "review_effect": "Safety contract is reviewable, but reviewability is not safety approval and does not approve RQ3."
+    }
+  ],
+  "freeze_criteria": [
+    {
+      "id": "SAFETY-FREEZE-01",
+      "criterion": "Passive gateway/bridge and managed-switch SPAN/mirror topology classes are explicit with capture points, blind spots, caveats, prerequisites, provenance, and timing/ordering caveats.",
+      "ready": true,
+      "evidence_refs": [
+        "TOP-PASSIVE-BRIDGE-001",
+        "TOP-SPAN-MIRROR-001",
+        "SAFETY-TRACE-PASSIVE-BRIDGE-RQ3-001"
+      ],
+      "approval_semantics": "Ready for human safety review only; no runtime capture approval."
+    },
+    {
+      "id": "SAFETY-FREEZE-02",
+      "criterion": "Terminology rules distinguish detector consensus from calibrated-confidence overclaims, BLOCK/CONTAIN from VLAN-isolation overclaims, and OUI context from exact vulnerability attribution overclaims.",
+      "ready": true,
+      "evidence_refs": [
+        "TERM-DETECTOR-AGREEMENT-001",
+        "TERM-NETWORK-ACTION-001",
+        "TERM-VULN-CONTEXT-001"
+      ],
+      "approval_semantics": "Terminology contract only; no scientific result or action implementation."
+    },
+    {
+      "id": "SAFETY-FREEZE-03",
+      "criterion": "Trusted-benign, confirmed-malicious/adversarial, held-out evaluation, and unknown/ambiguous data zones are distinct.",
+      "ready": true,
+      "evidence_refs": [
+        "TERM-DATA-ZONE-001",
+        "adaptation-contract-00.data_zones"
+      ],
+      "approval_semantics": "Data-zone boundary only; no exception experiment approved."
+    },
+    {
+      "id": "SAFETY-FREEZE-04",
+      "criterion": "Isolated-testbed boundary, management plane, observation/data plane, attacker/replay plane, optional deception plane, egress rules, evidence export, and emergency disable requirements are explicit.",
+      "ready": true,
+      "evidence_refs": [
+        "BOUNDARY-ISOLATED-TESTBED-001"
+      ],
+      "approval_semantics": "Boundary fields are ready for review; exact IPs/interfaces/subnets remain unresolved."
+    },
+    {
+      "id": "SAFETY-FREEZE-05",
+      "criterion": "Active-capture exceptions are non-default and require explicit scientific reason, safety approval, containment, validity impact, rollback, evidence annotation, and separate experiment designation.",
+      "ready": true,
+      "evidence_refs": [
+        "UR-SAFETY-ARP-EXCEPTION-001"
+      ],
+      "approval_semantics": "Exception process exists; no exception is approved."
+    },
+    {
+      "id": "SAFETY-FREEZE-06",
+      "criterion": "Permitted, conditionally permitted, and prohibited testing categories are complete.",
+      "ready": true,
+      "approval_semantics": "Safety taxonomy only; no active test is approved."
+    },
+    {
+      "id": "SAFETY-FREEZE-07",
+      "criterion": "MONITOR, RATE_LIMIT, BLOCK_CONTAIN, and REDIRECT semantics are complete and separate policy action from enforcement implementation.",
+      "ready": true,
+      "evidence_refs": [
+        "TERM-NETWORK-ACTION-001"
+      ],
+      "approval_semantics": "Action semantics only; no enforcement implementation."
+    },
+    {
+      "id": "SAFETY-FREEZE-08",
+      "criterion": "Ownership/target validation, TTL/expiry, verification, rollback, fail-safe, and safety stop-condition obligations are explicit.",
+      "ready": true,
+      "approval_semantics": "Obligations ready for review; exact runtime mechanisms remain unresolved."
+    },
+    {
+      "id": "SAFETY-FREEZE-09",
+      "criterion": "Evidence/data handling covers packet/flow evidence, attack logs, deception events, synthetic credentials, sensitive traffic, large artifacts, and redaction provenance.",
+      "ready": true,
+      "approval_semantics": "Handling rules only; no publication-grade evidence exists."
+    },
+    {
+      "id": "SAFETY-FREEZE-10",
+      "criterion": "Deception safety boundary and replaceable provider interface are explicit without locking Cowrie.",
+      "ready": true,
+      "evidence_refs": [
+        "DECEPTION_EVIDENCE_PROVIDER_INTERFACE"
+      ],
+      "approval_semantics": "Interface boundary only; no deception service implementation approved."
+    },
+    {
+      "id": "RQ3-FREEZE-01",
+      "criterion": "One confirmed-malicious provenance route reaches the adaptation barrier without entering trusted-benign learning or performing adaptation.",
+      "ready": true,
+      "evidence_refs": [
+        "MAL-EVID-CTRL-REPLAY-001",
+        "CM-CONTROLLED-REPLAY-001",
+        "ADAPT-BARRIER-RQ3-001"
+      ],
+      "approval_semantics": "Tracer path only; RQ3 is proposed deferred."
+    },
+    {
+      "id": "RQ3-FREEZE-02",
+      "criterion": "RQ3 remains provisional and both safety/RQ3 gates remain pending.",
+      "ready": true,
+      "approval_semantics": "Status separation only; no Phase 0 gate approval."
+    },
+    {
+      "id": "RQ3-FREEZE-03",
+      "criterion": "Plan 00-05 records exactly one proposed RQ3 disposition for Plan 00-06 human approval.",
+      "ready": true,
+      "evidence_refs": [
+        "rq3-disposition-00.proposed_disposition",
+        "adaptation-contract-00.deferral_contract"
+      ],
+      "approval_semantics": "Proposed disposition only; Plan 00-06 must approve, reject, or revise."
+    }
+  ],
+  "unresolved_safety_blockers": [
+    {
+      "blocker_id": "UR-SAFETY-TOPOLOGY-APPROVAL-001",
+      "required_action": "Human safety reviewer must approve the exact isolated testbed topology before live capture, attack replay, or action enforcement."
+    },
+    {
+      "blocker_id": "UR-SAFETY-EXACT-TOPOLOGY-VALUES-001",
+      "required_action": "Approve exact interfaces, segments, subnets, switch/AP/router roles, management plane, permitted egress, and emergency disable path before runtime work."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ENFORCEMENT-IMPLEMENTATION-001",
+      "required_action": "Later implementation must define ownership/target validation, TTL/expiry, verification, rollback, and audit trail before any RATE_LIMIT, BLOCK_CONTAIN, or REDIRECT enforcement."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ARP-EXCEPTION-001",
+      "required_action": "Any ARP-spoofing exception requires separate rationale, validity impact, and approval; it is not the default path."
+    },
+    {
+      "blocker_id": "UR-SAFETY-DECEPTION-ISOLATION-001",
+      "required_action": "Any deception endpoint must later prove isolated capture, safe feature mapping, provenance, and approval before use."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ACTION-AUTHORIZATION-001",
+      "required_action": "Define future runtime human authorization requirements for active network actions before implementation."
+    }
+  ],
+  "unresolved_rq3_blockers": [
+    {
+      "blocker_id": "UR-RQ3-DISPOSITION-APPROVAL-001",
+      "required_action": "Plan 00-06 must approve, reject, or revise the proposed RQ3 deferral."
+    },
+    {
+      "blocker_id": "UR-RQ3-HOLDOUT-001",
+      "required_action": "If RQ3 is reopened or proposed to survive, resolve `UR-SPLIT-IOT23-RQ3-HOLDOUT-001` or equivalent held-out family/variant/scenario before adaptation evaluation."
+    },
+    {
+      "blocker_id": "UR-RQ3-ADAPTATION-COMPONENT-001",
+      "required_action": "If RQ3 is reopened or proposed to survive, define exactly which component may adapt before implementation."
+    },
+    {
+      "blocker_id": "UR-RQ3-BENIGN-DEGRADATION-001",
+      "required_action": "If RQ3 is reopened or proposed to survive, approve benign false-positive/false-containment degradation criteria before evaluation."
+    },
+    {
+      "blocker_id": "UR-RQ3-CONFIRMATION-APPROVAL-001",
+      "required_action": "If RQ3 is reopened or proposed to survive, approve deterministic confirmed-malicious criteria before any adversarial evidence is used for adaptation."
+    },
+    {
+      "blocker_id": "UR-RQ3-REOPEN-001",
+      "required_action": "Any rejection of the deferral proposal must identify a bounded resolution path for holdout design, adaptation component, confirmation, benign guard, comparators, and scope."
+    }
+  ],
+  "downstream_unlocks": {
+    "after_task_3": [
+      "Plan 00-05 closeout may proceed after verification and human review packet."
+    ],
+    "not_unlocked": [
+      "automatic Plan 00-06 execution",
+      "live network control",
+      "deception service implementation",
+      "detector training or retraining",
+      "adaptation implementation",
+      "publication-grade experiments",
+      "safety approval",
+      "RQ3 survival",
+      "hypothesis support",
+      "paper claim validation"
+    ]
+  },
+  "deferral_effects": {
+    "if_plan_00_06_approves_deferral": "Deception/adaptation research-ready implementation remains blocked; RQ3 becomes deferred or future work unless a later approved research change reopens it.",
+    "if_plan_00_06_rejects_deferral": "RQ3 must not proceed until all critical RQ3 blockers have bounded, documented resolutions and D-28 through D-36 are completed.",
+    "current_task3_effect": "Safety and RQ3 records are ready for Plan 00-06 review only; no active response, deception, or adaptation implementation is unlocked.",
+    "rq1_rq2_effect": "No effect on RQ1 or RQ2 experiment contracts, evaluation protocol, or proposed contribution path."
+  },
+  "plan_00_06_approval_requirements": [
+    "Approve, reject, or revise the proposed RQ3 deferral.",
+    "Confirm safety gate status separately from RQ3 disposition.",
+    "Confirm H3 remains not evaluated and no RQ3 paper claim is supported.",
+    "If deferral is rejected, require a complete D-28 through D-36 survival contract before any downstream implementation."
+  ],
+  "unresolved_blockers": [
+    {
+      "blocker_id": "UR-SAFETY-TOPOLOGY-APPROVAL-001",
+      "status": "satisfied_for_passive_controlled_edge_testbed",
+      "required_action": "Approved topology class PASSIVE_CONTROLLED_EDGE_TESTBED frozen."
+    },
+    {
+      "blocker_id": "UR-SAFETY-EXACT-TOPOLOGY-VALUES-001",
+      "status": "unresolved_procedure_frozen",
+      "required_action": "Exact interface names, IP ranges, and VLAN IDs are Phase 1 environment/configuration values and do not block Phase 0."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ENFORCEMENT-IMPLEMENTATION-001",
+      "status": "unresolved_procedure_frozen",
+      "required_action": "Enforcement mechanisms are Phase 1 implementation deliverables under frozen safety boundary."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ARP-EXCEPTION-001",
+      "status": "satisfied_for_default_prohibited",
+      "required_action": "ARP spoofing is prohibited by default under scientific capture protocol."
+    },
+    {
+      "blocker_id": "UR-SAFETY-DECEPTION-ISOLATION-001",
+      "status": "satisfied_for_deferred_rq3_scope",
+      "required_action": "RQ3 deception is formally deferred from active core program."
+    },
+    {
+      "blocker_id": "UR-SAFETY-ACTION-AUTHORIZATION-001",
+      "status": "satisfied_for_policy_vocabulary",
+      "required_action": "Action vocabulary MONITOR/RATE_LIMIT/BLOCK_CONTAIN frozen; live enforcement separated from decision intent."
+    }
+  ]
+}

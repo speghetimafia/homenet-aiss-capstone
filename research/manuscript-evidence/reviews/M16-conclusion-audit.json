@@ -1,0 +1,60 @@
+{
+  "audit_id": "M16-CONCLUSION-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "I01-I02",
+  "target_section": "Section 9: Conclusion and Future Directions",
+  "draft_file": "research/manuscript-evidence/drafts/M16-conclusion.tex",
+  "audited_git_sha": "e21a85b53a740072f63afd951ba693643fcd471a",
+  "governing_evidence": [
+    "claim-registry.json",
+    "section-evidence-packs.md#pack-i",
+    "section-evidence-packs.md#pack-p",
+    "research/gates/rq1-gate-closure.json",
+    "research/gates/rq2-gate-closure.json",
+    "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M16-CLM-01",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Evaluating detector families at a pre-registered operating quantile threshold (q = 0.01) revealed that simple logical OR ensemble fusion between Isolation Forests and Autoencoders was strictly Pareto-dominated by standalone Autoencoders... (Macro-F1 = 0.816423 +/- 0.010233, Macro-FPR = 0.0097).",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "RQ1 conclusion synthesis",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M16-CLM-02",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Incorporating discrete inter-model agreement (C in {0, 1}) as an uncalibrated reliability proxy within a matched contextual response policy (P2) produced a statistically supported reduction in unnecessary containment on benign traffic (Delta UCR = -0.00322 +/- 0.00004, per-seed matched-null p approx 0.00050)... no difference in attack containment rate was observed (Delta ACR = 0.00000).",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "RQ2 conclusion synthesis without preservation overclaims",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M16-CLM-03",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Benchmarking the decision pipeline under synthetic replay workloads characterized the single-worker systems operating envelope. The empirical saturation transition was bracketed between the tested 50 and 60 records/s load points, reaching a descriptive completion plateau of 57–58 records/s.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "RQ4 conclusion synthesis",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M16-CLM-04",
+      "claim_type": "FUTURE_WORK",
+      "sentence_text": "Several operational and architectural avenues remain open for future investigation: (1) End-to-End Live Ingestion and Routing, (2) Physical Embedded Platform Benchmarking, (3) Safe Live Actuation, (4) Controlled Online Adaptation and Deception, (5) Broader Environmental and Protocol Validation.",
+      "evidence_source": "section-evidence-packs.md#pack-p",
+      "metric_evaluated": "Separation of future directions from completed contributions",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_proven_or_guaranteed_claims": true,
+    "no_production_ready_assertions": true,
+    "no_uncalibrated_confidence_claims": true,
+    "no_preservation_terms": true
+  },
+  "overall_audit_summary": "Block M16 passes source-backed scientific audit. Conclusion accurately synthesizes closed findings for RQ1, RQ2, and RQ4, records the deferral of RQ3, and clearly distinguishes completed contributions from open future directions."
+}

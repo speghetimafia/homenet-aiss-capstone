@@ -1,0 +1,60 @@
+% =========================================================================
+% Block F04: Results — RQ4 Systems Operating Envelope (Pass M4 Draft)
+% Source Evidence: research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json
+% Gate: research/gates/rq4-extension-readiness.json (RQ4_CLOSED_WITH_FROZEN_FINDINGS)
+% Experiment: HN-AISS-R4-20260818-001 / attempt_004
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\subsection{Systems Operating Envelope and Saturation Dynamics (RQ4)}\label{subsec:rq4_results}
+
+To characterize the systems-level operating boundaries of the integrated HomeNet-AiSS decision core on a tested x86\_64 CPU host, we evaluate throughput completion, saturation dynamics, queue backlog, input-record drop loss, and worker memory consumption under controlled synthetic replay workloads (Research Question 4).
+
+The benchmark was executed on an x86\_64 CPU host using the integrated S4 decision core under single-worker control across 8 offered load points ($1, 20, 40, 50, 60, 80, 100, 200\text{ records/s}$) for all 9 governed IoT devices over 5 repetitions (360/360 valid experimental conditions). Each condition evaluated a 10-second half-open offered load interval following 100 warmup records, with a queue buffer capacity of 1,000 records governed by a drop-new-on-overflow policy ($\text{DROP\_NEW}$). Across the entire benchmark execution, exact record accounting was maintained: 247,995 total records were submitted, 228,774 were accepted and processed, 19,221 were dropped due to queue overflow, and 0 residual records remained in the pipeline. Table~\ref{tab:rq4_envelope} presents the empirical systems operating envelope metrics.
+
+\begin{table}[htbp]
+\caption{Systems operating envelope for the integrated single-worker S4 decision pipeline across offered synthetic loads on tested x86\_64 CPU host (Mean $\pm$ Sample SD across 9 devices and 5 repetitions).}\label{tab:rq4_envelope}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{\extracolsep{\fill}}}
+\toprule
+Offered Load (rec/s) & Completion (rec/s) & End Backlog & $\text{DROP\_NEW}$ Loss (\%) & Service Median (ms) & p99 Queue Wait & Peak RSS (MB) \\
+\midrule
+$1$ & $1.00 \pm 0.00$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ & $17.37 \pm 0.35$ & $0.67\text{ ms}$ & $572.2 \pm 14.1$ \\
+$20$ & $20.00 \pm 0.01$ & $0.02 \pm 0.15$ & $0.00 \pm 0.00$ & $17.18 \pm 0.28$ & $2.24\text{ ms}$ & $576.4 \pm 13.8$ \\
+$40$ & $39.98 \pm 0.04$ & $0.18 \pm 0.38$ & $0.00 \pm 0.00$ & $17.06 \pm 0.25$ & $14.15\text{ ms}$ & $581.1 \pm 14.0$ \\
+$50$ & $\mathbf{49.95 \pm 0.05}$ & $0.47 \pm 0.36$ & $\mathbf{0.00 \pm 0.00}$ & $17.04 \pm 0.24$ & $55.80\text{ ms}$ & $583.5 \pm 14.2$ \\
+$60$ & $57.56 \pm 0.72$ & $\mathbf{25.40 \pm 8.02}$ & $0.00 \pm 0.00$ & $16.97 \pm 0.21$ & $444.10\text{ ms}$ & $588.9 \pm 14.5$ \\
+$80$ & $57.72 \pm 0.65$ & $225.20 \pm 10.40$ & $0.00 \pm 0.00$ & $17.12 \pm 0.22$ & $3.89\text{ s}$ & $612.4 \pm 15.0$ \\
+$100$ & $57.78 \pm 0.61$ & $423.80 \pm 12.10$ & $0.00 \pm 0.00$ & $17.21 \pm 0.23$ & $7.34\text{ s}$ & $645.2 \pm 14.8$ \\
+$200$ & $57.84 \pm 0.58$ & $1000.00 \pm 0.00$ & $\mathbf{21.36 \pm 0.40}$ & $17.58 \pm 0.29$ & $17.34\text{ s}$ & $\mathbf{711.0 \pm 5.2}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Tracking and Saturation Transition Dynamics}
+
+At the tested $50\text{ records/s}$ load point, the single-worker pipeline approximately tracked the offered workload with near-zero queue backlog ($0.47 \pm 0.36$ records) and zero observed $\text{DROP\_NEW}$ record loss, achieving an empirical completion rate of $49.95 \pm 0.05\text{ records/s}$ (Finding A).
+
+At the tested $60\text{ records/s}$ point, persistent backlog was observed across all 9 devices, characterized by end-of-interval queued records ($25.40 \pm 8.02$ records), post-interval drain duration ($0.44 \pm 0.14\text{ s}$), completion rate falling below offered load ($57.56 \pm 0.72\text{ records/s}$), and worker CPU core saturation (~100\%) (Finding B).
+
+These observations bracket the empirical saturation transition of the single-worker decision pipeline between the tested \textbf{50 and 60 records/s} load points (Finding C).
+
+\subsubsection{Completion Plateau, Buffer Overflow, and Latency Scaling}
+
+Under sustained higher offered loads ($80$ to $200\text{ records/s}$), processing completion reached a descriptive plateau of approximately \textbf{57–58 records/s} (Finding D).
+
+When offered load reached $200\text{ records/s}$, the 1,000-record queue capacity was completely saturated, causing the $\text{DROP\_NEW}$ overflow policy to shed incoming records. Across all 9 devices, macro input-record drop loss reached $21.36 \pm 0.40\%$ (19,221 total dropped records across the benchmark) (Finding E).
+
+Decomposing response times indicates that per-record worker service time remained stable across all loads, with medians ranging tightly between $16.9\text{ ms}$ and $17.6\text{ ms}$. In contrast, 99th-percentile queue wait time escalated by over four orders of magnitude, rising from $0.67\text{ ms}$ at $1\text{ rec/s}$ to $55.80\text{ ms}$ at $50\text{ rec/s}$, and reaching $17.34\text{ s}$ at $200\text{ rec/s}$ (Finding F).
+
+\subsubsection{Worker Memory Footprint}
+
+The resident set size (RSS) of the isolated S4 worker process remained within the observed x86\_64 benchmark envelope, averaging $578.1 \pm 14.5\text{ MB}$ across the evaluated conditions and reaching a peak of $711.0 \pm 5.2\text{ MB}$ under severe queue saturation at $200\text{ rec/s}$ (Finding G).
+
+\subsubsection{Evaluation Scope and Hypothesis H5 Disposition}
+
+Governing hypothesis $H_5$ addressed the operational feasibility of the decision pipeline. Because no formal numerical acceptability threshold was pre-registered prior to benchmark execution, $H_5$ is classified as \textbf{H5\_NOT\_FORMALLY\_TESTABLE\_AGAINST\_PREDEFINED\_ACCEPTABILITY\_THRESHOLD}. The empirical results provide a descriptive characterization of the single-worker operating envelope.
+
+\subsubsection{System Evaluation Boundaries}
+
+We explicitly delineate the system boundary of this evaluation: the S4 decision core benchmark measures the integrated Python preprocessing, Isolation Forest inference, Autoencoder inference, and consensus-gated response policy evaluation under synthetic queue replay on a verified x86\_64 CPU host. It intentionally excludes physical network packet capture, live 115-feature extraction, external database/API logging, and downstream network firewall/VLAN actuation. Consequently, observed input-record drops reflect synthetic queue buffer overflow rather than physical network packet loss.

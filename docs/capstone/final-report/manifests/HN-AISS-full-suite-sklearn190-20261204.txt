@@ -1,0 +1,2116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Documents/homenet-aiss-live-gated
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 516 items
+
+tests/test_action_simulator.py ......                                    [  1%]
+tests/test_arm64_portability.py .F.............F.......F.                [  6%]
+tests/test_artifact_recovery.py .                                        [  6%]
+tests/test_autoencoder.py ...                                            [  6%]
+tests/test_b6a_feature_contract.py ............                          [  9%]
+tests/test_b6b2_downstream_boundaries.py ....                            [  9%]
+tests/test_b6b2_semantic_oracle.py ..                                    [ 10%]
+tests/test_calibration_runner.py .                                       [ 10%]
+tests/test_capstone_completion_lock.py ......                            [ 11%]
+tests/test_capstone_running_service.py ...                               [ 12%]
+tests/test_consensus_ensembles.py ..                                     [ 12%]
+tests/test_contract_parity.py ....                                       [ 13%]
+tests/test_dataset_resolver.py ..                                        [ 13%]
+tests/test_demo_fixture_loader.py .....                                  [ 14%]
+tests/test_demo_runtime.py ............................                  [ 20%]
+tests/test_evidence_ledger.py ...                                        [ 20%]
+tests/test_final_evaluation_runner.py F.......                           [ 22%]
+tests/test_final_test_protection.py ..                                   [ 22%]
+tests/test_gsd_state_regression.py ..                                    [ 23%]
+tests/test_isolation_forest.py ...                                       [ 23%]
+tests/test_live_ingestion.py ................................            [ 29%]
+tests/test_network_actions.py ......................................     [ 37%]
+tests/test_nft_lab.py .....                                              [ 38%]
+tests/test_operational_actions.py ......                                 [ 39%]
+tests/test_operational_policy.py .                                       [ 39%]
+tests/test_operational_v1.py ...............                             [ 42%]
+tests/test_operational_v1_api.py .                                       [ 42%]
+tests/test_operator_service.py ......                                    [ 43%]
+tests/test_packet_feature_adapter.py ......                              [ 44%]
+tests/test_panel_cli.py ....                                             [ 45%]
+tests/test_pcap_replay.py ..                                             [ 46%]
+tests/test_preprocessing.py ..                                           [ 46%]
+tests/test_r3_authorization.py ..........                                [ 48%]
+tests/test_r3_qualification.py ........                                  [ 50%]
+tests/test_r3_stage_a.py ...                                             [ 50%]
+tests/test_resource_benchmark.py .FFFF...FFFFF...FFFFFFF..FFF            [ 56%]
+tests/test_rq2_detector_adapter.py ......F                               [ 57%]
+tests/test_rq2_end_to_end_verification.py ...F......                     [ 59%]
+tests/test_rq2_evidence_ledger.py .........                              [ 61%]
+tests/test_rq2_formal_latency_regression.py ........                     [ 62%]
+tests/test_rq2_policy_latency.py ........                                [ 64%]
+tests/test_rq2_policy_metrics.py ........                                [ 65%]
+tests/test_rq2_policy_primitives.py ........                             [ 67%]
+tests/test_rq2_resampling.py ...........                                 [ 69%]
+tests/test_rq2_row_evaluator.py .....F                                   [ 70%]
+tests/test_rq2_runner_dev_mode.py ...F...                                [ 71%]
+tests/test_rq2_runner_formal_mode.py ....                                [ 72%]
+tests/test_rq4_analysis.py .......                                       [ 74%]
+tests/test_rq4_pilot_runner.py .....                                     [ 75%]
+tests/test_rq4_primary_runner.py ..FF.....FFFF...........                [ 79%]
+tests/test_runtime_launcher.py ....                                      [ 80%]
+tests/test_s8_1.py .........................                             [ 85%]
+tests/test_s8_kernel.py ............                                     [ 87%]
+tests/test_schema_verifier.py ....                                       [ 88%]
+tests/test_service_and_api.py ............................               [ 93%]
+tests/test_split_manager.py ..                                           [ 94%]
+tests/test_stream_stats_reference_parity.py .......                      [ 95%]
+tests/test_synthetic_ood_gate.py ...                                     [ 96%]
+tests/test_tc_lab.py .....                                               [ 97%]
+tests/test_tc_worker.py ....                                             [ 97%]
+tests/test_thresholding.py .                                             [ 98%]
+tests/test_web_console.py ..........                                     [100%]
+
+=================================== FAILURES ===================================
+_________________ test_portability_fixture_determinism_and_sha _________________
+
+    def test_portability_fixture_determinism_and_sha():
+        repo_root = Path(__file__).resolve().parents[1]
+        fixture_path = repo_root / "research" / "workloads" / "arm64-portability" / "portability_fixture_100.npz"
+        manifest_path = repo_root / "research" / "workloads" / "arm64-portability" / "fixture-manifest.json"
+    
+>       assert fixture_path.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/portability_fixture_100.npz').is_file
+
+tests/test_arm64_portability.py:32: AssertionError
+________________ test_formal_preflight_audit_success_and_schema ________________
+
+    def test_formal_preflight_audit_success_and_schema():
+        repo_root = Path(__file__).resolve().parents[1]
+        validator = ARM64PortabilityValidator(repo_root=repo_root, allow_non_arm_for_testing=True)
+    
+        contract_p = repo_root / "research" / "contracts" / "arm64-portability-contract.json"
+        freeze_manifest_p = repo_root / "research" / "contracts" / "track-a-freeze-manifest.json"
+        fixture_manifest_p = repo_root / "research" / "workloads" / "arm64-portability" / "fixture-manifest.json"
+        fixture_p = repo_root / "research" / "workloads" / "arm64-portability" / "portability_fixture_100.npz"
+        ref_p = repo_root / "research" / "workloads" / "arm64-portability" / "x86_reference_outputs.json"
+        models_dir = repo_root / "experiments" / "track_a" / "HN-AISS-P1B-20260816-001" / "attempt_001" / "raw" / "Danmini_Doorbell"
+    
+>       audit = validator.run_preflight_audit(
+            contract_path=contract_p,
+            freeze_manifest_path=freeze_manifest_p,
+            fixture_manifest_path=fixture_manifest_p,
+            fixture_path=fixture_p,
+            reference_path=ref_p,
+            models_dir=models_dir,
+        )
+
+tests/test_arm64_portability.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.portability.arm64_validator.ARM64PortabilityValidator object at 0x7fde7ac6b150>
+contract_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/contracts/arm64-portability-contract.json')
+freeze_manifest_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/contracts/track-a-freeze-manifest.json')
+fixture_manifest_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/fixture-manifest.json')
+fixture_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/portability_fixture_100.npz')
+reference_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/x86_reference_outputs.json')
+models_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell')
+handoff_path = None
+
+    def run_preflight_audit(
+        self,
+        contract_path: Path | str,
+        freeze_manifest_path: Path | str,
+        fixture_manifest_path: Path | str,
+        fixture_path: Path | str,
+        reference_path: Path | str,
+        models_dir: Path | str,
+        handoff_path: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Performs strict preflight checks on governance files, checksums, and host provenance handoff."""
+        c_p = Path(contract_path).resolve()
+        fm_p = Path(freeze_manifest_path).resolve()
+        fxm_p = Path(fixture_manifest_path).resolve()
+        fx_p = Path(fixture_path).resolve()
+        ref_p = Path(reference_path).resolve()
+        m_dir = Path(models_dir).resolve()
+    
+        for label, p in [
+            ("Portability Contract", c_p),
+            ("Track A Freeze Manifest", fm_p),
+            ("Fixture Manifest", fxm_p),
+            ("Portability Fixture", fx_p),
+            ("x86 Reference Outputs", ref_p),
+        ]:
+            if not p.is_file():
+>               raise ArtifactIntegrityError(f"PREFLIGHT_FAIL: {label} missing at {p}")
+E               homenet_aiss.core.errors.ArtifactIntegrityError: PREFLIGHT_FAIL: Portability Fixture missing at /home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/portability_fixture_100.npz
+
+src/homenet_aiss/portability/arm64_validator.py:472: ArtifactIntegrityError
+________ test_container_validator_requires_valid_handoff_in_formal_mode ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_container_validator_requi0')
+
+    def test_container_validator_requires_valid_handoff_in_formal_mode(tmp_path):
+        repo_root = Path(__file__).resolve().parents[1]
+        validator = ARM64PortabilityValidator(repo_root=repo_root, is_formal_mode=False, allow_non_arm_for_testing=True)
+        validator.is_formal_mode = True  # force formal mode for test
+    
+        contract_p = repo_root / "research" / "contracts" / "arm64-portability-contract.json"
+        freeze_manifest_p = repo_root / "research" / "contracts" / "track-a-freeze-manifest.json"
+        fixture_manifest_p = repo_root / "research" / "workloads" / "arm64-portability" / "fixture-manifest.json"
+        fixture_p = repo_root / "research" / "workloads" / "arm64-portability" / "portability_fixture_100.npz"
+        ref_p = repo_root / "research" / "workloads" / "arm64-portability" / "x86_reference_outputs.json"
+        models_dir = repo_root / "experiments" / "track_a" / "HN-AISS-P1B-20260816-001" / "attempt_001" / "raw" / "Danmini_Doorbell"
+    
+        # Missing handoff fails
+        from homenet_aiss.core.errors import ProvenanceIntegrityError
+        with pytest.raises(ProvenanceIntegrityError) as exc_missing:
+>           validator.run_preflight_audit(
+                contract_path=contract_p,
+                freeze_manifest_path=freeze_manifest_p,
+                fixture_manifest_path=fixture_manifest_p,
+                fixture_path=fixture_p,
+                reference_path=ref_p,
+                models_dir=models_dir,
+                handoff_path=None,
+            )
+
+tests/test_arm64_portability.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.portability.arm64_validator.ARM64PortabilityValidator object at 0x7fde7aaafcd0>
+contract_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/contracts/arm64-portability-contract.json')
+freeze_manifest_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/contracts/track-a-freeze-manifest.json')
+fixture_manifest_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/fixture-manifest.json')
+fixture_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/portability_fixture_100.npz')
+reference_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/x86_reference_outputs.json')
+models_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell')
+handoff_path = None
+
+    def run_preflight_audit(
+        self,
+        contract_path: Path | str,
+        freeze_manifest_path: Path | str,
+        fixture_manifest_path: Path | str,
+        fixture_path: Path | str,
+        reference_path: Path | str,
+        models_dir: Path | str,
+        handoff_path: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Performs strict preflight checks on governance files, checksums, and host provenance handoff."""
+        c_p = Path(contract_path).resolve()
+        fm_p = Path(freeze_manifest_path).resolve()
+        fxm_p = Path(fixture_manifest_path).resolve()
+        fx_p = Path(fixture_path).resolve()
+        ref_p = Path(reference_path).resolve()
+        m_dir = Path(models_dir).resolve()
+    
+        for label, p in [
+            ("Portability Contract", c_p),
+            ("Track A Freeze Manifest", fm_p),
+            ("Fixture Manifest", fxm_p),
+            ("Portability Fixture", fx_p),
+            ("x86 Reference Outputs", ref_p),
+        ]:
+            if not p.is_file():
+>               raise ArtifactIntegrityError(f"PREFLIGHT_FAIL: {label} missing at {p}")
+E               homenet_aiss.core.errors.ArtifactIntegrityError: PREFLIGHT_FAIL: Portability Fixture missing at /home/user/Documents/homenet-aiss-live-gated/research/workloads/arm64-portability/portability_fixture_100.npz
+
+src/homenet_aiss/portability/arm64_validator.py:472: ArtifactIntegrityError
+________ test_freeze_manifest_loads_and_verifies_all_phase1b_artifacts _________
+
+    def test_freeze_manifest_loads_and_verifies_all_phase1b_artifacts():
+        freeze_path = Path("research/contracts/track-a-freeze-manifest.json")
+        assert freeze_path.is_file()
+    
+        runner = TrackAFinalEvaluationRunner(freeze_manifest_path=freeze_path)
+        base_artifacts_dir = Path("experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001")
+    
+>       res = runner.verify_frozen_artifacts(base_artifacts_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_final_evaluation_runner.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.ledger.final_evaluation_runner.TrackAFinalEvaluationRunner object at 0x7fde584e9be0>
+base_artifacts_dir = PosixPath('experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001')
+
+    def verify_frozen_artifacts(self, base_artifacts_dir: Path | str) -> dict[str, bool]:
+        """Validates that all frozen preprocessors, IF models, and AE checkpoints match manifest digests."""
+        base_dir = Path(base_artifacts_dir).resolve()
+        devices = self.freeze_manifest.get("devices", {})
+        verified_count = 0
+        total_count = 0
+    
+        for dev_name, dev_info in devices.items():
+            # 1. Preprocessor
+            preproc_rel = dev_info["preprocessor"]["relative_path"]
+            preproc_exp_sha = dev_info["preprocessor"]["sha256"]
+            preproc_p = base_dir / preproc_rel
+            total_count += 1
+            if not preproc_p.is_file() or self._compute_sha256(preproc_p) != preproc_exp_sha:
+                raise ArtifactIntegrityError(f"Preprocessor checksum mismatch for {dev_name} at {preproc_p}")
+            verified_count += 1
+    
+            # 2. Isolation Forest
+            if_rel = dev_info["isolation_forest_primary"]["relative_path"]
+            if_exp_sha = dev_info["isolation_forest_primary"]["sha256"]
+            if_p = base_dir / if_rel
+            total_count += 1
+            if not if_p.is_file() or self._compute_sha256(if_p) != if_exp_sha:
+                raise ArtifactIntegrityError(f"Primary IF checksum mismatch for {dev_name} at {if_p}")
+            verified_count += 1
+    
+            # 3. AE Checkpoints across seeds
+            for seed_str, s_info in dev_info["autoencoder"]["retained_seed_models"].items():
+                ckpt_rel = s_info["checkpoint_relative_path"]
+                ckpt_exp_sha = s_info["checkpoint_sha256"]
+                ckpt_p = base_dir / ckpt_rel
+                total_count += 1
+                if not ckpt_p.is_file() or self._compute_sha256(ckpt_p) != ckpt_exp_sha:
+>                   raise ArtifactIntegrityError(f"AE checkpoint mismatch for {dev_name} seed {seed_str} at {ckpt_p}")
+E                   homenet_aiss.core.errors.ArtifactIntegrityError: AE checkpoint mismatch for Danmini_Doorbell seed 1337 at /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell/ae_AE-115-64-32-64-115_seed_1337.pt
+
+src/homenet_aiss/ledger/final_evaluation_runner.py:123: ArtifactIntegrityError
+_ test_workload_generator_validate_workload_dual_semantic_and_file_verification _
+
+    def test_workload_generator_validate_workload_dual_semantic_and_file_verification():
+        generator = RepresentativeWorkloadGenerator()
+>       res = generator.validate_workload()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde567db110>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________ test_workload_generator_detects_corrupted_file_bytes _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_workload_generator_detect0')
+
+    def test_workload_generator_detects_corrupted_file_bytes(tmp_path):
+        # Copy workload directory to temp and corrupt file bytes
+        src_dir = Path("research/workloads/rq1-resource")
+        shutil.copytree(src_dir, tmp_path, dirs_exist_ok=True)
+    
+        # Corrupt a raw NPZ file's trailing byte
+        target_npz = tmp_path / "workload_raw_Danmini_Doorbell.npz"
+        with open(target_npz, "ab") as f:
+            f.write(b"CORRUPTION_BYTES")
+    
+        gen = RepresentativeWorkloadGenerator(output_dir=tmp_path)
+        with pytest.raises(WorkloadIntegrityError) as exc_info:
+            gen.validate_workload()
+>       assert "Raw file SHA mismatch for Danmini_Doorbell" in str(exc_info.value)
+E       AssertionError: assert 'Raw file SHA mismatch for Danmini_Doorbell' in 'Missing workload fixture file for Danmini_Doorbell'
+E        +  where 'Missing workload fixture file for Danmini_Doorbell' = str(WorkloadIntegrityError('Missing workload fixture file for Danmini_Doorbell'))
+E        +    where WorkloadIntegrityError('Missing workload fixture file for Danmini_Doorbell') = <ExceptionInfo WorkloadIntegrityError('Missing workload fixture file for Danmini_Doorbell') tblen=2>.value
+
+tests/test_resource_benchmark.py:91: AssertionError
+____________ test_workload_generator_detects_tampered_array_content ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_workload_generator_detect1')
+
+    def test_workload_generator_detects_tampered_array_content(tmp_path):
+        src_dir = Path("research/workloads/rq1-resource")
+        shutil.copytree(src_dir, tmp_path, dirs_exist_ok=True)
+    
+        # Load and alter raw array content, then re-save with same manifest (so file SHA will mismatch first)
+        target_npz = tmp_path / "workload_raw_Danmini_Doorbell.npz"
+>       data = dict(np.load(target_npz))
+                    ^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/tmp/pytest-of-user/pytest-126/test_workload_generator_detect1/workload_raw_Danmini_Doorbell.npz')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+    
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+    
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+    
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+    
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+    
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+    
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+    
+            with load('foo.npz') as data:
+                a = data['a']
+    
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+    
+        Examples
+        --------
+        >>> import numpy as np
+    
+        Store data to disk, and load it again:
+    
+        >>> np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        >>> np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+    
+        Store compressed data to disk, and load it again:
+    
+        >>> a=np.array([[1, 2, 3], [4, 5, 6]])
+        >>> b=np.array([1, 2])
+        >>> np.savez('/tmp/123.npz', a=a, b=b)
+        >>> data = np.load('/tmp/123.npz')
+        >>> data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        >>> data['b']
+        array([1, 2])
+        >>> data.close()
+    
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+    
+        >>> X = np.load('/tmp/123.npy', mmap_mode='r')
+        >>> X[1, :]
+        memmap([4, 5, 6])
+    
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+    
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+    
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+>               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-user/pytest-126/test_workload_generator_detect1/workload_raw_Danmini_Doorbell.npz'
+
+/tmp/homenet-aiss-sklearn190-20261204/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py:454: FileNotFoundError
+___ test_explicit_little_endian_semantic_hash_two_generation_reproducibility ___
+
+    def test_explicit_little_endian_semantic_hash_two_generation_reproducibility():
+        with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
+            g1 = RepresentativeWorkloadGenerator(output_dir=tmp1)
+>           r1 = g1.generate_and_serialize_fixtures()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/workload_generator.py:130: in generate_and_serialize_fixtures
+    preprocessor = TrackAPreprocessor.load(preproc_p)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'homenet_aiss.data.preprocessing.TrackAPreprocessor'>
+path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib')
+
+    @classmethod
+    def load(cls, path: Path | str) -> TrackAPreprocessor:
+        """Loads a serialized preprocessor artifact."""
+        target_path = Path(path).resolve()
+        if not target_path.is_file():
+>           raise FileNotFoundError(f"Preprocessor artifact not found: {target_path}")
+E           FileNotFoundError: Preprocessor artifact not found: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib
+
+src/homenet_aiss/data/preprocessing.py:104: FileNotFoundError
+______________ test_runner_permits_smoke_mode_on_development_host ______________
+
+    def test_runner_permits_smoke_mode_on_development_host():
+        runner = TrackAResourceBenchmarkRunner(mode=BenchmarkExecutionMode.DEVELOPMENT_SMOKE)
+>       guards = runner.verify_preflight_guards()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566e89d0>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+__________ test_runner_blocks_formal_jetson_mode_on_development_host ___________
+
+    def test_runner_blocks_formal_jetson_mode_on_development_host():
+        runner = TrackAResourceBenchmarkRunner(mode=BenchmarkExecutionMode.FORMAL_JETSON_RESOURCE)
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde567f04d0>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________ test_runner_blocks_existing_formal_attempt_directory _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_runner_blocks_existing_fo0')
+
+    def test_runner_blocks_existing_formal_attempt_directory(tmp_path):
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.DEVELOPMENT_SMOKE,
+            output_root=tmp_path,
+        )
+        # Create fake existing attempt directory
+        exp_dir = tmp_path / "HN-AISS-R1-RES-20260816-001" / "attempt_001"
+        exp_dir.mkdir(parents=True, exist_ok=True)
+    
+        with pytest.raises(EvidenceOverwriteBlockedError) as exc_info:
+>           runner.verify_preflight_guards(
+                experiment_id="HN-AISS-R1-RES-20260816-001",
+                attempt_id="attempt_001",
+            )
+
+tests/test_resource_benchmark.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566f0270>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________________ test_runner_workload_validation_mode _____________________
+
+    def test_runner_workload_validation_mode():
+        runner = TrackAResourceBenchmarkRunner(mode=BenchmarkExecutionMode.WORKLOAD_VALIDATION)
+>       res = runner.execute_workload_validation_mode()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:331: in execute_workload_validation_mode
+    self.verify_preflight_guards()
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566f0490>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+__________________ test_development_smoke_benchmark_execution __________________
+
+    def test_development_smoke_benchmark_execution():
+        runner = TrackAResourceBenchmarkRunner(mode=BenchmarkExecutionMode.DEVELOPMENT_SMOKE)
+>       res = runner.run_development_smoke_benchmark(
+            device_name="Danmini_Doorbell",
+            num_warmup=2,
+            num_measured=5,
+            replicates=1,
+            batch_sizes=[1],
+        )
+
+tests/test_resource_benchmark.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:402: in run_development_smoke_benchmark
+    self.verify_preflight_guards(base_artifacts_dir=base_artifacts_dir)
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566da750>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+______ test_unauthorized_formal_rejection_when_fingerprint_not_authorized ______
+
+    def test_unauthorized_formal_rejection_when_fingerprint_not_authorized():
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+    
+        # When loader returns None (pending / unauthorized)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: None
+    
+        # Formal execution preflight MUST fail closed because no authorized fingerprint SHA exists
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:329: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566db950>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+___________ test_formal_guards_pass_with_live_authorized_fingerprint ___________
+
+    def test_formal_guards_pass_with_live_authorized_fingerprint():
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+    
+>       audit = runner.verify_preflight_guards()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_resource_benchmark.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566f7f20>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________ test_formal_guards_fail_on_fingerprint_sha_mismatch ______________
+
+    def test_formal_guards_fail_on_fingerprint_sha_mismatch():
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: "WRONG_AUTHORIZED_SHA"
+    
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:353: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde565d09b0>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+___________ test_formal_guards_fail_on_cpu_model_or_core_mismatches ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fde566cb750>
+
+    def test_formal_guards_fail_on_cpu_model_or_core_mismatches(monkeypatch):
+        from homenet_aiss.benchmarking.resource_profiler import DevelopmentHostFingerprint
+    
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        cand_p = runner.repo_root / "research" / "environments" / "rq1-development-host-fingerprint-candidate.json"
+        actual_sha = runner._compute_sha256(cand_p)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: actual_sha
+    
+        # Test CPU model mismatch
+        orig_capture = DevelopmentHostFingerprint.capture_fingerprint
+        def mock_capture_cpu(*args, **kwargs):
+            fp = orig_capture(*args, **kwargs)
+            fp["exact_required"]["cpu_model"] = "Intel Core i9-14900K"
+            return fp
+    
+        monkeypatch.setattr(DevelopmentHostFingerprint, "capture_fingerprint", mock_capture_cpu)
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde56676890>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________ test_formal_guards_fail_on_package_version_mismatch ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fde566c9db0>
+
+    def test_formal_guards_fail_on_package_version_mismatch(monkeypatch):
+        from homenet_aiss.benchmarking.resource_profiler import DevelopmentHostFingerprint
+    
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        cand_p = runner.repo_root / "research" / "environments" / "rq1-development-host-fingerprint-candidate.json"
+        actual_sha = runner._compute_sha256(cand_p)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: actual_sha
+    
+        # Test numpy version mismatch
+        orig_capture = DevelopmentHostFingerprint.capture_fingerprint
+        def mock_capture_pkg(*args, **kwargs):
+            fp = orig_capture(*args, **kwargs)
+            fp["exact_required"]["numpy_version"] = "9.9.9"
+            return fp
+    
+        monkeypatch.setattr(DevelopmentHostFingerprint, "capture_fingerprint", mock_capture_pkg)
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde56676c10>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_______________ test_formal_guards_fail_on_venv_prefix_mismatch ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fde56706060>
+
+    def test_formal_guards_fail_on_venv_prefix_mismatch(monkeypatch):
+        from homenet_aiss.benchmarking.resource_profiler import DevelopmentHostFingerprint
+    
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        cand_p = runner.repo_root / "research" / "environments" / "rq1-development-host-fingerprint-candidate.json"
+        actual_sha = runner._compute_sha256(cand_p)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: actual_sha
+    
+        orig_capture = DevelopmentHostFingerprint.capture_fingerprint
+        def mock_capture_venv(*args, **kwargs):
+            fp = orig_capture(*args, **kwargs)
+            fp["exact_required"]["python_prefix"] = "/home/other/different_venv"
+            return fp
+    
+        monkeypatch.setattr(DevelopmentHostFingerprint, "capture_fingerprint", mock_capture_venv)
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:424: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde565593d0>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_______________ test_formal_guards_fail_on_thread_pool_violation _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fde56367350>
+
+    def test_formal_guards_fail_on_thread_pool_violation(monkeypatch):
+        from homenet_aiss.benchmarking.resource_profiler import DevelopmentHostFingerprint
+    
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        cand_p = runner.repo_root / "research" / "environments" / "rq1-development-host-fingerprint-candidate.json"
+        actual_sha = runner._compute_sha256(cand_p)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: actual_sha
+    
+        monkeypatch.setattr(
+            DevelopmentHostFingerprint,
+            "verify_effective_single_threading",
+            lambda: (False, ["Thread pool 'libgomp' has num_threads=4, expected 1"]),
+        )
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566beb10>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+________ test_formal_development_host_guards_reject_wrong_architecture _________
+
+    def test_formal_development_host_guards_reject_wrong_architecture():
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.target_probe["machine"] = "aarch64"
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:475: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde566be210>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_____________ test_formal_development_host_guards_reject_dirty_git _____________
+
+    def test_formal_development_host_guards_reject_dirty_git():
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: False
+        with pytest.raises(ProvenanceIntegrityError) as exc_info:
+>           runner.verify_preflight_guards()
+
+tests/test_resource_benchmark.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde565e9650>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+_ test_formal_development_host_benchmark_execution_retains_5_ae_seeds_and_outputs _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_formal_development_host_b0')
+
+    def test_formal_development_host_benchmark_execution_retains_5_ae_seeds_and_outputs(tmp_path):
+        runner = TrackAResourceBenchmarkRunner(
+            mode=BenchmarkExecutionMode.FORMAL_DEVELOPMENT_HOST_RESOURCE,
+            output_root=tmp_path,
+        )
+        runner.recorder.provenance_tracker.get_git_status_clean = lambda path: True
+        cand_p = runner.repo_root / "research" / "environments" / "rq1-development-host-fingerprint-candidate.json"
+        actual_sha = runner._compute_sha256(cand_p)
+        runner.contract_loader.get_authorized_host_fingerprint_sha256 = lambda: actual_sha
+    
+>       res = runner.run_formal_development_host_benchmark(
+            experiment_id="HN-AISS-R1-RES-X86-20260816-TEST",
+            attempt_id="attempt_001",
+            devices=["Danmini_Doorbell"],
+            retained_seeds=[42, 1337, 2026, 7, 99],
+            batch_sizes=[1],
+            num_warmup=2,
+            num_measured=5,
+            replicates=1,
+        )
+
+tests/test_resource_benchmark.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:551: in run_formal_development_host_benchmark
+    audit = self.verify_preflight_guards(
+src/homenet_aiss/benchmarking/resource_benchmark_runner.py:195: in verify_preflight_guards
+    val_workload_res = wl_gen.validate_workload()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.benchmarking.workload_generator.RepresentativeWorkloadGenerator object at 0x7fde56671860>
+
+    def validate_workload(self) -> dict[str, Any]:
+        """Validates all 18 fixture files on disk against manifest metadata, checking both semantic and file hashes."""
+        manifest_file = self.output_dir / "workload-manifest.json"
+        if not manifest_file.is_file():
+            raise WorkloadIntegrityError(f"Workload manifest not found: {manifest_file}")
+    
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    
+        if manifest.get("total_validation_rows") != self.GOVERNED_TOTAL_VALIDATION_ROWS:
+            raise WorkloadIntegrityError(f"Manifest total rows mismatch: {manifest.get('total_validation_rows')}")
+    
+        if manifest.get("final_test_rows_accessed") != 0:
+            raise WorkloadIntegrityError("Manifest indicates non-zero final test rows accessed.")
+    
+        device_fixtures = manifest.get("device_fixtures", {})
+        if len(device_fixtures) != 9:
+            raise WorkloadIntegrityError(f"Expected 9 device fixtures in manifest, found {len(device_fixtures)}")
+    
+        semantic_verified_count = 0
+        file_hash_verified_count = 0
+        total_rows_verified = 0
+    
+        for dev, info in device_fixtures.items():
+            exp_count = self.GOVERNED_VALIDATION_COUNTS[dev]
+            raw_path = self.output_dir / info["raw_fixture_path"]
+            preproc_path = self.output_dir / info["preprocessed_fixture_path"]
+    
+            if not raw_path.is_file() or not preproc_path.is_file():
+>               raise WorkloadIntegrityError(f"Missing workload fixture file for {dev}")
+E               homenet_aiss.core.errors.WorkloadIntegrityError: Missing workload fixture file for Danmini_Doorbell
+
+src/homenet_aiss/benchmarking/workload_generator.py:283: WorkloadIntegrityError
+________________ test_real_artifact_loading_danmini_all_5_seeds ________________
+
+    def test_real_artifact_loading_danmini_all_5_seeds() -> None:
+        """Verify that real Track A frozen artifacts for Danmini_Doorbell load cleanly for all 5 seeds."""
+        for seed in GOVERNED_AE_SEEDS:
+>           adapter = DetectorSignalAdapter(
+                device_name="Danmini_Doorbell",
+                ae_seed=seed,
+            )
+
+tests/test_rq2_detector_adapter.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/evaluation/detector_adapter.py:122: in __init__
+    self._load_frozen_track_a_artifacts(base_artifacts_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.evaluation.detector_adapter.DetectorSignalAdapter object at 0x7fde5727c050>
+base_artifacts_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001')
+
+    def _load_frozen_track_a_artifacts(self, base_artifacts_dir: Path | str | None) -> None:
+        """Loads and verifies frozen Track A preprocessor, IF model, and AE model from freeze manifest."""
+        manifest_data = self.contract_loader.load_track_a_freeze_manifest()
+        dev_info = manifest_data["devices"][self.device_name]
+    
+        if base_artifacts_dir is None:
+            source_exp = manifest_data.get("source_phase1b_experiment", {})
+            exp_id = source_exp.get("experiment_id", "HN-AISS-P1B-20260816-001")
+            att_id = source_exp.get("attempt_id", "attempt_001")
+            base_artifacts_dir = self.repo_root / "experiments" / "track_a" / exp_id / att_id
+    
+        base_artifacts_p = Path(base_artifacts_dir).resolve()
+        if not base_artifacts_p.is_dir():
+            raise ArtifactIntegrityError(f"Base artifacts directory not found: {base_artifacts_p}")
+    
+        # 1. Load Preprocessor
+        preproc_info = dev_info["preprocessor"]
+        preproc_path = base_artifacts_p / preproc_info["relative_path"]
+        if not preproc_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen preprocessor artifact missing: {preproc_path}")
+        if self._compute_sha256(preproc_path) != preproc_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for preprocessor at {preproc_path}")
+        self.preprocessor = TrackAPreprocessor.load(preproc_path)
+    
+        # 2. Load Primary Isolation Forest
+        if_info = dev_info["isolation_forest_primary"]
+        if_path = base_artifacts_p / if_info["relative_path"]
+        if not if_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen IF artifact missing: {if_path}")
+        if self._compute_sha256(if_path) != if_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for IF model at {if_path}")
+        self.if_model = joblib.load(if_path)
+        self.tau_if_01 = float(if_info["threshold_q01"])
+    
+        # 3. Load Selected Autoencoder for seed
+        ae_dev_info = dev_info["autoencoder"]
+        sel_arch = ae_dev_info["selected_architecture"]
+        seed_str = str(self.ae_seed)
+        seed_info = ae_dev_info["retained_seed_models"][seed_str]
+    
+        ckpt_path = base_artifacts_p / seed_info["checkpoint_relative_path"]
+        if not ckpt_path.is_file():
+>           raise ArtifactIntegrityError(f"Frozen AE checkpoint missing for seed {self.ae_seed}: {ckpt_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Frozen AE checkpoint missing for seed 1337: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell/ae_AE-115-64-32-64-115_seed_1337.pt
+
+src/homenet_aiss/evaluation/detector_adapter.py:170: ArtifactIntegrityError
+________________ test_all_artifact_sets_and_five_seeds_loadable ________________
+
+    def test_all_artifact_sets_and_five_seeds_loadable() -> None:
+        """Verify that all 9 devices load preprocessors, IF models, and all 5 AE seed models."""
+        for dev in GOVERNED_DEVICES:
+            for seed in GOVERNED_AE_SEEDS:
+>               adapter = DetectorSignalAdapter(device_name=dev, ae_seed=seed)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq2_end_to_end_verification.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/evaluation/detector_adapter.py:122: in __init__
+    self._load_frozen_track_a_artifacts(base_artifacts_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.evaluation.detector_adapter.DetectorSignalAdapter object at 0x7fde567c6a50>
+base_artifacts_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001')
+
+    def _load_frozen_track_a_artifacts(self, base_artifacts_dir: Path | str | None) -> None:
+        """Loads and verifies frozen Track A preprocessor, IF model, and AE model from freeze manifest."""
+        manifest_data = self.contract_loader.load_track_a_freeze_manifest()
+        dev_info = manifest_data["devices"][self.device_name]
+    
+        if base_artifacts_dir is None:
+            source_exp = manifest_data.get("source_phase1b_experiment", {})
+            exp_id = source_exp.get("experiment_id", "HN-AISS-P1B-20260816-001")
+            att_id = source_exp.get("attempt_id", "attempt_001")
+            base_artifacts_dir = self.repo_root / "experiments" / "track_a" / exp_id / att_id
+    
+        base_artifacts_p = Path(base_artifacts_dir).resolve()
+        if not base_artifacts_p.is_dir():
+            raise ArtifactIntegrityError(f"Base artifacts directory not found: {base_artifacts_p}")
+    
+        # 1. Load Preprocessor
+        preproc_info = dev_info["preprocessor"]
+        preproc_path = base_artifacts_p / preproc_info["relative_path"]
+        if not preproc_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen preprocessor artifact missing: {preproc_path}")
+        if self._compute_sha256(preproc_path) != preproc_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for preprocessor at {preproc_path}")
+        self.preprocessor = TrackAPreprocessor.load(preproc_path)
+    
+        # 2. Load Primary Isolation Forest
+        if_info = dev_info["isolation_forest_primary"]
+        if_path = base_artifacts_p / if_info["relative_path"]
+        if not if_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen IF artifact missing: {if_path}")
+        if self._compute_sha256(if_path) != if_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for IF model at {if_path}")
+        self.if_model = joblib.load(if_path)
+        self.tau_if_01 = float(if_info["threshold_q01"])
+    
+        # 3. Load Selected Autoencoder for seed
+        ae_dev_info = dev_info["autoencoder"]
+        sel_arch = ae_dev_info["selected_architecture"]
+        seed_str = str(self.ae_seed)
+        seed_info = ae_dev_info["retained_seed_models"][seed_str]
+    
+        ckpt_path = base_artifacts_p / seed_info["checkpoint_relative_path"]
+        if not ckpt_path.is_file():
+>           raise ArtifactIntegrityError(f"Frozen AE checkpoint missing for seed {self.ae_seed}: {ckpt_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Frozen AE checkpoint missing for seed 1337: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell/ae_AE-115-64-32-64-115_seed_1337.pt
+
+src/homenet_aiss/evaluation/detector_adapter.py:170: ArtifactIntegrityError
+______________ test_development_preflight_benign_validation_slice ______________
+
+    def test_development_preflight_benign_validation_slice() -> None:
+        """Preflight on 10 rows of BENIGN_VALIDATION across all 5 AE seeds to verify end-to-end adapter + row evaluator."""
+        from homenet_aiss.core.config import ExecutionMode, PartitionRole
+        from homenet_aiss.data.split_manager import SplitManager
+        from homenet_aiss.evaluation.detector_adapter import DetectorSignalAdapter, GOVERNED_AE_SEEDS
+    
+        split_mgr = SplitManager(execution_mode=ExecutionMode.DEVELOPMENT_VALIDATION)
+        val_df = split_mgr.load_benign_partition("Danmini_Doorbell", PartitionRole.BENIGN_VALIDATION).head(10)
+        assert len(val_df) == 10
+    
+        evaluator = MatchedRowEvaluator()
+    
+        for seed in GOVERNED_AE_SEEDS:
+>           adapter = DetectorSignalAdapter(device_name="Danmini_Doorbell", ae_seed=seed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq2_row_evaluator.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/evaluation/detector_adapter.py:122: in __init__
+    self._load_frozen_track_a_artifacts(base_artifacts_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.evaluation.detector_adapter.DetectorSignalAdapter object at 0x7fde5674ec50>
+base_artifacts_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001')
+
+    def _load_frozen_track_a_artifacts(self, base_artifacts_dir: Path | str | None) -> None:
+        """Loads and verifies frozen Track A preprocessor, IF model, and AE model from freeze manifest."""
+        manifest_data = self.contract_loader.load_track_a_freeze_manifest()
+        dev_info = manifest_data["devices"][self.device_name]
+    
+        if base_artifacts_dir is None:
+            source_exp = manifest_data.get("source_phase1b_experiment", {})
+            exp_id = source_exp.get("experiment_id", "HN-AISS-P1B-20260816-001")
+            att_id = source_exp.get("attempt_id", "attempt_001")
+            base_artifacts_dir = self.repo_root / "experiments" / "track_a" / exp_id / att_id
+    
+        base_artifacts_p = Path(base_artifacts_dir).resolve()
+        if not base_artifacts_p.is_dir():
+            raise ArtifactIntegrityError(f"Base artifacts directory not found: {base_artifacts_p}")
+    
+        # 1. Load Preprocessor
+        preproc_info = dev_info["preprocessor"]
+        preproc_path = base_artifacts_p / preproc_info["relative_path"]
+        if not preproc_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen preprocessor artifact missing: {preproc_path}")
+        if self._compute_sha256(preproc_path) != preproc_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for preprocessor at {preproc_path}")
+        self.preprocessor = TrackAPreprocessor.load(preproc_path)
+    
+        # 2. Load Primary Isolation Forest
+        if_info = dev_info["isolation_forest_primary"]
+        if_path = base_artifacts_p / if_info["relative_path"]
+        if not if_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen IF artifact missing: {if_path}")
+        if self._compute_sha256(if_path) != if_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for IF model at {if_path}")
+        self.if_model = joblib.load(if_path)
+        self.tau_if_01 = float(if_info["threshold_q01"])
+    
+        # 3. Load Selected Autoencoder for seed
+        ae_dev_info = dev_info["autoencoder"]
+        sel_arch = ae_dev_info["selected_architecture"]
+        seed_str = str(self.ae_seed)
+        seed_info = ae_dev_info["retained_seed_models"][seed_str]
+    
+        ckpt_path = base_artifacts_p / seed_info["checkpoint_relative_path"]
+        if not ckpt_path.is_file():
+>           raise ArtifactIntegrityError(f"Frozen AE checkpoint missing for seed {self.ae_seed}: {ckpt_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Frozen AE checkpoint missing for seed 1337: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell/ae_AE-115-64-32-64-115_seed_1337.pt
+
+src/homenet_aiss/evaluation/detector_adapter.py:170: ArtifactIntegrityError
+_________________ test_all_five_seeds_and_context_signal_reuse _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-126/test_all_five_seeds_and_contex0')
+
+    def test_all_five_seeds_and_context_signal_reuse(tmp_path: Path) -> None:
+        """Verify all 5 AE seeds are evaluated and produce consistent matched context evaluations."""
+        runner = RQ2Runner(output_root=tmp_path, chunk_size=10)
+>       result = runner.run_development_validation(
+            devices=["Danmini_Doorbell"],
+            ae_seeds=GOVERNED_AE_SEEDS,
+            max_rows_per_device=6,
+            attempt_num=1,
+        )
+
+tests/test_rq2_runner_dev_mode.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/ledger/rq2_runner.py:363: in run_development_validation
+    else DetectorSignalAdapter(
+src/homenet_aiss/evaluation/detector_adapter.py:122: in __init__
+    self._load_frozen_track_a_artifacts(base_artifacts_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.evaluation.detector_adapter.DetectorSignalAdapter object at 0x7fde5676b250>
+base_artifacts_dir = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001')
+
+    def _load_frozen_track_a_artifacts(self, base_artifacts_dir: Path | str | None) -> None:
+        """Loads and verifies frozen Track A preprocessor, IF model, and AE model from freeze manifest."""
+        manifest_data = self.contract_loader.load_track_a_freeze_manifest()
+        dev_info = manifest_data["devices"][self.device_name]
+    
+        if base_artifacts_dir is None:
+            source_exp = manifest_data.get("source_phase1b_experiment", {})
+            exp_id = source_exp.get("experiment_id", "HN-AISS-P1B-20260816-001")
+            att_id = source_exp.get("attempt_id", "attempt_001")
+            base_artifacts_dir = self.repo_root / "experiments" / "track_a" / exp_id / att_id
+    
+        base_artifacts_p = Path(base_artifacts_dir).resolve()
+        if not base_artifacts_p.is_dir():
+            raise ArtifactIntegrityError(f"Base artifacts directory not found: {base_artifacts_p}")
+    
+        # 1. Load Preprocessor
+        preproc_info = dev_info["preprocessor"]
+        preproc_path = base_artifacts_p / preproc_info["relative_path"]
+        if not preproc_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen preprocessor artifact missing: {preproc_path}")
+        if self._compute_sha256(preproc_path) != preproc_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for preprocessor at {preproc_path}")
+        self.preprocessor = TrackAPreprocessor.load(preproc_path)
+    
+        # 2. Load Primary Isolation Forest
+        if_info = dev_info["isolation_forest_primary"]
+        if_path = base_artifacts_p / if_info["relative_path"]
+        if not if_path.is_file():
+            raise ArtifactIntegrityError(f"Frozen IF artifact missing: {if_path}")
+        if self._compute_sha256(if_path) != if_info["sha256"]:
+            raise ArtifactIntegrityError(f"Checksum mismatch for IF model at {if_path}")
+        self.if_model = joblib.load(if_path)
+        self.tau_if_01 = float(if_info["threshold_q01"])
+    
+        # 3. Load Selected Autoencoder for seed
+        ae_dev_info = dev_info["autoencoder"]
+        sel_arch = ae_dev_info["selected_architecture"]
+        seed_str = str(self.ae_seed)
+        seed_info = ae_dev_info["retained_seed_models"][seed_str]
+    
+        ckpt_path = base_artifacts_p / seed_info["checkpoint_relative_path"]
+        if not ckpt_path.is_file():
+>           raise ArtifactIntegrityError(f"Frozen AE checkpoint missing for seed {self.ae_seed}: {ckpt_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Frozen AE checkpoint missing for seed 1337: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Danmini_Doorbell/ae_AE-115-64-32-64-115_seed_1337.pt
+
+src/homenet_aiss/evaluation/detector_adapter.py:170: ArtifactIntegrityError
+________________ test_9_devices_enumeration_and_workload_counts ________________
+
+    def test_9_devices_enumeration_and_workload_counts():
+        contract = ContractLoader.load_and_verify(repo_root)
+        devices = contract["device_scope"]["devices"]
+        assert len(devices) == 9
+    
+        workload_dir = repo_root / "research/workloads/rq1-resource"
+        for dev in devices:
+            raw_path = workload_dir / f"workload_raw_{dev}.npz"
+>           assert raw_path.exists(), f"Missing workload for {dev}"
+E           AssertionError: Missing workload for Danmini_Doorbell
+E           assert False
+E            +  where False = exists()
+E            +    where exists = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/rq1-resource/workload_raw_Danmini_Doorbell.npz').exists
+
+tests/test_rq4_primary_runner.py:70: AssertionError
+_________________ test_s4_decision_parity_across_all_9_devices _________________
+
+    def test_s4_decision_parity_across_all_9_devices():
+        contract = ContractLoader.load_and_verify(repo_root)
+        devices = contract["device_scope"]["devices"]
+        resolver = ArtifactResolver()
+    
+        workload_dir = repo_root / "research/workloads/rq1-resource"
+    
+        for dev in devices:
+            artifacts = resolver.resolve_device(dev, ae_seed=42)
+            evaluator = S4PipelineEvaluator(artifacts)
+            demo_engine = OfflineDecisionEngine(artifacts)
+    
+            raw_path = workload_dir / f"workload_raw_{dev}.npz"
+>           npz = np.load(raw_path)
+                  ^^^^^^^^^^^^^^^^^
+
+tests/test_rq4_primary_runner.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/home/user/Documents/homenet-aiss-live-gated/research/workloads/rq1-resource/workload_raw_Danmini_Doorbell.npz')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+    
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+    
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+    
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+    
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+    
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+    
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+    
+            with load('foo.npz') as data:
+                a = data['a']
+    
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+    
+        Examples
+        --------
+        >>> import numpy as np
+    
+        Store data to disk, and load it again:
+    
+        >>> np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        >>> np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+    
+        Store compressed data to disk, and load it again:
+    
+        >>> a=np.array([[1, 2, 3], [4, 5, 6]])
+        >>> b=np.array([1, 2])
+        >>> np.savez('/tmp/123.npz', a=a, b=b)
+        >>> data = np.load('/tmp/123.npz')
+        >>> data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        >>> data['b']
+        array([1, 2])
+        >>> data.close()
+    
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+    
+        >>> X = np.load('/tmp/123.npy', mmap_mode='r')
+        >>> X[1, :]
+        memmap([4, 5, 6])
+    
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+    
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+    
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+>               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Documents/homenet-aiss-live-gated/research/workloads/rq1-resource/workload_raw_Danmini_Doorbell.npz'
+
+/tmp/homenet-aiss-sklearn190-20261204/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py:454: FileNotFoundError
+_________________ test_evaluator_reuse_and_device_load_events __________________
+
+    def test_evaluator_reuse_and_device_load_events():
+        """Verifies that consecutive conditions of the same device reuse the evaluator, and device switching creates new load events."""
+        resolver = ArtifactResolver()
+        profiler = ArtifactResolver()
+    
+        synthetic_workload = np.random.randn(20, 115).astype(np.float32)
+    
+        synthetic_schedule = [
+            {"device": "Danmini_Doorbell", "load_id": "L1", "rate": 50.0},
+            {"device": "Danmini_Doorbell", "load_id": "L2", "rate": 100.0},
+            {"device": "Ecobee_Thermostat", "load_id": "L1", "rate": 50.0},
+            {"device": "Danmini_Doorbell", "load_id": "L1", "rate": 50.0},
+        ]
+    
+        loaded_device = None
+        loaded_evaluator = None
+        device_runtime_load_events = []
+        load_event_counter = 0
+        condition_results = []
+        evaluator_instances = []
+    
+        for idx, cond in enumerate(synthetic_schedule, start=1):
+            dev = cond["device"]
+            if dev != loaded_device:
+                load_event_counter += 1
+                load_event_id = f"load_event_{load_event_counter:03d}_{dev}"
+>               loaded_artifacts = resolver.resolve_device(dev, ae_seed=42)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq4_primary_runner.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/homenet_aiss/demo/artifact_resolver.py:100: in resolve_device
+    self._verify_sha256(prep_path, prep_spec["sha256"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.demo.artifact_resolver.ArtifactResolver object at 0x7fde7ad401a0>
+file_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib')
+expected_sha256 = '72171b799b5bfcc1106ffb522ef56f1d2f3b2abec8d3b42284219bf6c256185c'
+
+    def _verify_sha256(self, file_path: Path, expected_sha256: str) -> None:
+        """Verifies file integrity against expected SHA-256 digest."""
+        if not file_path.is_file():
+>           raise ArtifactIntegrityError(f"Required artifact file missing: {file_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Required artifact file missing: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib
+
+src/homenet_aiss/demo/artifact_resolver.py:68: ArtifactIntegrityError
+___________________ test_runtime_readiness_precheck_function ___________________
+
+    def test_runtime_readiness_precheck_function():
+        """Verifies that run_runtime_readiness_precheck validates all 9 devices under thread limits."""
+>       res = run_runtime_readiness_precheck(repo_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq4_primary_runner.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/research/run_rq4_primary.py:868: in run_runtime_readiness_precheck
+    artifacts = resolver.resolve_device(dev, ae_seed=42)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/homenet_aiss/demo/artifact_resolver.py:100: in resolve_device
+    self._verify_sha256(prep_path, prep_spec["sha256"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <homenet_aiss.demo.artifact_resolver.ArtifactResolver object at 0x7fde56713690>
+file_path = PosixPath('/home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib')
+expected_sha256 = '72171b799b5bfcc1106ffb522ef56f1d2f3b2abec8d3b42284219bf6c256185c'
+
+    def _verify_sha256(self, file_path: Path, expected_sha256: str) -> None:
+        """Verifies file integrity against expected SHA-256 digest."""
+        if not file_path.is_file():
+>           raise ArtifactIntegrityError(f"Required artifact file missing: {file_path}")
+E           homenet_aiss.core.errors.ArtifactIntegrityError: Required artifact file missing: /home/user/Documents/homenet-aiss-live-gated/experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001/raw/Ecobee_Thermostat/preprocessor.joblib
+
+src/homenet_aiss/demo/artifact_resolver.py:68: ArtifactIntegrityError
+________________ test_preflight_verification_report_generation _________________
+
+    def test_preflight_verification_report_generation():
+>       rep = run_preflight_verification(repo_root, preflight_version="test_preflight")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq4_primary_runner.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo_root = PosixPath('/home/user/Documents/homenet-aiss-live-gated')
+preflight_version = 'test_preflight'
+
+    def run_preflight_verification(repo_root: Path, preflight_version: str = "preflight_002") -> dict[str, Any]:
+        """Executes full preflight verification across all 9 devices, workloads, contracts, and S4 parity."""
+        logger.info("--- Starting RQ4 Primary Runner Preflight Verification (%s) ---", preflight_version)
+    
+        git_clean_before, git_porcelain_before = check_git_cleanliness()
+        head_equals_origin_before, head_sha_before, origin_sha_before = check_git_head_equals_origin_main()
+    
+        contract = ContractLoader.load_and_verify(repo_root)
+        gate_path = repo_root / GATE_REL_PATH
+        gate = json.loads(gate_path.read_text(encoding="utf-8"))
+    
+        workload_manifest_path = repo_root / WORKLOAD_MANIFEST_REL_PATH
+        workload_manifest_data = json.loads(workload_manifest_path.read_text(encoding="utf-8")) if workload_manifest_path.exists() else {}
+    
+        freeze_manifest_path = repo_root / TRACK_A_FREEZE_MANIFEST_REL_PATH
+        freeze_manifest_data = json.loads(freeze_manifest_path.read_text(encoding="utf-8")) if freeze_manifest_path.exists() else {}
+    
+        thread_env = enforce_single_thread_controls()
+        fingerprint = DevelopmentHostFingerprint.capture_fingerprint(repo_root=repo_root)
+    
+        devices = contract["device_scope"]["devices"]
+        if len(devices) != 9:
+            raise ValueError(f"Expected 9 devices in contract, got {len(devices)}")
+    
+        resolver = ArtifactResolver(repo_root=repo_root)
+        device_workloads: dict[str, Any] = {}
+        artifact_manifest: dict[str, Any] = {}
+        parity_results: dict[str, Any] = {}
+    
+        workload_dir = repo_root / WORKLOAD_DIR_REL_PATH
+    
+        for dev in devices:
+            artifacts = resolver.resolve_device(dev, ae_seed=42)
+            dev_freeze_meta = freeze_manifest_data.get("devices", {}).get(dev, {})
+            ae_seed_meta = dev_freeze_meta.get("autoencoder", {}).get("retained_seed_models", {}).get("42", {})
+    
+            governed_ae_sha = ae_seed_meta.get("checkpoint_sha256") or ae_seed_meta.get("sha256")
+            if not governed_ae_sha:
+                raise ValueError(f"Missing governed AE seed-42 SHA256 in freeze manifest for {dev}")
+    
+            artifact_manifest[dev] = {
+                "device_name": artifacts.device_name,
+                "manifest_id": artifacts.manifest_id,
+                "ae_seed": artifacts.ae_seed,
+                "ae_architecture": artifacts.ae_architecture,
+                "feature_schema_hash": artifacts.feature_schema_hash,
+                "if_threshold": artifacts.if_threshold,
+                "ae_threshold": artifacts.ae_threshold,
+                "governed_preprocessor_sha256": dev_freeze_meta.get("preprocessor", {}).get("sha256"),
+                "governed_if_model_sha256": dev_freeze_meta.get("isolation_forest_primary", {}).get("sha256"),
+                "governed_ae_model_sha256": governed_ae_sha,
+                "governed_ae_checkpoint_relative_path": ae_seed_meta.get("checkpoint_relative_path"),
+            }
+    
+            raw_workload_path = workload_dir / f"workload_raw_{dev}.npz"
+            if not raw_workload_path.exists():
+>               raise FileNotFoundError(f"Missing workload file: {raw_workload_path}")
+E               FileNotFoundError: Missing workload file: /home/user/Documents/homenet-aiss-live-gated/research/workloads/rq1-resource/workload_raw_Danmini_Doorbell.npz
+
+scripts/research/run_rq4_primary.py:1219: FileNotFoundError
+______________________ test_verify_execution_inputs_pass _______________________
+
+    def test_verify_execution_inputs_pass():
+>       res = verify_execution_inputs(repo_root, preflight_version="preflight_002", check_git=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rq4_primary_runner.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo_root = PosixPath('/home/user/Documents/homenet-aiss-live-gated')
+preflight_version = 'preflight_002', check_git = False
+
+    def verify_execution_inputs(repo_root: Path, preflight_version: str = "preflight_002", check_git: bool = True) -> dict[str, Any]:
+        """Validates all execution inputs against committed preflight_002 manifest and contracts."""
+        # 1. Contract & Gate check
+        contract = ContractLoader.load_and_verify(repo_root)
+    
+        # 2. Git Cleanliness & Origin Sync check
+        head_sha = get_git_commit_sha()
+        if check_git:
+            git_clean, git_status_out = check_git_cleanliness()
+            if not git_clean:
+                raise RuntimeError(f"PRIMARY_INPUT_CHECK_FAILED: Git working tree is dirty: {git_status_out}")
+            head_synced, head_sha, origin_sha = check_git_head_equals_origin_main()
+            if not head_synced:
+                raise RuntimeError(f"PRIMARY_INPUT_CHECK_FAILED: Git HEAD ({head_sha}) does not match origin/main ({origin_sha})")
+    
+        # 3. Effective Thread Limits Verification
+        verify_effective_thread_limits()
+    
+        # 4. Preflight Directory & SHA-256 Manifest Verification
+        preflight_dir = repo_root / f"research/preflight/rq4-primary/{preflight_version}"
+        if not preflight_dir.exists():
+            raise FileNotFoundError(f"Missing preflight directory: {preflight_dir}")
+    
+        sha_manifest_path = preflight_dir / "sha256_manifest.json"
+        if not sha_manifest_path.exists():
+            raise FileNotFoundError(f"Missing preflight SHA manifest: {sha_manifest_path}")
+    
+        expected_sha_map = json.loads(sha_manifest_path.read_text(encoding="utf-8"))
+        for filename, exp_sha in expected_sha_map.items():
+            file_path = preflight_dir / filename
+            if not file_path.exists():
+                raise FileNotFoundError(f"Preflight file missing: {file_path}")
+            actual_sha = hashlib.sha256(file_path.read_bytes()).hexdigest()
+            if actual_sha != exp_sha:
+                raise ValueError(f"Preflight SHA mismatch for {filename}: expected {exp_sha}, got {actual_sha}")
+    
+        # 5. Workload Manifest & File Hash Lock Verification
+        workload_manifest_file = preflight_dir / "device_workload_manifest.json"
+        device_workloads = json.loads(workload_manifest_file.read_text(encoding="utf-8"))
+    
+        if len(device_workloads) != 9:
+            raise ValueError(f"Expected 9 devices in workload manifest, got {len(device_workloads)}")
+    
+        for dev, dev_meta in device_workloads.items():
+            w_path = repo_root / dev_meta["path"]
+            if not w_path.exists():
+>               raise FileNotFoundError(f"Workload file missing: {w_path}")
+E               FileNotFoundError: Workload file missing: /home/user/Documents/homenet-aiss-live-gated/research/workloads/rq1-resource/workload_raw_Danmini_Doorbell.npz
+
+scripts/research/run_rq4_primary.py:800: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_arm64_portability.py::test_portability_fixture_determinism_and_sha
+FAILED tests/test_arm64_portability.py::test_formal_preflight_audit_success_and_schema
+FAILED tests/test_arm64_portability.py::test_container_validator_requires_valid_handoff_in_formal_mode
+FAILED tests/test_final_evaluation_runner.py::test_freeze_manifest_loads_and_verifies_all_phase1b_artifacts
+FAILED tests/test_resource_benchmark.py::test_workload_generator_validate_workload_dual_semantic_and_file_verification
+FAILED tests/test_resource_benchmark.py::test_workload_generator_detects_corrupted_file_bytes
+FAILED tests/test_resource_benchmark.py::test_workload_generator_detects_tampered_array_content
+FAILED tests/test_resource_benchmark.py::test_explicit_little_endian_semantic_hash_two_generation_reproducibility
+FAILED tests/test_resource_benchmark.py::test_runner_permits_smoke_mode_on_development_host
+FAILED tests/test_resource_benchmark.py::test_runner_blocks_formal_jetson_mode_on_development_host
+FAILED tests/test_resource_benchmark.py::test_runner_blocks_existing_formal_attempt_directory
+FAILED tests/test_resource_benchmark.py::test_runner_workload_validation_mode
+FAILED tests/test_resource_benchmark.py::test_development_smoke_benchmark_execution
+FAILED tests/test_resource_benchmark.py::test_unauthorized_formal_rejection_when_fingerprint_not_authorized
+FAILED tests/test_resource_benchmark.py::test_formal_guards_pass_with_live_authorized_fingerprint
+FAILED tests/test_resource_benchmark.py::test_formal_guards_fail_on_fingerprint_sha_mismatch
+FAILED tests/test_resource_benchmark.py::test_formal_guards_fail_on_cpu_model_or_core_mismatches
+FAILED tests/test_resource_benchmark.py::test_formal_guards_fail_on_package_version_mismatch
+FAILED tests/test_resource_benchmark.py::test_formal_guards_fail_on_venv_prefix_mismatch
+FAILED tests/test_resource_benchmark.py::test_formal_guards_fail_on_thread_pool_violation
+FAILED tests/test_resource_benchmark.py::test_formal_development_host_guards_reject_wrong_architecture
+FAILED tests/test_resource_benchmark.py::test_formal_development_host_guards_reject_dirty_git
+FAILED tests/test_resource_benchmark.py::test_formal_development_host_benchmark_execution_retains_5_ae_seeds_and_outputs
+FAILED tests/test_rq2_detector_adapter.py::test_real_artifact_loading_danmini_all_5_seeds
+FAILED tests/test_rq2_end_to_end_verification.py::test_all_artifact_sets_and_five_seeds_loadable
+FAILED tests/test_rq2_row_evaluator.py::test_development_preflight_benign_validation_slice
+FAILED tests/test_rq2_runner_dev_mode.py::test_all_five_seeds_and_context_signal_reuse
+FAILED tests/test_rq4_primary_runner.py::test_9_devices_enumeration_and_workload_counts
+FAILED tests/test_rq4_primary_runner.py::test_s4_decision_parity_across_all_9_devices
+FAILED tests/test_rq4_primary_runner.py::test_evaluator_reuse_and_device_load_events
+FAILED tests/test_rq4_primary_runner.py::test_runtime_readiness_precheck_function
+FAILED tests/test_rq4_primary_runner.py::test_preflight_verification_report_generation
+FAILED tests/test_rq4_primary_runner.py::test_verify_execution_inputs_pass - ...
+============ 33 failed, 483 passed, 8 warnings in 199.82s (0:03:19) ============

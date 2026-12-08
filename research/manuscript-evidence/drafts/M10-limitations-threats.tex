@@ -1,0 +1,62 @@
+% =========================================================================
+% Block H01–H03: Limitations, Threats to Validity, and Deferred Scope (Pass M10)
+% Source Evidence: research/gates/research-scope-completion-decision.json, gate-register.json
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Limitations, Threats to Validity, and Scope Boundaries}\label{sec:limitations}
+
+To ensure scientific integrity and define the exact boundary of our empirical findings, this section transparently details the scientific, statistical, architectural, and experimental limitations of HomeNet-AiSS. Table~\ref{tab:governance_scope} summarizes the formal disposition and boundaries of each research question.
+
+\begin{table}[htbp]
+\caption{Summary of research questions, governing hypotheses, evidence status, experimental boundaries, and formal scope deferrals.}\label{tab:governance_scope}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
+\toprule
+RQ & Hypothesis & Gate Status & Empirical Outcome & Governing Scope Boundary \\
+\midrule
+RQ1 & $H_1$ & CLOSED & NOT\_SUPPORTED & N-BaIoT benchmark; x86 CPU single-thread timing \\
+RQ2 & $H_2$ & CLOSED & SUPPORTED & Controlled contexts ($w=0.5$); uncalibrated consensus \\
+RQ3 & $H_3, H_4$ & DEFERRED & DEFERRED\_PHASE00 & Online adaptation and dynamic honeypots deferred \\
+RQ4 & $H_5$ & CLOSED & DESCRIPTIVE\_ONLY & x86 synthetic decision core; excludes live capture/actuation \\
+Portability & --- & CLOSED & VERIFIED & ARM64 Linux userspace bit-exact on tested fixture \\
+Jetson Bench & --- & DEFERRED & DEFERRED\_HARDWARE & Physical Jetson hardware unavailable \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Threats to Construct and Dataset Validity}\label{subsec:dataset_limitations}
+
+\begin{enumerate}
+    \item \textbf{Dataset Age and Threat Diversity:} The evaluation relies on the N-BaIoT (2018) benchmark. While standard in IoT anomaly detection literature, it encompasses traffic from nine commercial device classes and two botnet families (Mirai and BASHLITE). It does not reflect contemporary zero-day exploit payloads, industrial IoT protocols, or evasive adversarial attacks.
+    \item \textbf{Per-Device Specialization:} Models and standardization scalers are trained independently per device class. Our findings do not support claims of zero-shot transferability across distinct unprofiled hardware models without retraining.
+    \item \textbf{Partitioning Semantics:} Benign traffic is partitioned into source-order contiguous subsets. Because the raw benchmark CSV files do not provide verified per-record timestamps, we do not claim strict temporal sequence modeling.
+    \item \textbf{Synthesized Environmental Context:} The vulnerability ($V$) and device criticality ($D$) parameters are controlled experimental constructs designed to evaluate policy logic across extreme risk regimes ($\text{CTX\_LOW}$ vs. $\text{CTX\_HIGH}$, weighted equally at $0.5$). They do not represent an empirical census of residential IoT vulnerability distributions.
+    \item \textbf{Uncalibrated Consensus Construct:} The detector consensus signal $C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}})$ is an uncalibrated discrete agreement indicator. It must not be interpreted as a calibrated posterior confidence metric.
+\end{enumerate}
+
+\subsection{Threats to Statistical and Inferential Validity}\label{subsec:statistical_limitations}
+
+\begin{enumerate}
+    \item \textbf{Attack Containment Invariance ($\Delta\text{ACR} = 0$):} The observed sample equality in attack containment between $P_1$ and $P_2$ across the 80 evaluated attack strata reflects empirical performance on the benchmark. It does not constitute a mathematical proof of statistical equivalence or universal non-inferiority on unseen attack distributions.
+    \item \textbf{Inferential Scope of RQ1:} RQ1 findings represent descriptive multi-objective comparisons across the 9 evaluated devices. Attack bootstrap resampling quantifies stratum-level variability across the 80 source files rather than within-capture micro-stochasticity.
+    \item \textbf{Combined Severity Undefined:} Action severity score differences ($\Delta\text{ACS}$) are reported separately for benign and attack populations; aggregate combined scores are undefined because benign and attack evaluations are governed by distinct partition protocols.
+\end{enumerate}
+
+\subsection{Threats to System and Execution Validity}\label{subsec:systems_limitations}
+
+\begin{enumerate}
+    \item \textbf{Host-Specific Benchmarking:} Timing, throughput, and memory measurements for RQ1 and RQ4 were conducted on an x86\_64 CPU host (AMD Ryzen 5 5600H) under single-worker execution. Performance will differ on heterogeneous embedded microarchitectures.
+    \item \textbf{Portability versus Hardware Benchmarking:} ARM64 verification establishes userspace numerical portability on a governed $100 \times 115$ validation fixture. It does not establish physical execution performance on embedded NVIDIA Jetson platforms, which remains formally deferred due to hardware unavailability (\texttt{DEFERRED\_HARDWARE\_UNAVAILABLE}).
+    \item \textbf{Decision Core Boundary:} The S4 systems benchmark evaluates the integrated preprocessing, inference, consensus, and policy decision core under synthetic queue replay. It intentionally excludes physical packet capture, live 115-feature extraction, database transactions, and network switch actuation.
+    \item \textbf{Synthetic Input Drop vs. Network Packet Loss:} The $\text{DROP\_NEW}$ metric reflects queue buffer overflow within the Python decision core under severe synthetic overload; it does not correspond to physical Ethernet or Wi-Fi packet drop.
+    \item \textbf{Live Feature Extraction Parity:} While mathematical primitive parity for clean-room stream statistics has been verified in software, end-to-end live packet ingestion and feature transformation remain an active engineering boundary.
+\end{enumerate}
+
+\subsection{Formally Deferred Research Scope}\label{subsec:deferred_scope}
+
+To maintain rigorous scientific focus and prevent premature overclaims, several proposed extensions were formally deferred under Phase 00 project governance:
+\begin{itemize}
+    \item \textbf{Online Adaptation and Dynamic Deception (RQ3):} Online model retraining, threshold self-adaptation, and dynamic honeypot interaction were deferred to protect baseline detector stability and avoid non-stationary confounding factors. No empirical adaptation results are claimed.
+    \item \textbf{Production Infrastructure:} Automated 802.1Q VLAN trunk reconfiguration, enterprise SIEM integrations, and commercial cloud dashboards are classified as future engineering milestones outside the evaluated academic contribution.
+\end{itemize}

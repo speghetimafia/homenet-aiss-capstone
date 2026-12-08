@@ -1,0 +1,56 @@
+{
+  "audit_id": "M14-INTRODUCTION-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "A01-A02",
+  "target_section": "Section 1: Introduction",
+  "draft_file": "research/manuscript-evidence/drafts/M14-introduction.tex",
+  "audited_git_sha": "e21a85b53a740072f63afd951ba693643fcd471a",
+  "governing_evidence": [
+    "research/manuscript-evidence/section-evidence-packs.md",
+    "research/gates/gate-register.json",
+    "research/gates/research-scope-completion-decision.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "correction_tags": [
+    "RQ2_NO_PRESERVATION_OVERCLAIM_REMOVAL",
+    "CONTRIBUTION2_PER_SEED_MATCHED_NULL_ALIGNMENT",
+    "CONTRIBUTION3_REPORTING_AND_ANALYSIS_WORDING",
+    "RQ4_OBSERVED_SYSTEMS_ENVELOPE_ALIGNMENT"
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M14-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "We formulate and evaluate four concrete research questions under strict repository governance: RQ1... RQ2... RQ3... RQ4...",
+      "evidence_source": "research/gates/gate-register.json",
+      "metric_evaluated": "Accurate disclosure of all four RQ dispositions and outcomes",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M14-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "To maintain scientific integrity, we explicitly declare experimental boundaries: physical NVIDIA Jetson embedded benchmarking is deferred due to hardware unavailability (DEFERRED_HARDWARE_UNAVAILABLE)...",
+      "evidence_source": "research/gates/research-scope-completion-decision.json",
+      "metric_evaluated": "Explicit declaration of Jetson and live packet filtering boundaries",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M14-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "The primary contributions of this work are: (1) Leakage-Controlled Empirical Benchmark Comparison, (2) Formulation and Evaluation of Consensus-Gated Response Policies, (3) Reporting and Analysis of a Negative Detector-Fusion Result, (4) Systems Operating Envelope Characterization.",
+      "evidence_source": "research/manuscript-evidence/section-evidence-packs.md",
+      "metric_evaluated": "Defensive contribution framing without unverified claims",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_agentic_ai_claims": true,
+    "no_sota_or_superiority_claims": true,
+    "no_first_ever_assertions": true,
+    "no_omitted_rq3_deferral": true,
+    "no_preservation_or_equivalence_overclaims": true
+  },
+  "overall_audit_summary": "Block M14 passes source-backed scientific audit. Problem motivation, research questions, experimental outcomes (including negative RQ1 and deferred RQ3), and contributions are accurately aligned with repository governance."
+}

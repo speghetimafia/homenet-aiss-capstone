@@ -1,0 +1,77 @@
+{
+  "experiment_id": "HN-AISS-R4-20260818-001",
+  "attempt_id": "attempt_002",
+  "contract_id": "CONTRACT-RQ4-SYSTEMS-EVALUATION-20260818-001",
+  "contract_record_version": 3,
+  "contract_sha256": "4ccd739e1ce62d180d595dda3cf39b918085ce4c581991bef20028ac82314ef5",
+  "amendment_id": "AMEND-RQ4-PREEXEC-20260818-001",
+  "execution_runner_git_sha": "338402c750982e97cc273905a7db5dea15c3515e",
+  "preflight_version": "preflight_002",
+  "preflight_manifest_sha256": "17f13967da627286b5a5bb25c5122e922ea9da1713edd7817f90e3b40dd305ce",
+  "schedule_sha256": "85d1fa7ed90dbc4d22fcd9d7ffe2105f80f6bd4716e67375133a60402e529520",
+  "device_count": 9,
+  "devices": [
+    "Danmini_Doorbell",
+    "Ecobee_Thermostat",
+    "Ennio_Doorbell",
+    "Philips_B120N10_Baby_Monitor",
+    "Provision_PT_737E_Security_Camera",
+    "Provision_PT_838_Security_Camera",
+    "Samsung_SNH_1011_N_Webcam",
+    "SimpleHome_XCS7_1002_WHT_Security_Camera",
+    "SimpleHome_XCS7_1003_WHT_Security_Camera"
+  ],
+  "ae_seed": 42,
+  "vulnerability_context_v": 1,
+  "device_importance_d": 1,
+  "composite_risk_r": 2,
+  "policy_evaluation_mode": "ALL_P0_P1_P2",
+  "workload_partition": "BENIGN_VALIDATION",
+  "load_points": [
+    {
+      "load_id": "L0",
+      "target_rate_rec_per_sec": 1.0
+    },
+    {
+      "load_id": "L1",
+      "target_rate_rec_per_sec": 20.0
+    },
+    {
+      "load_id": "L2",
+      "target_rate_rec_per_sec": 40.0
+    },
+    {
+      "load_id": "L3",
+      "target_rate_rec_per_sec": 50.0
+    },
+    {
+      "load_id": "L4",
+      "target_rate_rec_per_sec": 60.0
+    },
+    {
+      "load_id": "L5",
+      "target_rate_rec_per_sec": 80.0
+    },
+    {
+      "load_id": "L6",
+      "target_rate_rec_per_sec": 100.0
+    },
+    {
+      "load_id": "L7",
+      "target_rate_rec_per_sec": 200.0
+    }
+  ],
+  "repetitions_per_condition": 5,
+  "measurement_duration_seconds": 10.0,
+  "warmup_decisions_per_condition": 100,
+  "queue_capacity": 1000,
+  "queue_overflow_policy": "DROP_NEW_ON_QUEUE_FULL",
+  "thread_controls": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1
+  },
+  "cpu_affinity": "CPU_AFFINITY_NOT_CONTROLLED"
+}

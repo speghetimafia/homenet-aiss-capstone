@@ -1,0 +1,38 @@
+{
+  "record_id": "B6B2-SEMANTIC-QUALIFICATION-20261204-001",
+  "status": "NO_GO",
+  "decision": "CANONICAL_PACKET_TO_115_ADAPTER_NOT_QUALIFIED",
+  "baseline_commit": "9ccf07a212dc4a55da638d390083b3fb1a520e27",
+  "adapter_version": "B6B2-PACKET-ADAPTER-0.1.0",
+  "strict_profile": "STRICT_CANONICAL_FAIL_CLOSED",
+  "engineering_profile": "ENGINEERING_UNQUALIFIED_FIXTURE_ONLY",
+  "source_evidence": {
+    "uci_dataset_doi": "10.24432/C5RC8J",
+    "afterimage_commit": "28a654b5813936380d264c0934136efda672174a",
+    "afterimage_raw_sha256": "baff6a4e490ced5c56eafdba49421b46040f9fb1b3bf268a5030aeb5cefc3836",
+    "netstat_commit": "f3cef35c8aff2ca1e6d96bc56fd3901576f73bb0",
+    "normalized_afterimage_fixture_sha256": "2046762b3db4abe92bcb792be78a5a2c30e086fddb0ba9687feb550f01738c42"
+  },
+  "oracle": {
+    "fixture": "tests/fixtures/b6b2/packet_sequences.json",
+    "result": "research/compatibility/b6b2-oracle-results.json",
+    "comparisons": 575,
+    "rtol": 1e-12,
+    "atol": 1e-12,
+    "mismatches": 129,
+    "mismatch_families": ["H", "HH"]
+  },
+  "unresolved_requirements": [
+    "N_BAIOT_EXACT_EXTRACTOR_VERSION",
+    "H_FAMILY_SOURCE_AND_SHARED_STATE_WIRING",
+    "HH_HPHP_STD_VS_VAR_SEMANTIC",
+    "PRE_OR_POST_2020_RADIUS_BEHAVIOR_FOR_THE_2018_DATASET"
+  ],
+  "downstream_effect": {
+    "frozen_model_inference": "BLOCKED",
+    "live_capture": "NOT_AUTHORIZED",
+    "s8_enforcement": "NOT_AUTHORIZED",
+    "research_findings_changed": false
+  },
+  "rollback": "Retain the dossier and raw fixture; remove only the scoped adapter/oracle integration if the engineering increment is withdrawn. Do not rewrite historical B6-B1 or sealed evidence."
+}

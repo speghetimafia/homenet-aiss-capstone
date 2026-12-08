@@ -1,0 +1,62 @@
+% =========================================================================
+% Block E01: Methodology — RQ1 Anomaly Detectors and Thresholding (Pass M6 Draft)
+% Source Evidence: research/contracts/track-a-freeze-manifest.json, model-threshold-policy-contract.json
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\subsection{Anomaly Detector Architectures and Calibration (RQ1)}\label{subsec:rq1_methodology}
+
+To address Research Question 1, we implement two complementary lightweight unsupervised anomaly-detector families suitable for edge deployment: tree-based Isolation Forest (IF) and a deep symmetric Multi-Layer Perceptron Autoencoder (AE). Both detector families are trained exclusively on per-device benign training traffic and calibrated against benign validation partitions.
+
+\subsubsection{Isolation Forest (IF)}
+
+Isolation Forest isolates anomalous data instances by recursively partitioning randomly selected features. We configure the tree ensemble with 100 base estimators ($n_{\text{estimators}} = 100$), sub-sampling size set to $\min(256, N)$ ($\text{max\_samples} = \text{'auto'}$), full feature sampling ($\text{max\_features} = 1.0$), without bootstrap replacement ($\text{bootstrap} = \text{False}$), and automatic contamination estimation ($\text{contamination} = \text{'auto'}$).
+
+For an incoming 115-dimensional standardized feature vector $x \in \mathbb{R}^{115}$, the continuous anomaly score $S_{\text{IF}}(x)$ is defined as the negated path-length decision function:
+\begin{equation}
+    S_{\text{IF}}(x) = -\text{score\_samples}(x)
+\end{equation}
+such that higher values correspond to greater anomaly likelihood.
+
+\subsubsection{Deep Autoencoder (AE)}
+
+The Autoencoder models normal network behavior by learning a compressed latent representation of benign IoT traffic and projecting it back to the original feature space. Among candidate bottleneck architectures ($115\text{-}64\text{-}32\text{-}64\text{-}115$, $115\text{-}48\text{-}16\text{-}48\text{-}115$, and $115\text{-}32\text{-}8\text{-}32\text{-}115$), the $115\text{-}64\text{-}32\text{-}64\text{-}115$ symmetric topology was selected based strictly on achieving the lowest mean benign validation reconstruction MSE across all governed training seeds.
+
+Hidden layers apply LeakyReLU activations ($\alpha = 0.1$), and the output layer utilizes linear activation. Layer weights are initialized via He/Kaiming Uniform initialization. Models are trained using the Adam optimizer with a learning rate of $\eta = 10^{-3}$, weight decay regularization of $\lambda = 10^{-5}$, mini-batch size of 256, and mean squared error (MSE) loss:
+\begin{equation}
+    \mathcal{L}_{\text{MSE}}(x, \hat{x}) = \frac{1}{115} \sum_{i=1}^{115} (x_i - \hat{x}_i)^2
+\end{equation}
+Training proceeds for a maximum of 100 epochs with early stopping monitored on benign validation loss (patience $= 10$ epochs). To account for optimization stochasticity, we evaluate five independent training realizations initialized with governed pseudo-random seeds: $\{42, 1337, 2026, 7, 99\}$. The continuous anomaly score $S_{\text{AE}}(x)$ equals the per-sample reconstruction error:
+\begin{equation}
+    S_{\text{AE}}(x) = \frac{1}{115} \|x - \hat{x}\|_2^2
+\end{equation}
+
+\subsubsection{Operating Threshold Derivation and Logical Ensemble Fusion}
+
+Binary anomaly decisions are derived by thresholding continuous scores against empirical quantile cutoffs estimated exclusively on benign validation partitions:
+\begin{equation}
+    \hat{y}_{\text{IF}}(x) = \mathbb{I}\left(S_{\text{IF}}(x) > \tau_{\text{IF}}^{(q)}\right), \quad \hat{y}_{\text{AE}}(x) = \mathbb{I}\left(S_{\text{AE}}(x) > \tau_{\text{AE}}^{(q, s)}\right)
+\end{equation}
+where $\tau_{\text{IF}}^{(q)}$ represents the $(1-q)$-th empirical score quantile on the benign validation partition for a given device, and $\tau_{\text{AE}}^{(q, s)}$ represents the corresponding $(1-q)$-th quantile for Autoencoder seed $s$. The primary operating threshold is fixed at $q = 0.01$ (allowing at most 1\% nominal benign validation false alarms), with $q = 0.05$ evaluated for secondary sensitivity analysis.
+
+Logical decision fusion combines the hard binary predictions without probabilistic calibration:
+\begin{align}
+    \hat{y}_{\text{OR}}(x) &= \hat{y}_{\text{IF}}(x) \lor \hat{y}_{\text{AE}}(x) \\
+    \hat{y}_{\text{AND}}(x) &= \hat{y}_{\text{IF}}(x) \land \hat{y}_{\text{AE}}(x)
+\end{align}
+Table~\ref{tab:detector_specifications} summarizes the architecture hyperparameters, scoring functions, and calibration scopes.
+
+\begin{table}[htbp]
+\caption{Frozen anomaly detector architectures, hyperparameters, scoring functions, and calibration rules.}\label{tab:detector_specifications}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
+\toprule
+Detector Family & Architecture / Estimators & Scoring Function & Quantile Rule & Calibration Scope \\
+\midrule
+Isolation Forest & 100 trees, $\text{max\_samples}=\text{'auto'}$ & $S_{\text{IF}} = -\text{score\_samples}(x)$ & $q = 0.01$ (primary) & Per-device benign validation \\
+Autoencoder & $115\text{-}64\text{-}32\text{-}64\text{-}115$, LeakyReLU & $S_{\text{AE}} = \frac{1}{115}\|x - \hat{x}\|_2^2$ & $q = 0.01$ (primary) & Per-device $\times$ seed validation \\
+Logical OR & $\hat{y}_{\text{IF}} \lor \hat{y}_{\text{AE}}$ & Discrete boolean OR & Hard decision & Combines thresholded outputs \\
+Logical AND & $\hat{y}_{\text{IF}} \land \hat{y}_{\text{AE}}$ & Discrete boolean AND & Hard decision & Combines thresholded outputs \\
+\bottomrule
+\end{tabular*}
+\end{table}

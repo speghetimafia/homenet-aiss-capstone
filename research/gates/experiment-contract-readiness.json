@@ -1,0 +1,437 @@
+{
+  "record_id": "EXP-GATE-00",
+  "record_kind": "experiment_contract_readiness_gate",
+  "schema_version": "1.0.0",
+  "record_version": 11,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "passed",
+  "research_gate_status": "approved",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [
+      "GSD-PHASE0-VALIDATORS-PASS",
+      "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+    ],
+    "research_gate": [
+      "HUMAN-PHASE0-APPROVAL-20260815",
+      "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+    ],
+    "hypothesis": []
+  },
+  "gate_ref": "EXP-GATE-00",
+  "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+  "created_by_plan": "00-03",
+  "created_date": "2026-08-14",
+  "scope": "Task 2 data, mapping, split/leakage, feature, and public-to-live contract readiness plus Task 3 proposed preprocessing, model, threshold, detector-reliability, and response-policy procedures.",
+  "readiness_status": "approved",
+  "readiness_semantics": "Task 2 and Task 3 records are ready for scientific review as proposed/unresolved contracts; they do not freeze datasets, splits, features, models, hyperparameters, thresholds, policy weights, action utilities, statistical tests, adaptation mechanisms, research gates, hypotheses, or publication claims.",
+  "artifact_hashes": [
+    {
+      "path": "research/contracts/dataset-registry.json",
+      "sha256": "b951429d8eff3f2679917ba0e81253d3189d0e2522961bd089ac50e025b2aab1",
+      "status": "proposed-with-nbaiot-manifest-evidence"
+    },
+    {
+      "path": "research/contracts/mapping-contract.json",
+      "sha256": "b41e2df3ee7dea980813cf39b50e21ad9f50e10a3d5de18becc84b0f20ec038d",
+      "status": "proposed-with-nbaiot-mapping-evidence"
+    },
+    {
+      "path": "research/contracts/split-leakage-contract.json",
+      "sha256": "8a2015b044dc1b948ec3df3c128d5f76248539b0556dbc6de8cdab8c730015e7",
+      "status": "proposed-with-nbaiot-split-blocker"
+    },
+    {
+      "path": "research/contracts/feature-public-live-contract.json",
+      "sha256": "76c4f81a4d3b684ecd2e33f6d5ca144a67ad3423e7e723a61bf59d4e39917bc8",
+      "status": "proposed-with-nbaiot-public-schema-evidence"
+    },
+    {
+      "path": "research/contracts/model-threshold-policy-contract.json",
+      "sha256": "a65d6121d37ed0108cff65b86443047c6e0a63caa1a3c37cc4075f73b4c450fc",
+      "status": "task3-proposed-with-unresolved-decisions"
+    },
+    {
+      "path": "schemas/phase0/research-contract.schema.json",
+      "sha256": "c9325f16ea74051167c3d328f6fae360a9ba25105801999243680a3206bcb445",
+      "status": "validator-manifest-support"
+    }
+  ],
+  "dataset_classifications": [
+    {
+      "dataset_id": "DS-IOT23-V2",
+      "classification": "DEFERRED_SECONDARY_VALIDATION",
+      "reason": "Deferred secondary validation candidate; storage deficit, WIP mutable upstream, and unresolved v2 license; provenance locked in A2PRE-CANON."
+    },
+    {
+      "dataset_id": "DS-NBAIOT-UCI-2018",
+      "classification": "ACTIVE_FROZEN",
+      "reason": "Sole active primary public benchmark dataset for Track A (RQ1 per-device benign-normality detector evaluation); acquisition manifest satisfied by MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B."
+    },
+    {
+      "dataset_id": "DS-TONIOT-UNSW-2021",
+      "classification": "DEFERRED_SECONDARY_VALIDATION",
+      "reason": "Deferred secondary validation candidate; not acquired; not required for initial active RQ1 benchmark."
+    },
+    {
+      "dataset_id": "DS-EDGEIIOTSET-2022",
+      "classification": "DEFERRED_SECONDARY_VALIDATION",
+      "reason": "Deferred secondary validation candidate; not acquired; not required for initial active RQ1 benchmark."
+    },
+    {
+      "dataset_id": "DS-UNSWNB15-2015",
+      "classification": "REJECT_FOR_CURRENT_RQ",
+      "reason": "General NIDS cyber-range dataset, not retained for current HomeNet-AiSS IoT/home-IoT RQs."
+    }
+  ],
+  "downstream_dependencies": [
+    {
+      "plan": "00-03 Task 3",
+      "dependency": "Complete model, threshold, preprocessing, and policy procedure records for every retained source where applicable."
+    },
+    {
+      "plan": "00-04",
+      "dependency": "Metric, statistical, ablation, and evidence-ledger choices must resolve threshold objective and policy outcome priorities."
+    },
+    {
+      "plan": "00-05",
+      "dependency": "RQ3 survival, confirmed-malicious criteria, adaptation component, held-out protocol, and safety/rollback criteria remain gated."
+    },
+    {
+      "plan": "00-06",
+      "dependency": "Human approval/freeze decision and hash-frozen Phase 0 gate."
+    }
+  ],
+  "freeze_criteria": [
+    {
+      "id": "EXP-FREEZE-01",
+      "criterion": "Every retained dataset has exact identity, authoritative source, release/date/version, access terms, and acquisition procedure.",
+      "ready": false,
+      "blocker_refs": [
+        "UR-DATASET-IOT23-LICENSE-001",
+        "UR-DATASET-TONIOT-VERSION-HASH-001",
+        "UR-DATASET-EDGEIIOTSET-TERMS-HASH-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-02",
+      "criterion": "Every publication-grade dataset source has a recorded SHA-256 manifest or documented official checksum.",
+      "ready": false,
+      "blocker_refs": [
+        "UR-DATASET-IOT23-HASH-001",
+        "UR-DATASET-TONIOT-VERSION-HASH-001",
+        "UR-DATASET-EDGEIIOTSET-TERMS-HASH-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-03",
+      "criterion": "Device, class, attack-family, attack-variant, benign, malicious, unknown, ambiguous, and exclusion mappings are complete from acquired sources.",
+      "ready": false,
+      "blocker_refs": [
+        "UR-MAP-IOT23-LABEL-VOCAB-001",
+        "UR-MAP-TONIOT-LABELS-001",
+        "UR-MAP-EDGEIIOTSET-LABELS-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-04",
+      "criterion": "Train/validation/final-test and any held-out family or variant roles are assigned with disjoint grouping and contamination controls.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-SPLIT-IOT23-ASSIGNMENT-001",
+        "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+        "UR-SPLIT-NBAIOT-DEVICE-001",
+        "UR-SPLIT-TONIOT-EVENT-001",
+        "UR-SPLIT-EDGEIIOTSET-GROUP-001"
+      ],
+      "evidence_refs": [
+        "SPLIT-NBAIOT-UCI-PROPOSED-001"
+      ],
+      "approval_semantics": "N-BaIoT per-device 60/20/20 contiguous split procedure proposed and ready for human freeze."
+    },
+    {
+      "id": "EXP-FREEZE-05",
+      "criterion": "Feature schema and public-to-live mappings are approved with exact, approximate, unavailable, or unresolved classifications resolved for retained comparisons.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-FEATURE-IOT23-ZEEK-SCAPY-001",
+        "UR-FEATURE-NBAIOT-LIVE-EQUIV-001",
+        "UR-FEATURE-TONIOT-SCHEMA-001",
+        "UR-FEATURE-EDGEIIOTSET-SCHEMA-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-06",
+      "criterion": "Final-test access semantics are evaluation-only after freeze and cannot tune preprocessing, features, models, thresholds, policies, costs, or adaptation choices.",
+      "ready": true,
+      "evidence_refs": [
+        "SPLIT-IOT23-V2-PROPOSED-001",
+        "SPLIT-NBAIOT-UCI-PROPOSED-001",
+        "SPLIT-TONIOT-UNSW-PROPOSED-001",
+        "SPLIT-EDGEIIOTSET-PROPOSED-001"
+      ],
+      "approval_semantics": "Terminology/readiness only; this does not approve final splits."
+    },
+    {
+      "id": "EXP-FREEZE-07",
+      "criterion": "No contract_status is frozen before Plan 00-06 approval.",
+      "ready": true,
+      "approval_semantics": "Engineering validation only; final research approval remains pending."
+    },
+    {
+      "id": "EXP-FREEZE-08",
+      "criterion": "Every retained feature schema has preprocessing fit/transform scope, unknown-category handling, missing-value procedure, feature-selection rule, freeze point, and provenance/serialization requirements.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-PREPROCESSING-SCALER-001",
+        "UR-FEATURE-SELECTION-001"
+      ],
+      "evidence_refs": [
+        "PREPROC-FS-IOT23-ZEEK-FLOW-V1-001",
+        "PREPROC-FS-NBAIOT-STREAM-STATS-V1-001",
+        "PREPROC-FS-TONIOT-NETWORK-V1-001",
+        "PREPROC-FS-EDGEIIOTSET-SELECTED-V1-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-09",
+      "criterion": "Retained IF, AE, and feasible IF+AE/ensemble candidate spaces have bounded ranges, validation-only selection criteria, seed policy, resource constraints, and freeze point.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-MODEL-HYPERPARAM-RANGES-001",
+        "UR-MODEL-SELECTION-OBJECTIVE-001",
+        "UR-MODEL-SEED-001"
+      ],
+      "evidence_refs": [
+        "MODEL-RQ1-IF-001",
+        "MODEL-RQ1-AE-001",
+        "MODEL-RQ1-ENSEMBLE-001",
+        "MODELSEL-RQ1-001",
+        "SEED-DETERMINISM-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-10",
+      "criterion": "Threshold-selection procedure defines validation-only candidate generation, objective, comparison boundary, tie handling, numeric precision, fail-safe invalid-validation behavior, and freeze point.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-THRESHOLD-OBJECTIVE-001",
+        "UR-THRESHOLD-TIE-SECONDARY-001"
+      ],
+      "evidence_refs": [
+        "THR-RQ1-RQ2-VALIDATION-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-11",
+      "criterion": "Detector-consensus/model-agreement reliability proxy defines score comparability, common-scale or decision semantics, single-model fallback, validation analysis, freeze point, and final-test prohibition.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-RELIABILITY-FORMULA-001"
+      ],
+      "evidence_refs": [
+        "REL-RQ2-MODEL-AGREEMENT-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-12",
+      "criterion": "RQ2 policy baselines P0-P3 define inputs, context-signal provenance, action vocabulary, selection procedure, metric/cost dependencies, fairness rules, and freeze point.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-POLICY-COST-001",
+        "UR-POLICY-ACTION-UTILITY-001"
+      ],
+      "evidence_refs": [
+        "POLICY-RQ2-P0-001",
+        "POLICY-RQ2-P1-001",
+        "POLICY-RQ2-P2-001",
+        "POLICY-RQ2-P3-001",
+        "ACTION-VOCAB-001",
+        "POLICY-COST-SEVERITY-001",
+        "BASELINE-FAIRNESS-001"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-13",
+      "criterion": "RQ3 adaptation design remains explicitly unresolved and routed to Plan 00-05 without selecting an adaptation mechanism in Plan 00-03.",
+      "ready": true,
+      "blocker_refs": [
+        "UR-RQ3-ADAPTATION-MECHANISM-001",
+        "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+        "UR-MAP-IOT23-RQ3-VARIANT-001"
+      ],
+      "evidence_refs": [
+        "rq3_boundary"
+      ]
+    },
+    {
+      "id": "EXP-FREEZE-14",
+      "criterion": "Final-test prohibition covers preprocessing, feature, model, threshold, reliability-proxy, policy, cost, and adaptation choices.",
+      "ready": true,
+      "evidence_refs": [
+        "final_test_prohibition",
+        "THR-RQ1-RQ2-VALIDATION-001",
+        "BASELINE-FAIRNESS-001"
+      ],
+      "approval_semantics": "Terminology/readiness only; this does not approve final methodology."
+    }
+  ],
+  "unresolved_blockers": [
+    {
+      "blocker_id": "BLK-EXP-DATASET-MANIFESTS-001",
+      "source_refs": [
+        "UR-DATASET-IOT23-HASH-001",
+        "UR-DATASET-TONIOT-VERSION-HASH-001",
+        "UR-DATASET-EDGEIIOTSET-TERMS-HASH-001"
+      ],
+      "required_action": "Satisfied for active dataset DS-NBAIOT-UCI-2018; deferred secondary validation datasets marked deferred_scope and do not block Phase 0 while outside active frozen experiment set.",
+      "dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": "manifest evidence satisfied by MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+        "DS-IOT23-V2": "deferred_scope (does not block active Phase 0 scope while deferred)",
+        "DS-TONIOT-UNSW-2021": "deferred_scope (does not block active Phase 0 scope while deferred)",
+        "DS-EDGEIIOTSET-2022": "deferred_scope (does not block active Phase 0 scope while deferred)"
+      }
+    },
+    {
+      "blocker_id": "BLK-EXP-FINAL-SPLITS-001",
+      "source_refs": [
+        "UR-SPLIT-IOT23-ASSIGNMENT-001",
+        "UR-SPLIT-NBAIOT-DEVICE-001",
+        "UR-SPLIT-TONIOT-EVENT-001",
+        "UR-SPLIT-EDGEIIOTSET-GROUP-001"
+      ],
+      "required_action": "N-BaIoT per-device 60/20/20 contiguous split procedure is frozen for active dataset DS-NBAIOT-UCI-2018; deferred secondary validation datasets do not block Phase 0.",
+      "status": "satisfied_for_nbaiot_per_device_split"
+    },
+    {
+      "blocker_id": "BLK-EXP-FEATURE-EQUIVALENCE-001",
+      "source_refs": [
+        "UR-FEATURE-IOT23-ZEEK-SCAPY-001",
+        "UR-FEATURE-NBAIOT-LIVE-EQUIV-001",
+        "UR-FEATURE-TONIOT-SCHEMA-001",
+        "UR-FEATURE-EDGEIIOTSET-SCHEMA-001"
+      ],
+      "required_action": "N-BaIoT 115-feature public representation is KNOWN and SATISFIED as the Track A benchmark feature representation for offline RQ1. Live FlowBuilder equivalence remains NOT_ESTABLISHED and is a separate systems limitation.",
+      "dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": "internal public schema consistency satisfied; live FlowBuilder equivalence not established"
+      },
+      "status": "satisfied_for_offline_benchmark"
+    },
+    {
+      "blocker_id": "BLK-EXP-RQ3-HOLDOUT-001",
+      "source_refs": [
+        "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+        "UR-MAP-IOT23-RQ3-VARIANT-001"
+      ],
+      "required_action": "Plan 00-05 must determine whether any retained source can support leakage-safe RQ3 held-out variant/family evaluation."
+    },
+    {
+      "blocker_id": "BLK-EXP-PREPROCESSING-001",
+      "source_refs": [
+        "UR-PREPROCESSING-SCALER-001",
+        "UR-FEATURE-SELECTION-001"
+      ],
+      "required_action": "StandardScaler, float64 dtype, 115-column header order, and training-only fit scope frozen for active dataset DS-NBAIOT-UCI-2018.",
+      "status": "satisfied_for_nbaiot_preprocessing"
+    },
+    {
+      "blocker_id": "BLK-EXP-MODEL-SELECTION-001",
+      "source_refs": [
+        "UR-MODEL-HYPERPARAM-RANGES-001",
+        "UR-MODEL-SELECTION-OBJECTIVE-001",
+        "UR-MODEL-SEED-001"
+      ],
+      "required_action": "IF candidate space, lightweight AE candidate architectures, 5-seed list, and benign-only validation selection rules frozen for DS-NBAIOT-UCI-2018.",
+      "status": "satisfied_for_nbaiot_model_selection"
+    },
+    {
+      "blocker_id": "BLK-EXP-THRESHOLD-001",
+      "source_refs": [
+        "UR-THRESHOLD-OBJECTIVE-001",
+        "UR-THRESHOLD-TIE-SECONDARY-001"
+      ],
+      "required_action": "Validation empirical quantile procedure (target FPR = 0.01) and per-device threshold rules frozen for DS-NBAIOT-UCI-2018.",
+      "status": "satisfied_for_nbaiot_threshold_selection"
+    },
+    {
+      "blocker_id": "BLK-EXP-RELIABILITY-001",
+      "source_refs": [
+        "UR-RELIABILITY-FORMULA-001"
+      ],
+      "required_action": "Detector consensus formula C(x) = agreement(IF, AE) and Track A logical OR/AND ensemble rules frozen for DS-NBAIOT-UCI-2018.",
+      "status": "satisfied_for_nbaiot_reliability_consensus"
+    },
+    {
+      "blocker_id": "BLK-EXP-POLICY-COST-001",
+      "source_refs": [
+        "UR-POLICY-COST-001",
+        "UR-POLICY-ACTION-UTILITY-001"
+      ],
+      "required_action": "P0, P1, P2 policy logic, action vocabulary, cost weights, UCR, ACR, and matched-evidence fairness rules are frozen for RQ2.",
+      "status": "satisfied_for_rq2_policy_contract"
+    },
+    {
+      "blocker_id": "BLK-EXP-RQ3-ADAPTATION-001",
+      "source_refs": [
+        "UR-RQ3-ADAPTATION-MECHANISM-001"
+      ],
+      "required_action": "Plan 00-05 must determine RQ3 survival, confirmed-malicious criteria, adaptation component, leakage protections, and validation/rollback criteria."
+    }
+  ],
+  "human_decisions_required": [
+    "Select final retained dataset roles and reject/defer any sources that cannot support the final RQs.",
+    "Approve exact scenario/device/event/attack grouping and final-test freeze point.",
+    "Approve ambiguous-label and exclusion rules after source-file inspection.",
+    "Approve feature schema and public-to-live mapping caveats.",
+    "Approve preprocessing, feature-selection, model candidate-space, seed, model-selection, threshold-selection, detector-reliability, policy, action-severity, and baseline-fairness procedures.",
+    "Confirm whether RQ3 survives after dataset/holdout feasibility review."
+  ],
+  "downstream_unlocks": {
+    "after_task_2": [
+      "Task 3 may author proposed model, threshold, preprocessing, and policy procedures using these data/mapping/split/feature records."
+    ],
+    "after_task_3": [
+      "Plan 00-04 may author evaluation metrics and statistical methodology using the proposed experiment contract as input after human verification."
+    ],
+    "not_unlocked": [
+      "research-ready detector implementation",
+      "research-ready response-policy implementation",
+      "live network control",
+      "deception/adaptation implementation",
+      "publication-grade final evaluation"
+    ]
+  },
+  "evidence_refs": [
+    "EVID-0002",
+    "EVID-0006",
+    "EVID-0007",
+    "EVID-0008",
+    "GAP-0003",
+    "RU-0002",
+    "RU-0009",
+    "RU-0014"
+  ],
+  "r1_revision_status": {
+    "revision_id": "R1-NBAIOT-ACQUISITION-MAPPING-001",
+    "dataset_id": "DS-NBAIOT-UCI-2018",
+    "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+    "status": "partial_blocker_resolution_for_dataset_only",
+    "global_gate_status_unchanged": true,
+    "gates_remain_pending": true
+  },
+  "r2_revision_status": {
+    "revision_id": "R2-ACTIVE-EXPERIMENTAL-SCOPE-FREEZE-001",
+    "active_dataset_id": "DS-NBAIOT-UCI-2018",
+    "deferred_datasets": [
+      "DS-IOT23-V2",
+      "DS-TONIOT-UNSW-2021",
+      "DS-EDGEIIOTSET-2022"
+    ],
+    "track_a": "DS-NBAIOT-UCI-2018 (RQ1)",
+    "track_b": "Controlled HomeNet-AiSS Edge Testbed / Replay (RQ2)",
+    "global_gate_status_unchanged": true,
+    "gates_remain_pending": true
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "registry_id": "FIGURE-REGISTRY-20260820",
+  "record_kind": "manuscript_figure_registry",
+  "schema_version": "1.0.0",
+  "total_figures": 8,
+  "figures": [
+    {
+      "figure_id": "F1",
+      "intended_section": "HomeNet-AiSS Design / System Architecture",
+      "caption": "HomeNet-AiSS architecture and evaluated system boundary. The governed scientific experiments operate on precomputed 115-feature vectors; the current live ingestion component terminates before the unresolved exact packet-to-115-feature compatibility boundary.",
+      "source_evidence": [
+        "research/contracts/rq2-policy-evaluation-contract.json",
+        "src/homenet_aiss/policies/evaluator.py"
+      ],
+      "source_file": "research/manuscript-evidence/figures/fig1_system_architecture.tex",
+      "generation_method": "LaTeX TikZ Native Diagram",
+      "axes_or_encoding": "Block diagram illustrating dataflow: Traffic Input -> Preprocessing -> Parallel Detectors (IF, AE) -> Discrete Consensus C in {0,1} -> Risk Fusion R = V + D -> Response Policy Selection -> Action Output -> Evidence Ledger",
+      "scientific_interpretation": "Illustrates the exact evaluation topology, clear separation between detection and policy logic, and the isolated decision boundary.",
+      "prohibited_interpretation": "Must not depict live network packet sniffing or kernel iptables actuation as empirical testbed components.",
+      "status": "READY_FOR_TYPESETTING"
+    },
+    {
+      "figure_id": "F2",
+      "intended_section": "HomeNet-AiSS Design / Response Policy Formulation",
+      "caption": "Scientific response-policy decision flow mapping primary anomaly indicator (A), vulnerability context (V), device criticality (D), and binary detector consensus (C) across policies P0, P1, and P2.",
+      "source_evidence": [
+        "research/contracts/rq2-policy-evaluation-contract.json"
+      ],
+      "generation_script": "scripts/generate_manuscript_figures.py",
+      "axes_or_encoding": "Decision tree / flow diagram contrasting baseline P0 (anomaly -> block), contextual P1 (risk-modulated rate limit vs block), and consensus-gated P2 (demoting action severity exclusively when C = 0).",
+      "scientific_interpretation": "Visually formalizes how consensus disagreement (C = 0) enables selective action demotion to mitigate unnecessary containment on benign traffic.",
+      "prohibited_interpretation": "Must not describe C as a calibrated probability or optimal Bayesian posterior.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F3",
+      "intended_section": "Datasets and Experimental Setup",
+      "caption": "Leakage-controlled dataset partitioning and preprocessing pipeline across 9 N-BaIoT devices, showing source-order contiguous 60/20/20 benign split and 80 isolated attack strata.",
+      "source_artifacts": [
+        "research/contracts/split-leakage-contract.json",
+        "research/contracts/track-a-freeze-manifest.json"
+      ],
+      "generation_script": "scripts/generate_manuscript_figures.py",
+      "axes_or_encoding": "Flow diagram showing raw CSV -> Train Benign (60%, StandardScaler fit) -> Out-of-sample transform -> Validation Benign (20%, Quantile fitting) -> Final Test Benign (20%) + Final Test Attack (80 strata, 6.5M rows) -> Evaluation.",
+      "scientific_interpretation": "Documents strict data hygiene: scalers and thresholds are fit without exposure to final-test benign or attack data.",
+      "prohibited_interpretation": "Must not call the contiguous split a temporal split without authoritative timestamp provenance.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F4",
+      "intended_section": "Results — RQ1 Anomaly Detection Trade-offs",
+      "caption": "Macro-F1 vs. Macro-FPR detection performance and multi-objective Pareto frontier across detector families on N-BaIoT final test set at primary operating threshold q=0.01.",
+      "source_evidence": [
+        "research/results/rq1-detection-resource-pareto.csv",
+        "research/gates/rq1-gate-closure.json"
+      ],
+      "generation_script": "scripts/plot_rq1_pareto.py",
+      "axes_or_encoding": "X-axis: Macro-FPR (log scale, lower is better); Y-axis: Macro-F1 (linear scale, higher is better); Discrete points for AE, IF, AND, OR with Pareto frontier line.",
+      "scientific_interpretation": "Demonstrates that standalone AE achieves the highest Macro-F1 (0.8164), while IF and AND occupy low-FPR operating points, and the OR ensemble is strictly dominated by AE.",
+      "prohibited_interpretation": "Must not claim universal detector superiority beyond the evaluated benchmark.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F5",
+      "intended_section": "Results — RQ1 Computational Cost",
+      "caption": "Throughput vs. batch size (1, 16, 64, 256, 1024) across Isolation Forest, Autoencoder, and Combined pipeline on single-threaded x86_64 CPU.",
+      "source_evidence": [
+        "research/results/rq1-resource-summary.csv"
+      ],
+      "generation_script": "scripts/plot_rq1_resources.py",
+      "axes_or_encoding": "X-axis: Batch size (log2 scale); Y-axis: Throughput in rows/sec (log10 scale); Series for Standalone AE, Standalone IF, Combined Pipeline.",
+      "scientific_interpretation": "Illustrates that Autoencoder throughput scales from 703.6 to 267,547.7 rows/s, substantially outperforming Isolation Forest (65.3 to 48,554.4 rows/s) across all batch sizes.",
+      "prohibited_interpretation": "Must not represent x86 CPU timings as NVIDIA Jetson Nano edge performance.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F6",
+      "intended_section": "Results — RQ2 Response Policy Evaluation",
+      "caption": "Response policy contrast between P2 and P1: (a) Forest plot of paired unnecessary containment rate differences Delta_UCR with 95% moving block bootstrap CIs across 5 autoencoder seeds; (b) Action severity difference Delta_ACS for benign vs. attack populations.",
+      "source_evidence": [
+        "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/statistical_summary.json"
+      ],
+      "generation_script": "scripts/plot_rq2_policy_contrast.py",
+      "axes_or_encoding": "Subplot (a): Y-axis: Seeds (42, 1337, 2026, 7, 99) and Mean, X-axis: Delta_UCR with 95% MBB CIs; Subplot (b): Paired bars for Benign Delta_ACS (-0.00643) vs Attack Delta_ACS (0.00000).",
+      "scientific_interpretation": "Shows that consensus gating systematically reduces unnecessary benign containment (all CIs < 0, p = 0.00050) and benign action severity, while observed attack containment difference is zero across 80 strata.",
+      "prohibited_interpretation": "Must not pool per-seed intervals into a single pooled CI, nor claim Delta_ACR=0 constitutes equivalence or non-inferiority proof.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F7",
+      "intended_section": "Results — RQ4 Systems Operating Envelope",
+      "caption": "Integrated decision-pipeline throughput, completion rate, accepted-work backlog, and synthetic DROP_NEW loss percentage across offered load grid (1 to 200 records/s) on x86_64 host.",
+      "source_evidence": [
+        "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+        "research/results/rq4/analysis/summary_table.json"
+      ],
+      "generation_script": "scripts/plot_rq4_system_envelope.py",
+      "axes_or_encoding": "Dual-axis plot: X-axis: Offered load (1, 20, 40, 50, 60, 80, 100, 200 rec/s); Left Y-axis: Completion rate (rec/s) with ideal tracking line; Right Y-axis: DROP_NEW loss % and backlog records.",
+      "scientific_interpretation": "Visually highlights the saturation transition bracket between 50 and 60 rec/s, the 57–58 rec/s completion plateau, and the onset of 21.36% DROP_NEW loss at 200 rec/s.",
+      "prohibited_interpretation": "Must not describe 50 rec/s as maximum guaranteed capacity or DROP_NEW as network packet loss.",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "figure_id": "F8",
+      "intended_section": "Results — RQ4 Systems Operating Envelope",
+      "caption": "Worker service time vs. queue waiting time scaling under increasing offered load, showing median service time stability alongside sharp queue delay escalation under overload.",
+      "source_evidence": [
+        "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+        "research/results/rq4/analysis/summary_table.json"
+      ],
+      "generation_script": "scripts/plot_rq4_latencies.py",
+      "axes_or_encoding": "X-axis: Offered load (rec/s); Y-axis: Latency in milliseconds/seconds (log scale); Series for Worker Service Median (16.9–17.6 ms), Service p99, Queue Wait Median, Queue Wait p99 (0.67 ms to 17.34 s).",
+      "scientific_interpretation": "Demonstrates that individual record compute time remains bounded while queuing delay is the dominant latency component under system saturation.",
+      "prohibited_interpretation": "Must not confuse internal worker compute latency with network transmission or live firewall latency.",
+      "status": "EVIDENCE_READY"
+    }
+  ]
+}

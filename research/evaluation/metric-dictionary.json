@@ -1,0 +1,1354 @@
+{
+  "record_id": "metric-dictionary-00",
+  "record_kind": "metric_dictionary",
+  "schema_version": "1.0.0",
+  "record_version": 6,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed_frozen",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EVAL-GATE-00",
+  "scope": "Plan 00-04 Task 2 proposed metric dictionary. This file defines procedures and applicability before outcomes exist; it contains no experiment results and does not select final primary metrics.",
+  "id_conventions": {
+    "metric": "MET-<family>-<slug>-<NNN>",
+    "episode": "EVAL-EP-<rq>-<scope>-<NNN>",
+    "pairing_key": "PAIR-<rq>-<scope>-<NNN>",
+    "raw_schema": "RAW-<scope>-<NNN>",
+    "derived_schema": "DER-<scope>-<NNN>"
+  },
+  "shared_rules": {
+    "zero_denominator": "Report undefined_not_applicable with denominator metadata; never convert to zero performance.",
+    "missing_label": "Exclude from supervised metric numerator/denominator, preserve count as missing_label_count, and report data-quality status.",
+    "precision": "Raw calculations preserve full stored precision. Rounding is presentation-only and rounded values must not feed later statistical tests.",
+    "tie_reporting": "Use declared comparator order or stable ID order for display only; equal or near-equal displayed results must not imply a winner.",
+    "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+    "aggregation_warning": "Do not silently average rates across unequal denominators; macro aggregation must list contributing units and undefined units."
+  },
+  "aggregation_hierarchy": [
+    {
+      "aggregation_id": "AGG-MICRO-001",
+      "name": "micro",
+      "rule": "Pool eligible counts across contributing units before computing a rate.",
+      "undefined_unit_rule": "Units with zero eligible denominator contribute no numerator or denominator and are reported separately."
+    },
+    {
+      "aggregation_id": "AGG-MACRO-001",
+      "name": "macro",
+      "rule": "Compute the metric within each declared subgroup, then average subgroup metric values with equal subgroup weight.",
+      "undefined_unit_rule": "Subgroups with undefined metrics are excluded from the macro value and listed with reason; they are not converted to zero."
+    },
+    {
+      "aggregation_id": "AGG-PER-DEVICE-001",
+      "name": "per-device",
+      "rule": "Group by canonical device identity where available."
+    },
+    {
+      "aggregation_id": "AGG-PER-DEVICE-CLASS-001",
+      "name": "per-device-class",
+      "rule": "Group by canonical device class."
+    },
+    {
+      "aggregation_id": "AGG-PER-ATTACK-FAMILY-001",
+      "name": "per-attack-family",
+      "rule": "Group eligible attack units by canonical attack family or approved variant."
+    },
+    {
+      "aggregation_id": "AGG-PER-DATASET-001",
+      "name": "per-dataset",
+      "rule": "Group by dataset_id and split role."
+    },
+    {
+      "aggregation_id": "AGG-PER-RUN-SEED-001",
+      "name": "per-run-seed",
+      "rule": "Group by experiment attempt and seed/run identity."
+    }
+  ],
+  "evaluation_episode_tracer": {
+    "episode_id": "EVAL-EP-RQ2-MATCHED-P1-P2-001",
+    "episode_status": "schema_illustration_non_executed",
+    "rq_ref": "RQ2",
+    "hypothesis_ref": "H2",
+    "dataset_id": "DS-IOT23-V2",
+    "mapping_ref": "MAP-IOT23-V2-001",
+    "split_ref": "SPLIT-IOT23-V2-PROPOSED-001",
+    "split_role": "final_test_or_locked_evaluation_role_after_freeze",
+    "feature_schema_ref": "FS-IOT23-ZEEK-FLOW-V1",
+    "preprocessing_ref": "PREPROC-FS-IOT23-ZEEK-FLOW-V1-001",
+    "model_refs": [
+      "MODEL-RQ1-IF-001",
+      "MODEL-RQ1-AE-001",
+      "MODEL-RQ1-ENSEMBLE-001"
+    ],
+    "threshold_ref": "THR-RQ1-RQ2-VALIDATION-001",
+    "policy_variant_refs": [
+      "POLICY-RQ2-P1-001",
+      "POLICY-RQ2-P2-001"
+    ],
+    "reliability_proxy_ref": "REL-RQ2-MODEL-AGREEMENT-001",
+    "action_vocab_ref": "ACTION-VOCAB-001",
+    "cost_contract_ref": "POLICY-COST-SEVERITY-001",
+    "scenario_or_group_ref": "required_before_execution",
+    "device_or_class_ref": "required_before_execution",
+    "session_or_flow_group_ref": "required_before_execution",
+    "seed_or_run_ref": "required_before_execution",
+    "pairing_key_ref": "PAIR-RQ2-POLICY-MATCHED-001",
+    "result_values": "not_recorded"
+  },
+  "pairing_keys": [
+    {
+      "pairing_key_id": "PAIR-RQ2-POLICY-MATCHED-001",
+      "purpose": "Ensure P1 and P2 are compared on the same underlying frozen evaluation evidence, not merely the same dataset.",
+      "included_fields": [
+        "dataset_id",
+        "mapping_ref",
+        "split_ref",
+        "split_role",
+        "feature_schema_ref",
+        "preprocessing_ref",
+        "model_config_ref",
+        "threshold_ref",
+        "scenario_or_group_ref",
+        "session_or_flow_group_ref",
+        "device_or_class_ref",
+        "canonical_binary_label",
+        "attack_family_or_variant_ref_if_applicable",
+        "seed_or_run_ref"
+      ],
+      "excluded_fields": [
+        "policy_variant_ref",
+        "derived_metric_value",
+        "interpretation"
+      ],
+      "non_pairing_rule": "Records must not be paired if they only share dataset_id while differing in scenario, session/flow group, model configuration, threshold, preprocessing, split role, or seed/run identity.",
+      "status": "proposed"
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "MET-DETECT-CONFUSION-COUNTS-001",
+      "family": "detection",
+      "name": "confusion-matrix counts",
+      "definition": "Counts of TP, FP, TN, and FN from canonical binary labels and frozen detector decisions.",
+      "formula": "TP, FP, TN, FN count definitions from label x detector_decision table",
+      "numerator": "not_applicable_counts",
+      "denominator": "eligible labeled evaluation units",
+      "unit": "count",
+      "direction": "descriptive",
+      "applicability": "Binary benign/malicious labeled units only.",
+      "aggregation_unit": "evaluation unit, then declared aggregation group",
+      "grouping_level": [
+        "micro",
+        "per-device",
+        "per-device-class",
+        "per-attack-family",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where policy comparison consumes detector evidence",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "frozen_detector_decision",
+        "pairing_key",
+        "model_config_ref",
+        "threshold_ref"
+      ],
+      "derived_fields": [
+        "tp_count",
+        "fp_count",
+        "tn_count",
+        "fn_count",
+        "eligible_count",
+        "missing_label_count",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if no eligible labeled units exist for the requested group.",
+      "empty_input_behavior": "Emit undefined_empty_input with zero eligible_count.",
+      "missing_label_behavior": "Missing or ambiguous labels are counted separately and excluded from TP/FP/TN/FN.",
+      "precision_rounding_reporting_rule": "Counts are integers; display all counts without rounding.",
+      "interval_estimate_applicability": "Intervals apply to rates derived from counts, not the raw counts themselves.",
+      "interpretation_limits": "Counts alone do not establish superiority without declared aggregation and comparison protocol.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-PRECISION-001",
+      "family": "detection",
+      "name": "precision / positive predictive value",
+      "definition": "Among detector-positive evaluation units, the fraction that are eligible malicious units.",
+      "formula": "TP / (TP + FP)",
+      "numerator": "true_positive_count",
+      "denominator": "true_positive_count + false_positive_count",
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "applicability": "Binary labeled detector outputs with at least one detector-positive unit.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where relevant",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "frozen_detector_decision",
+        "model_config_ref",
+        "threshold_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when TP + FP is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Exclude missing/ambiguous labels and report excluded count.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; presentation precision unresolved until Plan 00-06 or approved Task 2 review.",
+      "interval_estimate_applicability": "Applicable where denominator and independence/grouping assumptions support an interval.",
+      "interpretation_limits": "Precision is prevalence-sensitive and must be interpreted with recall and class-balance context.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-RECALL-TRACE-001",
+      "family": "detection",
+      "name": "recall / true-positive rate",
+      "definition": "Among eligible malicious evaluation units, the fraction whose frozen detector decision is positive.",
+      "formula": "TP / (TP + FN)",
+      "numerator": "true_positive_count",
+      "denominator": "true_positive_count + false_negative_count",
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "applicability": "Eligible attack/malicious units only; eligibility comes from locked mapping and split contracts.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-attack-family",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "frozen_detector_decision",
+        "normalized_anomaly_score_ref",
+        "model_config_ref",
+        "threshold_ref",
+        "split_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "undefined_reason_if_any",
+        "raw_input_refs",
+        "analysis_code_ref",
+        "analysis_config_ref"
+      ],
+      "undefined_behavior": "Undefined when TP + FN is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input with denominator metadata.",
+      "missing_label_behavior": "Exclude missing/ambiguous labels and report excluded count.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; rounding is presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "Recall must be interpreted with false-positive behavior and policy burden.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-FPR-001",
+      "family": "detection",
+      "name": "false-positive rate",
+      "definition": "Among eligible benign evaluation units, the fraction whose frozen detector decision is positive.",
+      "formula": "FP / (FP + TN)",
+      "numerator": "false_positive_count",
+      "denominator": "false_positive_count + true_negative_count",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Eligible benign units only.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where relevant",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "frozen_detector_decision",
+        "model_config_ref",
+        "threshold_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when FP + TN is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Exclude missing/ambiguous labels and report excluded count.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; rounding is presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "FPR denominator is eligible benign units, not all events.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-F1-001",
+      "family": "detection",
+      "name": "F1 score",
+      "definition": "Harmonic mean of precision and recall.",
+      "formula": "2 * precision * recall / (precision + recall)",
+      "numerator": "2 * precision * recall",
+      "denominator": "precision + recall",
+      "unit": "unitless",
+      "direction": "higher_is_better",
+      "applicability": "Only when precision and recall are both defined.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where relevant",
+      "raw_evidence_inputs": [
+        "tp_count",
+        "fp_count",
+        "fn_count"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "precision_ref",
+        "recall_ref",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when precision or recall is undefined, or when precision + recall is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Inherited from precision and recall.",
+      "precision_rounding_reporting_rule": "Compute from unrounded precision and recall; rounding is presentation-only.",
+      "interval_estimate_applicability": "May require resampling over the independent unit; exact procedure unresolved.",
+      "interpretation_limits": "F1 compresses precision/recall tradeoffs and must not hide high benign burden.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-PR-AUC-001",
+      "family": "detection",
+      "name": "precision-recall area under curve",
+      "definition": "Area under the precision-recall curve from continuous or ranked anomaly scores over eligible labeled units.",
+      "formula": "area_under_precision_recall_curve(score, label)",
+      "numerator": "not_applicable_curve_metric",
+      "denominator": "eligible scored labeled units",
+      "unit": "area",
+      "direction": "higher_is_better",
+      "applicability": "Applicable when continuous/ranked scores are available and the positive class is meaningful; especially relevant under class imbalance.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "per-dataset",
+        "per-run/seed",
+        "per-device or per-family where enough eligible units exist"
+      ],
+      "pairing_key": "not_required_for_single_detector_curve; required for paired comparator analysis",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "continuous_or_ranked_score",
+        "model_config_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "eligible_positive_count",
+        "eligible_negative_count",
+        "curve_construction_ref",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when scores are unavailable, hard decisions only are available, or eligible positive/negative classes are insufficient.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Exclude missing/ambiguous labels and report excluded count.",
+      "precision_rounding_reporting_rule": "Compute from stored scores without presentation rounding; displayed precision unresolved.",
+      "interval_estimate_applicability": "Possible via approved resampling unit; exact method unresolved.",
+      "interpretation_limits": "PR-AUC is sensitive to prevalence and must report class balance.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-DETECT-ROC-AUC-001",
+      "family": "detection",
+      "name": "ROC area under curve",
+      "definition": "Area under the ROC curve from continuous or ranked anomaly scores over eligible labeled units.",
+      "formula": "area_under_roc_curve(score, label)",
+      "numerator": "not_applicable_curve_metric",
+      "denominator": "eligible scored labeled units",
+      "unit": "area",
+      "direction": "higher_is_better",
+      "applicability": "Applicable when continuous/ranked scores are available and both classes are represented; usefulness under strong class imbalance must be justified alongside PR-AUC.",
+      "aggregation_unit": "declared evaluation group",
+      "grouping_level": [
+        "per-dataset",
+        "per-run/seed",
+        "per-device or per-family where enough eligible units exist"
+      ],
+      "pairing_key": "not_required_for_single_detector_curve; required for paired comparator analysis",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "continuous_or_ranked_score",
+        "model_config_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "eligible_positive_count",
+        "eligible_negative_count",
+        "curve_construction_ref",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when scores are unavailable, hard decisions only are available, or either class is absent.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Exclude missing/ambiguous labels and report excluded count.",
+      "precision_rounding_reporting_rule": "Compute from stored scores without presentation rounding; displayed precision unresolved.",
+      "interval_estimate_applicability": "Possible via approved resampling unit; exact method unresolved.",
+      "interpretation_limits": "ROC-AUC may look optimistic under severe imbalance and must not be universally primary by default.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-BENIGN-FALSE-CONTAIN-001",
+      "family": "response_policy",
+      "name": "benign false-containment rate",
+      "definition": "Among eligible benign evaluation units, the fraction assigned an action that the action vocabulary categorizes as containment.",
+      "formula": "benign_units_with_BLOCK_CONTAIN_or_REDIRECT / eligible_benign_units",
+      "numerator": "eligible benign units with BLOCK_CONTAIN or REDIRECT",
+      "denominator": "eligible benign evaluation units",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Benign evaluation units with frozen policy decisions and action vocabulary refs.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_variant_ref",
+        "policy_action",
+        "action_vocab_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "policy_variant_ref",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when eligible benign denominator is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded and counted separately.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; rounding is presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "Denominator is eligible benign units, not all traffic/events.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-BENIGN-INTERVENTION-001",
+      "family": "response_policy",
+      "name": "benign intervention rate",
+      "definition": "Among eligible benign evaluation units, the fraction assigned any action other than MONITOR.",
+      "formula": "benign_units_with_RATE_LIMIT_or_BLOCK_CONTAIN_or_REDIRECT / eligible_benign_units",
+      "numerator": "eligible benign units with RATE_LIMIT, BLOCK_CONTAIN, or REDIRECT",
+      "denominator": "eligible benign evaluation units",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Benign evaluation units with frozen policy decisions.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_variant_ref",
+        "policy_action",
+        "action_vocab_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "policy_variant_ref",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined when eligible benign denominator is zero.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded and counted separately.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; rounding is presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "This intentionally differs from false-containment because RATE_LIMIT is counted as intervention but not necessarily containment.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-UNNECESSARY-ACTION-BURDEN-001",
+      "family": "response_policy",
+      "name": "unnecessary response/action burden",
+      "definition": "Burden of actions on benign or otherwise non-eligible units, with action categories reported separately unless a cost contract later justifies weights.",
+      "formula": "category-specific counts or proportions by action class; weighted burden unresolved",
+      "numerator": "action-category count by MONITOR, RATE_LIMIT, BLOCK_CONTAIN, REDIRECT",
+      "denominator": "eligible benign or approved non-attack evaluation units",
+      "unit": "count_or_proportion_by_category",
+      "direction": "lower_is_better_for_intervention_categories",
+      "applicability": "Applicable to benign/non-attack units with frozen policy actions.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-device",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_variant_ref",
+        "policy_action",
+        "action_vocab_ref",
+        "policy_cost_contract_ref"
+      ],
+      "derived_fields": [
+        "action_category_counts",
+        "action_category_rates",
+        "weighted_value_or_unresolved_status",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined for weighted burden until POLICY-COST-SEVERITY-001 provides defensible weights.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded unless an approved non-attack eligibility rule exists.",
+      "precision_rounding_reporting_rule": "Counts exact; proportions full precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable to category proportions where grouping assumptions support it; weighted intervals unresolved.",
+      "interpretation_limits": "Do not merge all non-MONITOR actions into one severity class unless justified.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-ATTACK-CONTAIN-EFFECT-TRACE-001",
+      "family": "response_policy",
+      "name": "attack-containment effectiveness",
+      "definition": "Among eligible attack evaluation units, the fraction for which the frozen policy selects an action categorized as containing or redirecting the attack under approved action semantics.",
+      "formula": "contained_or_redirected_attack_count / eligible_attack_count",
+      "numerator": "eligible attack units with BLOCK_CONTAIN or approved REDIRECT containment semantics",
+      "denominator": "eligible attack evaluation units for which response-action semantics are applicable",
+      "unit": "proportion",
+      "direction": "higher_is_better_when_benign_burden_constraints_are_also_satisfied",
+      "applicability": "Eligible malicious evaluation units with approved action semantics. RATE_LIMIT is not automatically equivalent to BLOCK_CONTAIN.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-attack-family",
+        "per-device-class",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_variant_ref",
+        "policy_action",
+        "action_vocab_ref",
+        "policy_inputs_ref",
+        "policy_cost_contract_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "policy_variant_ref",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if the eligible attack denominator is zero or action-containment semantics are unresolved.",
+      "empty_input_behavior": "Emit undefined_empty_input or unresolved_action_semantics.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded and counted separately.",
+      "precision_rounding_reporting_rule": "Compute from integer counts at full precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "This is not correct-action accuracy; attack labels do not define a unique correct action.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-MISSED-CONTAINMENT-001",
+      "family": "response_policy",
+      "name": "missed containment",
+      "definition": "Among eligible attack evaluation units where containment semantics are approved, the fraction assigned MONITOR or another non-containing action.",
+      "formula": "eligible_attack_units_not_contained / eligible_attack_units",
+      "numerator": "eligible attack units with MONITOR or non-containing action",
+      "denominator": "eligible attack evaluation units with applicable containment semantics",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Conditional on approved containment semantics.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-attack-family",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_variant_ref",
+        "policy_action",
+        "action_vocab_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if attack denominator is zero or action semantics are unresolved.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded and counted separately.",
+      "precision_rounding_reporting_rule": "Compute from counts at full precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "Missed containment cannot be interpreted without the action-semantics contract.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-DELAYED-CONTAINMENT-001",
+      "family": "response_policy",
+      "name": "delayed containment",
+      "definition": "Eligible attack evaluation units whose containing action occurs after an approved timeliness boundary.",
+      "formula": "eligible_attack_units_with_late_containing_action / eligible_attack_units_with_timing",
+      "numerator": "eligible timed attack units with containment later than approved boundary",
+      "denominator": "eligible timed attack units",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Conditional on approved timeliness boundary and timing instrumentation.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "micro",
+        "macro",
+        "per-attack-family",
+        "per-dataset",
+        "per-run/seed"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "canonical_binary_label",
+        "policy_action",
+        "containment_timestamp",
+        "timeliness_boundary_ref",
+        "clock_source_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "undefined_reason_if_any",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined until timeliness boundary is approved or when timing evidence is invalid.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Missing/ambiguous labels excluded and counted separately.",
+      "precision_rounding_reporting_rule": "Timing uses stored precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where denominator and grouping assumptions support an interval.",
+      "interpretation_limits": "Delayed containment requires action-effectiveness and timing semantics that may remain unresolved.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-DECISION-LATENCY-001",
+      "family": "response_policy",
+      "name": "policy decision latency",
+      "definition": "Elapsed time from policy input availability to emission of policy action decision.",
+      "formula": "policy_decision_emitted_timestamp - policy_input_available_timestamp",
+      "numerator": "elapsed_time",
+      "denominator": "not_applicable_per_unit_measure",
+      "unit": "milliseconds",
+      "direction": "lower_is_better_subject_to_policy_quality",
+      "applicability": "Policy episodes with valid timestamps from a compatible clock source.",
+      "aggregation_unit": "matched policy episode per policy variant",
+      "grouping_level": [
+        "per-run/seed",
+        "per-dataset",
+        "per-policy",
+        "steady-state interval where applicable"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "policy_input_available_timestamp",
+        "policy_decision_emitted_timestamp",
+        "clock_source_ref",
+        "policy_variant_ref"
+      ],
+      "derived_fields": [
+        "latency_value_or_status",
+        "units",
+        "policy_variant_ref",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Invalid when timestamps are missing, reversed, negative, or from incompatible clock domains.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent; label missingness reported separately if joined to policy outcomes.",
+      "precision_rounding_reporting_rule": "Compute from raw timestamps at full stored precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable for grouped latency distributions where assumptions support interval estimation.",
+      "interpretation_limits": "Decision latency is distinct from detection, action-request, enforcement, and end-to-end mitigation latency.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-ACTION-REQUEST-LATENCY-001",
+      "family": "response_policy",
+      "name": "action-request latency",
+      "definition": "Elapsed time from policy action decision emission to actuator/action-request submission.",
+      "formula": "action_request_submitted_timestamp - policy_decision_emitted_timestamp",
+      "numerator": "elapsed_time",
+      "denominator": "not_applicable_per_unit_measure",
+      "unit": "milliseconds",
+      "direction": "lower_is_better",
+      "applicability": "Only when later phases implement an actuator request path and timestamps exist.",
+      "aggregation_unit": "action request episode",
+      "grouping_level": [
+        "per-run/seed",
+        "per-policy",
+        "per-action"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where matched policy comparison uses the same underlying evidence",
+      "raw_evidence_inputs": [
+        "policy_decision_emitted_timestamp",
+        "action_request_submitted_timestamp",
+        "clock_source_ref"
+      ],
+      "derived_fields": [
+        "latency_value_or_status",
+        "units",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined before actuator/request implementation or with invalid timestamps.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute at full timestamp precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where repeated observations exist.",
+      "interpretation_limits": "Does not measure enforcement or mitigation effect.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-POLICY-ACTION-UTILITY-ERROR-UNRESOLVED-001",
+      "family": "response_policy",
+      "name": "action-severity or utility error",
+      "definition": "Potential metric comparing chosen action utility against an approved response-utility construct.",
+      "formula": "unresolved_until_POLICY_COST_SEVERITY_defined",
+      "numerator": "unresolved",
+      "denominator": "unresolved",
+      "unit": "unresolved",
+      "direction": "unresolved",
+      "applicability": "Inapplicable until response-severity/action-utility ground truth or cost semantics are approved.",
+      "aggregation_unit": "unresolved",
+      "grouping_level": [
+        "unresolved"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 if later approved",
+      "raw_evidence_inputs": [
+        "policy_action",
+        "policy_cost_contract_ref",
+        "approved_utility_reference"
+      ],
+      "derived_fields": [
+        "unresolved_status",
+        "rationale"
+      ],
+      "undefined_behavior": "Undefined by design in Task 2.",
+      "empty_input_behavior": "Emit unresolved_action_utility.",
+      "missing_label_behavior": "Not defined.",
+      "precision_rounding_reporting_rule": "Not applicable.",
+      "interval_estimate_applicability": "Not applicable until construct is approved.",
+      "interpretation_limits": "Attack labels alone do not define correct response action.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-DETECTION-LATENCY-001",
+      "family": "system_resource",
+      "name": "inference / detection latency",
+      "definition": "Elapsed time from feature vector availability to detector output availability.",
+      "formula": "detector_output_timestamp - feature_vector_available_timestamp",
+      "numerator": "elapsed_time",
+      "denominator": "not_applicable_per_unit_measure",
+      "unit": "milliseconds",
+      "direction": "lower_is_better_subject_to_detection_quality",
+      "applicability": "Detector evaluation episodes with valid timestamps.",
+      "aggregation_unit": "flow/session evaluation unit",
+      "grouping_level": [
+        "per-run/seed",
+        "per-model",
+        "per-dataset",
+        "steady-state interval"
+      ],
+      "pairing_key": "model comparison pairing key to be approved for RQ1; RQ2 may reuse PAIR-RQ2-POLICY-MATCHED-001",
+      "raw_evidence_inputs": [
+        "feature_vector_available_timestamp",
+        "detector_output_timestamp",
+        "clock_source_ref",
+        "model_config_ref"
+      ],
+      "derived_fields": [
+        "latency_value_or_status",
+        "units",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Invalid when timestamps are missing, reversed, negative, or incompatible.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from raw timestamps; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable for repeated observations using approved grouping.",
+      "interpretation_limits": "Does not include policy decision or enforcement latency.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-END-TO-END-LATENCY-001",
+      "family": "system_resource",
+      "name": "end-to-end episode latency",
+      "definition": "Elapsed time from approved episode start boundary to approved episode end boundary.",
+      "formula": "episode_end_timestamp - episode_start_timestamp",
+      "numerator": "elapsed_time",
+      "denominator": "not_applicable_per_unit_measure",
+      "unit": "milliseconds",
+      "direction": "lower_is_better_subject_to_quality_constraints",
+      "applicability": "Only when start/end boundaries are identical across compared systems and approved before execution.",
+      "aggregation_unit": "episode",
+      "grouping_level": [
+        "per-run/seed",
+        "per-dataset",
+        "per-policy",
+        "steady-state interval"
+      ],
+      "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001 where relevant",
+      "raw_evidence_inputs": [
+        "episode_start_timestamp",
+        "episode_end_timestamp",
+        "clock_source_ref"
+      ],
+      "derived_fields": [
+        "latency_value_or_status",
+        "units",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if boundaries differ across compared systems or timestamps are invalid.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from raw timestamps; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where repeated observations exist and grouping is valid.",
+      "interpretation_limits": "Must not collapse distinct detection, decision, action-request, and enforcement boundaries unless identical.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-THROUGHPUT-001",
+      "family": "system_resource",
+      "name": "processing throughput",
+      "definition": "Processed units per second for a declared unit type.",
+      "formula": "processed_unit_count / elapsed_seconds",
+      "numerator": "processed_unit_count",
+      "denominator": "elapsed_seconds",
+      "unit": "units_per_second with unit_type declared",
+      "direction": "higher_is_better_with_quality_constraints",
+      "applicability": "Runs with valid elapsed time and declared processed unit type.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "steady-state interval",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "processed_unit_count",
+        "elapsed_seconds",
+        "unit_type",
+        "monitor_interval_ref"
+      ],
+      "derived_fields": [
+        "throughput_value_or_status",
+        "unit_type",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if elapsed time is zero/negative or unit type is missing.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from raw counts/time; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable across intervals/runs where independence assumptions are addressed.",
+      "interpretation_limits": "Traffic rate, packet rate, flow rate, and event processing rate are distinct and must not be treated as interchangeable.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-CPU-UTILIZATION-001",
+      "family": "system_resource",
+      "name": "CPU utilization",
+      "definition": "CPU utilization sampled over declared intervals.",
+      "formula": "monitor_defined_cpu_percent_or_core_normalized_value",
+      "numerator": "monitor-defined CPU usage",
+      "denominator": "monitor-defined CPU capacity basis",
+      "unit": "percent or core-normalized units with monitor definition",
+      "direction": "lower_is_better_subject_to_throughput_and_quality",
+      "applicability": "Runs with valid CPU monitoring samples.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "warm-up",
+        "steady-state",
+        "peak"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "cpu_sample_timestamp",
+        "cpu_value",
+        "monitor_tool_ref",
+        "sample_interval"
+      ],
+      "derived_fields": [
+        "mean",
+        "median",
+        "quantiles",
+        "max_peak",
+        "missing_sample_count",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if monitor definition or sample interval is missing.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Preserve raw sample precision; aggregate rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable over approved independent runs/intervals.",
+      "interpretation_limits": "Monitor failure must be reported and not hidden.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-MEMORY-001",
+      "family": "system_resource",
+      "name": "RAM / RSS / container memory",
+      "definition": "Memory usage sampled under a declared measurement basis.",
+      "formula": "monitor_defined_memory_value",
+      "numerator": "memory bytes or MiB",
+      "denominator": "not_applicable_per_sample_measure",
+      "unit": "bytes_or_MiB",
+      "direction": "lower_is_better_subject_to_quality",
+      "applicability": "Runs with valid memory monitoring samples.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "warm-up",
+        "steady-state",
+        "peak"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "memory_sample_timestamp",
+        "memory_value",
+        "memory_basis",
+        "monitor_tool_ref"
+      ],
+      "derived_fields": [
+        "mean",
+        "median",
+        "quantiles",
+        "max_peak",
+        "missing_sample_count",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if memory basis is missing or monitor failed.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Preserve raw precision; aggregate rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable over approved independent runs/intervals.",
+      "interpretation_limits": "RSS, container memory, and system RAM are distinct and must be labeled.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-QUEUE-DEPTH-001",
+      "family": "system_resource",
+      "name": "queue depth",
+      "definition": "Number of queued packets, flows, events, or actions at sampled times.",
+      "formula": "queue_item_count per sample",
+      "numerator": "queue_item_count",
+      "denominator": "not_applicable_per_sample_measure",
+      "unit": "items with queue_type declared",
+      "direction": "lower_is_better_subject_to_throughput",
+      "applicability": "Runs with instrumented queue samples.",
+      "aggregation_unit": "queue monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "warm-up",
+        "steady-state",
+        "peak"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "queue_sample_timestamp",
+        "queue_depth",
+        "queue_type",
+        "monitor_tool_ref"
+      ],
+      "derived_fields": [
+        "mean",
+        "median",
+        "quantiles",
+        "max_peak",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if queue type or monitor basis is missing.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Counts exact; aggregate rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable over approved independent runs/intervals.",
+      "interpretation_limits": "Queue types are not interchangeable.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-PACKET-DROP-001",
+      "family": "system_resource",
+      "name": "packets dropped",
+      "definition": "Packet drop count from an approved capture/runtime counter.",
+      "formula": "dropped_packet_count",
+      "numerator": "dropped_packet_count",
+      "denominator": "optional observed_packet_count for rate metric",
+      "unit": "packets",
+      "direction": "lower_is_better",
+      "applicability": "Runs with approved packet drop counters.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "steady-state",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "dropped_packet_count",
+        "counter_source_ref",
+        "monitor_interval_ref"
+      ],
+      "derived_fields": [
+        "drop_count",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if counter source is missing or unreliable.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Counts exact.",
+      "interval_estimate_applicability": "Applicable for rates/count summaries over approved units.",
+      "interpretation_limits": "Packet drops and flow loss are distinct.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-FLOW-LOSS-RATE-001",
+      "family": "system_resource",
+      "name": "flow loss rate",
+      "definition": "Fraction of expected or input flows that are dropped/lost under an approved accounting method.",
+      "formula": "lost_flow_count / expected_or_input_flow_count",
+      "numerator": "lost_flow_count",
+      "denominator": "expected_or_input_flow_count",
+      "unit": "proportion",
+      "direction": "lower_is_better",
+      "applicability": "Runs with approved expected/input flow accounting.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "steady-state",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "lost_flow_count",
+        "expected_or_input_flow_count",
+        "accounting_method_ref"
+      ],
+      "derived_fields": [
+        "metric_value_or_status",
+        "numerator_count",
+        "denominator_count",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if denominator is zero or accounting method is unresolved.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from counts at full precision; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable where grouping assumptions support it.",
+      "interpretation_limits": "Do not treat packet loss and flow loss as interchangeable.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-STORAGE-GROWTH-001",
+      "family": "system_resource",
+      "name": "storage growth",
+      "definition": "Increase in storage used by logs, evidence, queues, or artifacts over a declared interval.",
+      "formula": "(storage_bytes_end - storage_bytes_start) / elapsed_time",
+      "numerator": "storage_bytes_delta",
+      "denominator": "elapsed_time",
+      "unit": "bytes_per_second or bytes_per_run",
+      "direction": "lower_is_better_subject_to_evidence_retention",
+      "applicability": "Runs with valid storage measurements and declared scope.",
+      "aggregation_unit": "experiment run or monitoring interval",
+      "grouping_level": [
+        "per-run/seed",
+        "steady-state",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "storage_bytes_start",
+        "storage_bytes_end",
+        "elapsed_seconds",
+        "storage_scope_ref"
+      ],
+      "derived_fields": [
+        "storage_growth_value_or_status",
+        "units",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if elapsed time is zero/negative or storage scope is missing.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from raw bytes/time; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable over repeated runs where grouping is valid.",
+      "interpretation_limits": "Evidence preservation requirements may justify storage growth; do not optimize by deleting required evidence.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-EVENT-PROCESSING-RATE-001",
+      "family": "system_resource",
+      "name": "event processing rate",
+      "definition": "Number of policy, detector, flow, packet, or system events processed per second under a declared event type.",
+      "formula": "processed_event_count / elapsed_seconds",
+      "numerator": "processed_event_count",
+      "denominator": "elapsed_seconds",
+      "unit": "events_per_second with event_type declared",
+      "direction": "higher_is_better_with_quality_constraints",
+      "applicability": "Runs with valid event counters and elapsed time.",
+      "aggregation_unit": "monitoring interval and experiment run",
+      "grouping_level": [
+        "per-run/seed",
+        "steady-state",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "processed_event_count",
+        "event_type",
+        "elapsed_seconds",
+        "counter_source_ref"
+      ],
+      "derived_fields": [
+        "event_rate_value_or_status",
+        "event_type",
+        "raw_input_refs"
+      ],
+      "undefined_behavior": "Undefined if elapsed time is zero/negative or event type is missing.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Compute from raw counts/time; rounding presentation-only.",
+      "interval_estimate_applicability": "Applicable over approved independent intervals/runs.",
+      "interpretation_limits": "Event processing rate is distinct from traffic, packet, and flow throughput.",
+      "result_value": "not_recorded"
+    },
+    {
+      "metric_id": "MET-SYSTEM-JETSON-FEASIBILITY-001",
+      "family": "system_resource",
+      "name": "Jetson operating-envelope feasibility",
+      "definition": "Structured pass/fail/descriptive envelope over resource, latency, loss, and evidence-retention constraints once approved thresholds exist.",
+      "formula": "unresolved_until_operating_envelope_thresholds_are_approved",
+      "numerator": "unresolved",
+      "denominator": "unresolved",
+      "unit": "status plus supporting measurements",
+      "direction": "meets_constraints_is_better",
+      "applicability": "Jetson Nano evaluation after operating envelope thresholds are approved.",
+      "aggregation_unit": "experiment run and approved load point",
+      "grouping_level": [
+        "per-run/seed",
+        "load point where approved"
+      ],
+      "pairing_key": "not required unless matched load comparison is approved",
+      "raw_evidence_inputs": [
+        "latency_refs",
+        "throughput_refs",
+        "cpu_refs",
+        "memory_refs",
+        "loss_refs",
+        "storage_refs",
+        "environment_ref"
+      ],
+      "derived_fields": [
+        "feasibility_status_or_unresolved",
+        "supporting_metric_refs",
+        "unresolved_threshold_refs"
+      ],
+      "undefined_behavior": "Undefined until operating envelope thresholds and load points are approved.",
+      "empty_input_behavior": "Emit undefined_empty_input.",
+      "missing_label_behavior": "Not label-dependent.",
+      "precision_rounding_reporting_rule": "Uses supporting metrics' full precision; display status must cite raw metrics.",
+      "interval_estimate_applicability": "Depends on supporting metric family.",
+      "interpretation_limits": "Feasibility must not be inferred from desktop/local runs unless Jetson evidence exists.",
+      "result_value": "not_recorded"
+    }
+  ],
+  "raw_evidence_schema_ref": "RAW-RQ2-MATCHED-POLICY-EPISODE-001",
+  "derived_evidence_schema_ref": "DER-RQ2-MATCHED-POLICY-METRICS-001",
+  "inapplicable_or_unresolved_metrics": [
+    {
+      "metric_id": "MET-POLICY-COST-WEIGHTED-UNRESOLVED-001",
+      "reason": "POLICY-COST-SEVERITY-001 does not yet approve numeric action costs or utility weights."
+    },
+    {
+      "metric_id": "MET-DETECT-ACCURACY-NOT-RETAINED-001",
+      "reason": "Accuracy is not retained in Task 2 because class imbalance and policy burden concerns make it secondary at best without a justified role."
+    }
+  ],
+  "primary_metric_status": "unresolved_pending_human_scientific_review",
+  "status": "proposed_frozen",
+  "primary_rq1_metric": {
+    "metric_id": "MET-DETECT-F1-MACRO-001",
+    "name": "Macro-Averaged F1 Score",
+    "formula": "Macro_F1 = (1 / 9) * sum_{d=1}^9 F1_d",
+    "per_device_first_rule": "Compute F1 per device independently, then take the unweighted arithmetic mean across all 9 devices to prevent high-row devices from dominating micro counts.",
+    "role": "PRIMARY_RQ1_DETECTION_METRIC"
+  },
+  "operational_safety_metric": {
+    "metric_id": "MET-DETECT-FPR-001",
+    "name": "False Positive Rate (FPR)",
+    "formula": "FPR = FP / (FP + TN)",
+    "role": "KEY_OPERATIONAL_SAFETY_METRIC"
+  },
+  "secondary_rq1_metrics": [
+    "Recall / TPR (TP / (TP + FN))",
+    "Precision (TP / (TP + FP))",
+    "Specificity / TNR (TN / (TN + FP))",
+    "Balanced Accuracy ((TPR + TNR) / 2)",
+    "PR-AUC (precision-recall area under curve)",
+    "ROC-AUC (receiver operating characteristic area under curve)",
+    "Inference Latency (per-sample prediction time)"
+  ],
+  "rq1_subtype_reporting": "Per-device breakdown preserved by (device, family, subtype, source_file) where sample support exists; attack rows are not treated as independent statistical replicates.",
+  "repeated_seed_protocol": {
+    "seeds": [
+      42,
+      1337,
+      2026,
+      7,
+      99
+    ],
+    "summary_statistics": "Mean +- Standard Deviation across all 5 seeds",
+    "reporting_rule": "Report mean, std, and per-seed values; selecting or reporting best seed only is strictly prohibited."
+  },
+  "primary_rq2_metrics": {
+    "UCR": "Unnecessary Containment Rate = sum(Benign & BLOCK_CONTAIN) / sum(Benign)",
+    "ACR": "Attack Containment Rate = sum(Attack & BLOCK_CONTAIN) / sum(Attack)",
+    "ACS": "Action Severity Score = mean(Weight(Action)) with MONITOR=0, RATE_LIMIT=1, BLOCK_CONTAIN=2",
+    "Decision_Latency": "Time elapsed from policy input availability to action decision emission",
+    "zero_denominator": "undefined / NA (never coerced to zero)"
+  },
+  "rq2_statistical_protocol": {
+    "matched_experimental_unit": "Paired scenario / run-level replay events under identical detector outputs and contextual inputs",
+    "primary_hypothesis_comparison": "P1 vs P2 paired difference",
+    "effect_sizes": {
+      "Delta_UCR": "UCR_P2 - UCR_P1 (negative indicates reduction in unnecessary containment)",
+      "Delta_ACR": "ACR_P2 - ACR_P1",
+      "Delta_ACS": "ACS_P2 - ACS_P1",
+      "Delta_Latency": "Latency_P2 - Latency_P1"
+    },
+    "confidence_intervals": "95% Bootstrap Confidence Intervals (BCa/percentile bootstrap resampled at the independent scenario/run level, B=2000 replicates)",
+    "statistical_tests": "Paired non-parametric Wilcoxon signed-rank test or paired bootstrap difference test at the independent run level",
+    "multiplicity_handling": {
+      "primary_hypothesis_family": "P1 vs P2 tested at alpha = 0.05",
+      "secondary_hypothesis_family": "P0 vs P1 and P0 vs P2 corrected using Holm-Bonferroni procedure"
+    },
+    "practical_significance_rule": "Lowering UCR while materially degrading ACR must not be claimed as an unqualified improvement; report both component metrics with 95% CIs."
+  },
+  "systems_measurement_protocol": {
+    "metrics": [
+      "CPU Utilization (%)",
+      "Memory (MB)",
+      "Throughput (flows/sec)",
+      "End-to-End Latency (ms)",
+      "Packet/Flow Loss Rate (%)"
+    ],
+    "summary": "Descriptive statistics (mean, std, min, max, p50, p95, p99 across N=5 repeated runs)",
+    "separation_rule": "Systems metrics are reported separately and must never be merged into detector or policy utility scores."
+  },
+  "rq1_aggregation_protocol": {
+    "step1_per_device": "For each seed s in [42, 1337, 2026, 7, 99], compute F1_{d, s} separately for each of the 9 devices (d = 1 .. 9).",
+    "step2_seed_macro": "For that seed s, compute the unweighted arithmetic mean across the 9 devices: Macro_F1_s = (1 / 9) * sum_{d=1}^9 F1_{d, s}.",
+    "step3_seed_summary": "Summarize the 5 seed-level Macro_F1 values by computing Mean = (1 / 5) * sum_{s=1}^5 Macro_F1_s and Standard Deviation SD = sqrt((1 / 4) * sum_{s=1}^5 (Macro_F1_s - Mean)^2).",
+    "reporting_rule": "Report Mean +- SD across all 5 seeds along with per-device breakdowns. Selecting or reporting only the best seed is strictly prohibited. Row-level pooling across devices for primary Macro-F1 is prohibited."
+  },
+  "rq2_inferential_hierarchy": {
+    "primary_endpoint": {
+      "metric": "Delta_UCR = UCR_P2 - UCR_P1",
+      "role": "FORMAL_PRIMARY_HYPOTHESIS_ENDPOINT",
+      "alpha": 0.05,
+      "direction": "negative indicates reduction in unnecessary containment under P2"
+    },
+    "mandatory_safety_co_outcome": {
+      "metric": "Delta_ACR = ACR_P2 - ACR_P1",
+      "role": "MANDATORY_SAFETY_CO_OUTCOME",
+      "reporting": "Reported with 95% BCa bootstrap CI alongside Delta_UCR. A reduction in UCR accompanied by materially degraded ACR must NOT be claimed as an unqualified improvement."
+    },
+    "secondary_outcomes": [
+      "Delta_ACS = ACS_P2 - ACS_P1 (Action Severity Score difference)",
+      "Delta_Decision_Latency = Latency_P2 - Latency_P1 (Decision latency difference in ms)"
+    ]
+  },
+  "statistical_inference_procedures": {
+    "primary_ci_procedure": {
+      "method": "95% Bias-Corrected and Accelerated (BCa) Bootstrap Confidence Interval",
+      "bootstrap_replicates": 2000,
+      "resampling_unit": "independent paired scenario / run level",
+      "fallback_condition": "If BCa is undefined or numerically degenerate (e.g. zero acceleration parameter, jackknife variance is zero, or degenerate bootstrap distribution), fallback deterministically to Percentile Bootstrap CI (B=2000). Post-result discretionary switching is prohibited."
+    },
+    "primary_paired_test": {
+      "method": "Paired Bootstrap Difference Test",
+      "inference_unit": "matched scenario/run i in {1 .. N}",
+      "paired_difference_per_run": "d_i = UCR_P2,i - UCR_P1,i",
+      "observed_statistic": "T_obs = (1 / N) * sum_{i=1}^N d_i = mean(d)",
+      "hypotheses": {
+        "H0": "expected Delta_UCR == 0",
+        "H1": "expected Delta_UCR < 0 (one-sided directional alternative predeclared before results: P2 reduces unnecessary containment)"
+      },
+      "null_distribution_construction": "Center paired differences: d_{i, null} = d_i - mean(d). For b = 1 .. B (B=2000 replicates): sample N centered differences with replacement to obtain {d^*_{1, b}, ..., d^*_{N, b}} and compute T_b^* = (1 / N) * sum_{i=1}^N d^*_{i, b}.",
+      "p_value_formula": "p = (1 + sum_{b=1}^B I(T_b^* <= T_obs)) / (B + 1)",
+      "bootstrap_replicates": 2000,
+      "finite_sample_correction": "Retain +1 numerator and denominator correction so p is never exactly zero.",
+      "degenerate_handling": {
+        "no_usable_paired_runs": "p = NA",
+        "all_differences_zero": "Delta_UCR = 0.0, p = 1.0",
+        "tail_direction_rule": "One-sided left-tail direction is frozen before results; post-result switching of tail direction is strictly prohibited."
+      },
+      "secondary_nonparametric_test": "Paired Wilcoxon Signed-Rank Test",
+      "wilcoxon_specifications": {
+        "zero_difference_handling": "Pratt method (zero differences retained in ranking and assigned rank before dropping from test statistic)",
+        "tie_handling": "Average rank assigned to tied absolute differences",
+        "minimum_pairs": "N >= 10 paired runs for asymptotic normal approximation; exact permutation distribution if N < 10",
+        "degeneracy_handling": "If all paired differences are zero, test reports p = 1.0 and Delta = 0.0 without failure"
+      }
+    },
+    "multiplicity_correction": {
+      "primary_hypothesis_family": "P1 vs P2 primary endpoint (Delta_UCR) tested at alpha = 0.05 without multiplicity penalty",
+      "secondary_hypothesis_family": "Secondary policy comparisons (P0 vs P1, P0 vs P2 on UCR, ACS, Latency) corrected using Holm-Bonferroni procedure",
+      "safety_and_descriptive_metrics": "Delta_ACR and descriptive systems metrics are reported with 95% CIs and are not subjected to hypothesis multiplicity penalties"
+    }
+  }
+}

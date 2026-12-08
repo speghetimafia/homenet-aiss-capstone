@@ -1,0 +1,43 @@
+% =========================================================================
+% Block A01–A02: Introduction (Pass M14 Corrected)
+% Source Evidence: section-evidence-packs.md (A01, A02), gate-register.json
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Introduction}\label{sec:introduction}
+
+The proliferation of consumer Internet of Things (IoT) devices in residential environments has introduced acute cybersecurity challenges. Commodity smart-home devices---ranging from IP security cameras and smart doorbells to environmental sensors and connected appliances---frequently suffer from firmware vulnerabilities, weak authentication defaults, and infrequent patch lifecycles. Consequently, compromised smart-home networks have become primary staging grounds for large-scale botnets, such as Mirai and BASHLITE/Gafgyt, which execute distributed denial-of-service (DDoS) campaigns, network reconnaissance, and local credential brute-forcing \citep{meidan2018nbaiot}.
+
+\subsection{The False-Alarm Containment Dilemma on Edge Gateways}\label{subsec:intro_dilemma}
+
+Deploying intrusion detection and response systems directly on residential edge gateways presents a fundamental operational dilemma. Edge routers operate under stringent CPU, memory, and thermal constraints, rendering heavyweight deep learning models or enterprise-grade security information and event management (SIEM) pipelines computationally infeasible \citep{ortega2025dif, sharmila2023qae}. While lightweight unsupervised anomaly detectors---such as Isolation Forests \citep{liu2008isolation} and shallow Autoencoders \citep{meidan2018nbaiot}---can execute within edge resource budgets, they inevitably generate false-positive alarms on non-stationary or bursty benign traffic.
+
+In traditional Network Intrusion Detection Systems (NIDS), detection is treated as an isolated classification task, and automated mitigations, when enabled, typically enforce coarse binary blocking (e.g., dropping all traffic from an alerting IP address). In residential environments, however, false-positive containment carries a severe operational penalty: immediately severing network access to critical IoT devices (such as smart door locks, baby monitors, or surveillance cameras) degrades system availability and disrupts user workflows. Conversely, failing to contain active malware allows rapid lateral infection across the local subnet.
+
+\subsection{Research Objectives and Governed Scope}\label{subsec:intro_objectives}
+
+To investigate whether lightweight multi-model consensus can mitigate this trade-off, this paper presents an empirical evaluation of \textbf{HomeNet-AiSS} (Automated IoT Security System for Home Networks). HomeNet-AiSS investigates whether combining complementary anomaly detectors with environmental context and discrete inter-model agreement can reduce unnecessary containment disruption on benign traffic, while quantifying the associated change in attack containment and action severity.
+
+We formulate and evaluate four concrete research questions under strict repository governance:
+\begin{enumerate}
+    \item \textbf{RQ1 (Detection vs. Resource Trade-offs):} \emph{How do retained lightweight anomaly-detector families (Isolation Forest, Autoencoder, and logical ensemble fusion) compare empirically in detection performance and computational cost under a reproducible home-IoT dataset and leakage-controlled split contract?}
+    \textbf{Outcome:} Closed ($H_1$ Not Supported; standalone Autoencoders strictly dominate logical OR ensembles at the primary operating threshold).
+    \item \textbf{RQ2 (Contextual Response and Consensus Gating):} \emph{Under a reproducible constrained home-IoT setting, does adding an explicitly uncalibrated detector-consensus signal to a matched contextual response policy reduce unnecessary containment, and what effect does it have on attack containment and action severity?}
+    \textbf{Outcome:} Closed ($H_2$ Supported under controlled offline evaluation scope; $\Delta\text{UCR} = -0.00322 \pm 0.00004$, per-seed matched-null $p \approx 0.00050$, with no difference in attack containment rate observed in the governed evaluation across 80 strata).
+    \item \textbf{RQ3 (Online Self-Learning and Dynamic Deception):} \emph{Can closed-loop feedback from dynamic honeypot interactions safely update anomaly thresholds and detector models post-deployment?}
+    \textbf{Outcome:} Formally Deferred (\texttt{DEFERRED\_PHASE00}; deferred to protect baseline stability and prevent non-stationary evaluation confounding).
+    \item \textbf{RQ4 (Systems Operating Envelope):} \emph{What throughput, latency, worker memory footprint, queue backlog, and input-record drop loss envelope does the integrated single-worker decision pipeline exhibit under controlled synthetic offered workloads on a verified x86\_64 host?}
+    \textbf{Outcome:} Closed with Frozen Findings ($H_5$ descriptive characterization; empirical saturation transition bracketed between tested 50 and 60 records/s load points, descriptive completion plateau of 57–58 records/s).
+\end{enumerate}
+
+To maintain scientific integrity, we explicitly declare experimental boundaries: physical NVIDIA Jetson embedded benchmarking is deferred due to hardware unavailability (\texttt{DEFERRED\_HARDWARE\_UNAVAILABLE}), and systems evaluations characterize the single-worker decision core queue replay envelope on a tested x86\_64 host rather than live kernel packet filtering.
+
+\subsection{Summary of Contributions}\label{subsec:intro_contributions}
+
+The primary contributions of this work are:
+\begin{enumerate}
+    \item \textbf{Leakage-Controlled Empirical Benchmark Comparison:} We present a rigorous, reproducible evaluation of per-device Isolation Forest and Autoencoder models across 9 commercial IoT device classes from the N-BaIoT benchmark, governed by a strict source-order contiguous split protocol ($333,556$ train, $111,183$ validation, $111,193$ benign test, and $6,506,674$ attack test records across 80 strata).
+    \item \textbf{Formulation and Evaluation of Consensus-Gated Response Policies:} We formulate a matched contextual response framework ($P_0, P_1, P_2$) that incorporates discrete inter-model agreement ($C \in \{0, 1\}$) as an uncalibrated reliability proxy, showing a reduction in unnecessary $\text{BLOCK\_CONTAIN}$ actions under the governed controlled contexts (supported by per-seed matched-null testing and moving block bootstrap intervals), while the measured attack-containment-rate difference was zero in the evaluated benchmark.
+    \item \textbf{Reporting and Analysis of a Negative Detector-Fusion Result:} We report and analyze the observed negative logical-fusion result where logical OR combination between Isolation Forests and Autoencoders is strictly Pareto-dominated by standalone Autoencoders at the primary operating threshold ($q=0.01$), examining why multi-detector agreement functions as a policy demotion gate despite failing as an accuracy booster.
+    \item \textbf{Systems Operating Envelope Characterization:} We benchmark the single-worker decision core across 360 valid experimental conditions (8 offered loads $\times$ 9 devices $\times$ 5 repetitions), establishing the observed systems envelope and backlog behavior across the tested 50–60 records/s transition bracket on a verified x86\_64 host platform.
+\end{enumerate}

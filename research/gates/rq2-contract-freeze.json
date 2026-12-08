@@ -1,0 +1,49 @@
+{
+  "record_id": "GATE-RQ2-CONTRACT-FREEZE-20260817",
+  "record_kind": "research_contract_freeze_gate",
+  "schema_version": "1.0.0",
+  "freeze_date": "2026-08-17",
+  "freeze_id": "RQ2-CONTRACT-FREEZE-20260817-001",
+  "activity_name": "RQ2_RESEARCH_CONTRACT_FREEZE",
+  "contract_path": "research/contracts/rq2-policy-evaluation-contract.json",
+  "contract_sha256": "6a76ddfbc625d5815be3c7466b5052deb1436a48d6fa3177d4aa4cb78b283c09",
+  "base_governance_commit": "2ebe30ed2cf0241088dc31181ca9d18e80f6635c",
+  "governed_amendment_id": "AMEND-RQ2-STAT-20260817-002",
+  "governed_audit_id": "AUDIT-RQ2-RESAMPLING-20260817-001",
+  "research_state": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "arm64_portability_status": "COMPLETE",
+    "rq2_method_governance_status": "FROZEN",
+    "rq2_implementation_status": "AUTHORIZED_NOT_STARTED",
+    "rq2_experiment_status": "NOT_STARTED",
+    "rq3_status": "DEFERRED"
+  },
+  "frozen_parameters": {
+    "scenario_unit": "ROW_LEVEL",
+    "ae_seed_policy": "ALL_FIVE_RETAINED_SEEDS",
+    "retained_seeds": [42, 1337, 2026, 7, 99],
+    "context_regimes": ["CTX_LOW (V=0, D=0, R=0)", "CTX_HIGH (V=1, D=1, R=2)"],
+    "within_unit_context_weights": {"CTX_LOW": 0.5, "CTX_HIGH": 0.5},
+    "structural_monotonicity": "d_UCR <= 0, d_ACR <= 0, d_ACS <= 0 by construction",
+    "primary_aggregation": "EQUAL_DEVICE_UNWEIGHTED_MACRO",
+    "attack_family_weighting": "50/50 Gafgyt/Mirai for 7 dual-family devices; 100% Gafgyt for Ennio and Samsung",
+    "attack_subtype_weighting": "EQUAL_SUBTYPE_WEIGHTING_WITHIN_FAMILY",
+    "benign_resampling": "Moving Block Bootstrap (MBB, L=100 rows)",
+    "attack_resampling": "Stratified Subtype-Cluster Bootstrap (80 strata)",
+    "confidence_interval": "95% Percentile Block Bootstrap CI (B=2000)",
+    "master_rng_seed": 20260817,
+    "matched_null_test": "row-level paired difference null-centering per device",
+    "acr_noninferiority_margin": "NONE_JUSTIFIED",
+    "decision_latency_scope": "CPU policy evaluation only (scalar invocation, 10k warmup, 100k timed, baseline subtracted)"
+  },
+  "claim_boundaries": {
+    "policy_superiority_from_delta_ucr_alone": "PROHIBITED",
+    "real_world_context_prevalence_claim": "PROHIBITED",
+    "real_world_attack_prevalence_claim": "PROHIBITED",
+    "noninferiority_claims": "PROHIBITED",
+    "vlan_isolation_claim": "PROHIBITED",
+    "confidence_terminology": "PROHIBITED",
+    "final_test_tuning": "PROHIBITED"
+  }
+}

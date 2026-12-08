@@ -1,0 +1,312 @@
+{
+  "record_id": "rq2-policy-evaluation-contract-00",
+  "record_kind": "policy_evaluation_contract",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "frozen",
+  "contract_status": "frozen",
+  "protocol_status": "frozen",
+  "engineering_acceptance_status": "passed",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [
+      "HUMAN-DECISION-RQ2-METHOD-GOVERNANCE-20260817",
+      "Human reviewer approved complete RQ2 methodological specification including row-level unit, 5-seed protocol, controlled context design, structural monotonicity interpretation, and population reconciliation.",
+      "AMEND-RQ2-STAT-20260817-002",
+      "Formal statistical governance amendment AMEND-RQ2-STAT-20260817-002 frozen establishing Moving Block Bootstrap (L=100) for benign, stratified subtype-cluster bootstrap for attack, 95% Percentile CI (B=2000), and row-level null-centered MBB test.",
+      "AUDIT-RQ2-RESAMPLING-20260817-001",
+      "Forensic audit AUDIT-RQ2-RESAMPLING-20260817-001 confirmed preserved BENIGN_VALIDATION autocorrelation evidence and 80-stratum attack inventory."
+    ],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EXP-GATE-00",
+  "rq2_specification": {
+    "rq2_question_exact": "Under a reproducible constrained home-IoT setting, does adding an explicitly non-calibrated detector-reliability/model-agreement signal to a matched contextual response policy reduce unnecessary containment, and what effect does it have on attack containment and action severity?",
+    "rq2_scope": "CONTROLLED_OFFLINE_MATCHED_POLICY_EVALUATION",
+    "hypothesis_h2_exact": "Consensus-gated response demotion will reduce unnecessary BLOCK_CONTAIN actions relative to the matched contextual policy; the magnitude of that reduction and the associated changes in attack containment and action severity will be quantified under the governed controlled-context evaluation.",
+    "hypothesis_nature": "TRADE_OFF_ESTIMATION_NOT_UNCONSTRAINED_SUPERIORITY",
+    "policy_superiority_from_delta_ucr_alone": "PROHIBITED",
+    "structural_monotonicity": {
+      "truth_table_proven": true,
+      "d_UCR_invariant": "d_UCR <= 0 everywhere (-0.5 if A=1 and C=0, else 0)",
+      "d_ACR_invariant": "d_ACR <= 0 everywhere (-0.5 if A=1 and C=0, else 0)",
+      "d_ACS_invariant": "d_ACS <= 0 everywhere (-1.0 if A=1 and C=0, else 0)",
+      "interpretation": "POLICY_STRUCTURAL_PROPERTY"
+    }
+  },
+  "policy_definitions": {
+    "P0": {
+      "policy_id": "POLICY-RQ2-P0-001",
+      "name": "anomaly-only baseline",
+      "inputs": ["A"],
+      "logic": "A=0 -> MONITOR; A=1 -> BLOCK_CONTAIN",
+      "uses_context": false,
+      "uses_consensus": false
+    },
+    "P1": {
+      "policy_id": "POLICY-RQ2-P1-001",
+      "name": "contextual baseline",
+      "inputs": ["A", "V", "D"],
+      "composite_risk_formula": "R = V + D",
+      "logic": "A=0 -> MONITOR; A=1 and R<=1 -> RATE_LIMIT; A=1 and R>=2 -> BLOCK_CONTAIN",
+      "uses_context": true,
+      "uses_consensus": false
+    },
+    "P2": {
+      "policy_id": "POLICY-RQ2-P2-001",
+      "name": "contextual consensus-gated policy",
+      "inputs": ["A", "V", "D", "C"],
+      "composite_risk_formula": "R = V + D",
+      "logic": "A=0 -> MONITOR; A=1 and R<=1 and C=1 -> RATE_LIMIT; A=1 and R<=1 and C=0 -> MONITOR; A=1 and R>=2 and C=1 -> BLOCK_CONTAIN; A=1 and R>=2 and C=0 -> RATE_LIMIT",
+      "uses_context": true,
+      "uses_consensus": true
+    },
+    "action_severity_weights": {
+      "MONITOR": 0,
+      "RATE_LIMIT": 1,
+      "BLOCK_CONTAIN": 2
+    },
+    "redirect_action": "RESERVED_NOT_EXERCISED_IN_PRIMARY_RQ2",
+    "block_contain_semantics": "HOST_FIREWALL_FILTERING_NOT_VLAN_ISOLATION"
+  },
+  "detector_signals": {
+    "anomaly_input_A": {
+      "detector_identity": "primary_isolation_forest",
+      "threshold_quantile": 0.01,
+      "score_formula": "S_IF(x) = -score_samples(x)",
+      "decision_rule": "A(x)=1 iff S_IF(x) > tau_IF,d",
+      "replacement_prohibited": true
+    },
+    "consensus_C": {
+      "definition": "C_s(x) = 1 iff Decision_IF(x) == Decision_AE,s(x) else 0",
+      "approved_terms": [
+        "detector consensus",
+        "model agreement",
+        "reliability proxy"
+      ],
+      "prohibited_terms": [
+        "prohibited: confidence",
+        "prohibited: calibrated confidence",
+        "prohibited: probability",
+        "prohibited: uncertainty probability"
+      ]
+    },
+    "ae_seed_policy": {
+      "retained_seeds": [42, 1337, 2026, 7, 99],
+      "reporting_protocol": "per-seed evaluation plus sample mean and sample SD across 5 model realizations",
+      "best_seed_selection": "PROHIBITED",
+      "representative_seed": "PROHIBITED",
+      "ensemble_majority_vote": "PROHIBITED"
+    }
+  },
+  "scenario_and_context_protocol": {
+    "scenario_unit": "ROW_LEVEL",
+    "traffic_vector_definition": "one governed 115-feature N-BaIoT vector",
+    "metadata_fields": [
+      "device_id",
+      "source_file_id",
+      "ground_truth",
+      "attack_family",
+      "attack_subtype",
+      "source_order_index",
+      "partition",
+      "original_file_relpath"
+    ],
+    "context_regimes": {
+      "CTX_LOW": {
+        "V": 0,
+        "D": 0,
+        "R": 0,
+        "within_unit_weight": 0.5
+      },
+      "CTX_HIGH": {
+        "V": 1,
+        "D": 1,
+        "R": 2,
+        "within_unit_weight": 0.5
+      }
+    },
+    "real_world_context_prevalence_claim": "PROHIBITED"
+  },
+  "metrics_and_aggregation": {
+    "traffic_unit_metrics": {
+      "benign_UCR": "UCR_{i,s}(P) = 0.5 * I(Action_LOW == BLOCK_CONTAIN) + 0.5 * I(Action_HIGH == BLOCK_CONTAIN)",
+      "attack_ACR": "ACR_{i,s}(P) = 0.5 * I(Action_LOW == BLOCK_CONTAIN) + 0.5 * I(Action_HIGH == BLOCK_CONTAIN)",
+      "action_ACS": "ACS_{i,s}(P) = 0.5 * Weight(Action_LOW) + 0.5 * Weight(Action_HIGH)",
+      "paired_difference_UCR": "d_UCR_{i,s} = UCR_{i,s}(P2) - UCR_{i,s}(P1)",
+      "paired_difference_ACR": "d_ACR_{i,s} = ACR_{i,s}(P2) - ACR_{i,s}(P1)",
+      "paired_difference_ACS": "d_ACS_{i,s} = ACS_{i,s}(P2) - ACS_{i,s}(P1)"
+    },
+    "primary_aggregation": "EQUAL_DEVICE_UNWEIGHTED_MACRO",
+    "attack_family_weighting": {
+      "dual_family_devices": {
+        "Gafgyt": 0.5,
+        "Mirai": 0.5
+      },
+      "single_family_devices": {
+        "Ennio_Doorbell": {"Gafgyt": 1.0},
+        "Samsung_SNH_1011_N_Webcam": {"Gafgyt": 1.0}
+      }
+    },
+    "attack_subtype_weighting": "EQUAL_SUBTYPE_WEIGHTING_WITHIN_FAMILY",
+    "real_world_attack_prevalence_claim": "PROHIBITED"
+  },
+  "data_populations": {
+    "development_validation": {
+      "role": "BENIGN_VALIDATION",
+      "total_rows": 111183,
+      "allowed_uses": [
+        "logic_validation",
+        "implementation_tests",
+        "runtime_preflight",
+        "dependence_estimation",
+        "non_outcome_debugging"
+      ]
+    },
+    "evaluation_final_test": {
+      "benign_role": "BENIGN_FINAL_TEST",
+      "benign_rows": 111193,
+      "attack_role": "ATTACK_FINAL_TEST",
+      "attack_rows": 6506674,
+      "attack_files": 80,
+      "tuning_prohibited": true
+    }
+  },
+  "resampling_and_inference_protocol": {
+    "amendment_id": "AMEND-RQ2-STAT-20260817-002",
+    "audit_id": "AUDIT-RQ2-RESAMPLING-20260817-001",
+    "benign_resampling": {
+      "method": "Moving Block Bootstrap (MBB)",
+      "block_length_L": 100,
+      "block_length_derivation_source": "research/analysis/rq2-benign-validation-dependence-analysis-20260817.json",
+      "block_length_derivation_sha256": "70d2350ecbc921966a3dbe8e6b36ef97063d893eb98a728f3214a1a38481ae61",
+      "algorithm": "non-circular MBB with uniform starting index sampling and length truncation to n_d"
+    },
+    "attack_resampling": {
+      "method": "Stratified Subtype-Cluster Bootstrap",
+      "cluster_inventory_source": "research/analysis/rq2-attack-cluster-inventory-20260817.json",
+      "strata_inventory": {
+        "total_files": 80,
+        "single_file_strata": 80,
+        "multi_file_strata": 0
+      },
+      "algorithm": "sample M_df subtype files with replacement within device/family strata"
+    },
+    "confidence_interval": {
+      "method": "95% Percentile Block Bootstrap CI ([q_0.025, q_0.975])",
+      "replicates_B": 2000
+    },
+    "rng_policy": {
+      "master_seed": 20260817,
+      "generator": "numpy.random.SeedSequence(20260817)"
+    },
+    "matched_null_test": {
+      "centering": "row-level paired difference centering per device (d_{i,s}^{null} = d_{i,s} - mean(d_{d,s}))",
+      "resampling": "MBB over null-centered series with L=100",
+      "statistic": "Macro_T_b^{null,s} = (1/9) * sum_d T_{b,d}^{null,s}",
+      "p_value_formula": "p_s = (1 + count(T_b^{null,s} <= T_obs^{UCR,s})) / (B + 1)",
+      "special_cases": {
+        "no_usable_units": "p = NA",
+        "all_differences_zero": "p = 1.0"
+      },
+      "interpretation": "EVIDENCE_OF_NONZERO_UCR_REDUCTION_UNDER_PREDECLARED_POLICY"
+    },
+    "acr_safety_claim_boundary": {
+      "acr_noninferiority_margin": "NONE_JUSTIFIED",
+      "no_post_hoc_acr_margin_allowed": true,
+      "no_noninferiority_claim_authorized": true,
+      "prohibited_claims": [
+        "non-inferior",
+        "equivalent",
+        "comparable",
+        "no material degradation",
+        "preserved attack containment"
+      ]
+    }
+  },
+  "decision_latency_protocol": {
+    "scope": "CPU policy-rule evaluation latency only",
+    "observation_unit": "scalar invocation evaluate_policy(P, A, V, D, C)",
+    "timer_api": "time.perf_counter_ns()",
+    "warmup_invocations": 10000,
+    "timed_invocations": 100000,
+    "baseline_calibration": "null-function timer overhead measured and recorded",
+    "reported_statistics": ["mean", "median", "p99"],
+    "reported_units": ["nanoseconds", "microseconds"],
+    "exclusions": [
+      "feature_computation",
+      "preprocessing",
+      "IF_inference",
+      "AE_inference",
+      "context_acquisition",
+      "network_enforcement",
+      "iptables",
+      "logging",
+      "disk_io"
+    ]
+  },
+  "evidence_and_provenance_schema": {
+    "experiment_id_format": "HN-AISS-R2-<YYYYMMDD>-<NNN>",
+    "attempt_id_format": "attempt_<NNN>",
+    "append_only_rule": true,
+    "raw_evidence_fields": [
+      "traffic_unit_id",
+      "device_id",
+      "source_file_id",
+      "source_order_index",
+      "partition",
+      "ground_truth",
+      "attack_family",
+      "attack_subtype",
+      "AE_seed",
+      "A",
+      "IF_decision",
+      "AE_decision",
+      "C",
+      "context_id",
+      "V",
+      "D",
+      "R",
+      "P0_action",
+      "P1_action",
+      "P2_action",
+      "P0_action_weight",
+      "P1_action_weight",
+      "P2_action_weight",
+      "UCR_contribution",
+      "ACR_contribution",
+      "ACS_contribution"
+    ],
+    "derived_evidence_fields": [
+      "per_seed_summary",
+      "macro_point_estimates",
+      "percentile_CIs",
+      "null_test_p_values",
+      "mean_across_seeds",
+      "sd_across_seeds",
+      "latency_statistics"
+    ]
+  },
+  "implementation_acceptance_criteria": [
+    "policy_truth_table_verification_passed",
+    "P2_differs_from_P1_only_via_C",
+    "A_is_primary_IF_binary_decision",
+    "C_is_exact_IF_AE_agreement",
+    "all_five_AE_seeds_supported",
+    "controlled_contexts_exact_LOW_HIGH",
+    "context_weights_exact_0.5_0.5",
+    "row_level_unit_only",
+    "no_final_test_access_during_development",
+    "MBB_block_length_exactly_100",
+    "attack_bootstrap_preserves_device_family_strata",
+    "percentile_bootstrap_intervals",
+    "null_test_uses_row_level_null_centering",
+    "equal_device_macro_aggregation",
+    "attack_weighting_exact",
+    "scalar_latency_timing_exact",
+    "append_only_experiment_records"
+  ]
+}

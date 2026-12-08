@@ -1,0 +1,633 @@
+{
+  "record_id": "dataset-registry-00",
+  "record_kind": "dataset_registry",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EXP-GATE-00",
+  "id_conventions": {
+    "dataset": "DS-SLUG-YEAR-OR-VERSION",
+    "dataset_role": "ROLE-DATASET-SCOPE-NNN",
+    "source_evidence": "SRC-DATASET-NNN"
+  },
+  "records": [
+    {
+      "record_id": "DS-IOT23-V2",
+      "record_kind": "dataset_source",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "dataset-registry-00"
+      ],
+      "canonical_name": "IoT-23 v2: a labeled dataset with malicious and benign IoT network traffic",
+      "authoritative_sources": [
+        {
+          "source_id": "SRC-IOT23-V2-001",
+          "kind": "official_dataset_index",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "version 2 index states the dataset contains 20 malware captures and 8 benign captures",
+            "version 2 index states it is an improvement of IoT-23 v1",
+            "scenario directories and README.md are available from the public index",
+            "scenario files include original packet captures, Zeek conn logs with labels, labels.config, and README.md"
+          ]
+        },
+        {
+          "source_id": "SRC-IOT23-V1-001",
+          "kind": "zenodo_record_for_original_version",
+          "url": "https://zenodo.org/records/4743746",
+          "doi": "10.5281/zenodo.4743746",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "version 1.0.0 published 2020-01-20",
+            "original record describes 20 malware captures and 3 benign captures",
+            "original full archive md5 is 7132e603f9750b8580b6cebdbcd43e9c"
+          ]
+        },
+        {
+          "source_id": "SRC-IOT23-LIT-001",
+          "kind": "plan_00_02_evidence",
+          "ref": "EVID-0006",
+          "url": "https://doi.org/10.5281/zenodo.4743746"
+        }
+      ],
+      "release": {
+        "version": "v2",
+        "date_or_last_modified": "2022-11-18 README timestamp on official index; scenario directory timestamps vary",
+        "version_caveat": "The official v2 README states the dataset is a work in progress and not fully finished yet; Plan 00-03 does not treat v2 as frozen final-test material until Plan 00-06 approval."
+      },
+      "access": {
+        "method": "public HTTP directory from Stratosphere Laboratory / CTU",
+        "download_policy": "metadata-only in repository; raw archives and packet captures are not committed",
+        "license_or_terms": "unresolved for v2 from the inspected official index; original Zenodo record is open but license field was not resolved in the crawled view",
+        "required_action": "Before final approval, record exact license or terms accepted for the acquired v2 files."
+      },
+      "hash_or_manifest": {
+        "status": "manifest-required-before-freeze",
+        "verified_available_hashes": [
+          {
+            "scope": "original v1 full archive",
+            "algorithm": "md5",
+            "value": "7132e603f9750b8580b6cebdbcd43e9c",
+            "source_id": "SRC-IOT23-V1-001"
+          }
+        ],
+        "v2_hash_status": "unresolved",
+        "manifest_procedure": "For v2, acquire only through the official index, record URL, byte size, last-modified timestamp, SHA-256 for every downloaded scenario file, and the acquisition command output in a dataset manifest before any publication-grade run."
+      },
+      "proposed_roles": [
+        {
+          "role_id": "ROLE-IOT23-EXPLORATORY-001",
+          "role": "exploratory",
+          "status": "proposed",
+          "rationale_refs": [
+            "GAP-0003",
+            "RU-0002",
+            "RU-0014"
+          ]
+        },
+        {
+          "role_id": "ROLE-IOT23-RQ1-TRAIN-001",
+          "role": "training",
+          "status": "proposed",
+          "scope": "trusted-benign normality learning only from benign scenarios after split approval",
+          "rationale_refs": [
+            "RQ1",
+            "H1",
+            "COMP-0002",
+            "COMP-0003",
+            "COMP-0009"
+          ]
+        },
+        {
+          "role_id": "ROLE-IOT23-RQ1-VALIDATION-001",
+          "role": "validation",
+          "status": "proposed",
+          "scope": "model selection, preprocessing checks, and threshold selection using non-final approved validation scenarios only"
+        },
+        {
+          "role_id": "ROLE-IOT23-RQ1-FINAL-TEST-001",
+          "role": "final_test",
+          "status": "unresolved",
+          "scope": "candidate final-test source only after scenario-level holdout is approved and manifest hash is recorded"
+        },
+        {
+          "role_id": "ROLE-IOT23-RQ3-HOLDOUT-001",
+          "role": "held-out_attack_family_or_variant",
+          "status": "unresolved",
+          "scope": "candidate malware-family/scenario holdout; exact variant unit is unresolved and routed to Plan 00-05"
+        }
+      ],
+      "device_and_label_evidence": {
+        "malware_capture_device": "Raspberry Pi according to official v2 summary rows",
+        "benign_devices": [
+          "Philips Hue Bridge",
+          "Amazon Echo Dot",
+          "Somfy Smart Door Lock And Gateway"
+        ],
+        "label_source": "Zeek conn logs with expert labels and scenario labels.config files according to official v2 README",
+        "label_caveat": "The exact label vocabulary and per-scenario class distribution must be re-read from acquired v2 files before freeze."
+      },
+      "exclusions": [
+        {
+          "exclusion_id": "EXCL-IOT23-RAW-COMMIT-001",
+          "rule": "Do not commit downloaded archives, packet captures, Zeek logs, or extracted raw evidence to git.",
+          "status": "proposed"
+        }
+      ],
+      "provenance": {
+        "created_by_plan": "00-03",
+        "created_date": "2026-08-14",
+        "source_priority": "official dataset index first, Zenodo original record second, Plan 00-02 literature evidence for rationale"
+      },
+      "candidate_classification": "DEFERRED_SECONDARY_VALIDATION",
+      "deferral_rationale": "Deferred secondary validation candidate; storage deficit (canonical flow set requires 44.855 GiB vs 32.12 GiB free), unresolved v2 open license (LICENSE_UNRESOLVED), and mutable WORK_IN_PROGRESS upstream status. Provenance snapshot locked in A2PRE-CANON."
+    },
+    {
+      "record_id": "DS-NBAIOT-UCI-2018",
+      "record_kind": "dataset_source",
+      "schema_version": "1.0.0",
+      "record_version": 2,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "dataset-registry-00",
+        "EVID-0002",
+        "COMP-0002"
+      ],
+      "candidate_classification": "ACTIVE_FROZEN",
+      "canonical_name": "N-BaIoT: Data for network based detection of IoT botnet attacks",
+      "authoritative_sources": [
+        {
+          "source_id": "SRC-NBAIOT-UCI-001",
+          "kind": "official_repository_record",
+          "url": "https://archive.ics.uci.edu/dataset/442/detection%2Bof%2Biot%2Bbotnet%2Battacks%2Bn%2Bbaiot",
+          "doi": "10.24432/C5RC8J",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "donated 2018-03-18",
+            "real traffic from 9 commercial IoT devices infected by Mirai and BASHLITE",
+            "7,062,606 instances",
+            "classification and clustering tasks",
+            "no missing values reported by UCI",
+            "license is CC BY 4.0"
+          ]
+        }
+      ],
+      "release": {
+        "version": "UCI dataset record 442",
+        "date_or_last_modified": "donated 2018-03-18",
+        "version_caveat": "UCI record does not expose an official cryptographic checksum in the inspected metadata."
+      },
+      "access": {
+        "method": "UCI Machine Learning Repository dataset download or ucimlrepo fetch by id 442",
+        "download_policy": "metadata-only in repository; raw archives and extracted CSV files are not committed",
+        "license_or_terms": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "required_action": "Use the approved A1/A1B acquisition manifests for N-BaIoT provenance; do not commit raw archives or extracted CSV files."
+      },
+      "hash_or_manifest": {
+        "status": "satisfied-for-dataset-acquisition",
+        "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+        "parent_manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1",
+        "source_zip_byte_size": 1772922927,
+        "source_zip_sha256": "64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b",
+        "top_level_extracted_leaf_files": 27,
+        "nested_attack_archives": 16,
+        "nested_attack_csvs": 80,
+        "schema_width": 115,
+        "schema_header_sha256": "5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983",
+        "verified_available_hashes": [
+          {
+            "scope": "official UCI ZIP acquired outside git",
+            "algorithm": "sha256",
+            "value": "64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b",
+            "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B"
+          },
+          {
+            "scope": "all extracted A1 leaf files and A1B child CSVs",
+            "algorithm": "sha256",
+            "value": "see acquisition manifests",
+            "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B"
+          }
+        ],
+        "manifest_procedure": "Use the approved external acquisition manifests for source ZIP, 27 top-level leaf files, 16 RAR archives, and 80 extracted attack CSVs; raw bytes remain outside git."
+      },
+      "proposed_roles": [
+        {
+          "role_id": "ROLE-NBAIOT-RQ1-EXPLORATORY-001",
+          "role": "exploratory",
+          "status": "proposed",
+          "scope": "feature feasibility and per-device detector reproduction study only"
+        },
+        {
+          "role_id": "ROLE-NBAIOT-RQ1-TRAIN-001",
+          "role": "training",
+          "status": "unresolved",
+          "scope": "candidate trusted-benign per-device normality training source for RQ1 only, if final dataset role is approved"
+        },
+        {
+          "role_id": "ROLE-NBAIOT-RQ1-VALIDATION-001",
+          "role": "validation",
+          "status": "unresolved",
+          "scope": "candidate validation source for RQ1 detector comparison only"
+        },
+        {
+          "role_id": "ROLE-NBAIOT-RQ1-FINAL-TEST-001",
+          "role": "final_test",
+          "status": "unresolved",
+          "scope": "candidate detector-only final test after device/group split approval; not a response-policy dataset without added context contract"
+        }
+      ],
+      "device_and_label_evidence": {
+        "device_count": 9,
+        "devices": [
+          "Danmini_Doorbell",
+          "Ecobee_Thermostat",
+          "Ennio_Doorbell",
+          "Philips_B120N10_Baby_Monitor",
+          "Provision_PT_737E_Security_Camera",
+          "Provision_PT_838_Security_Camera",
+          "Samsung_SNH_1011_N_Webcam",
+          "SimpleHome_XCS7_1002_WHT_Security_Camera",
+          "SimpleHome_XCS7_1003_WHT_Security_Camera"
+        ],
+        "malware_families_observed_from_paths": {
+          "gafgyt_or_bashlite": [
+            "combo",
+            "junk",
+            "scan",
+            "tcp",
+            "udp"
+          ],
+          "mirai": [
+            "ack",
+            "scan",
+            "syn",
+            "udp",
+            "udpplain"
+          ]
+        },
+        "mirai_absent_for_devices": [
+          "Ennio_Doorbell",
+          "Samsung_SNH_1011_N_Webcam"
+        ],
+        "labels": "benign/attack/family/subtype labels are provenance/path-derived from immutable device directory, parent archive/directory, and child filename; CSV rows contain no explicit label column.",
+        "label_caveat": "Row content must not be used to infer ground truth. Path-derived labels are acceptable only when manifest provenance is preserved.",
+        "csv_schema": {
+          "checked_csv_files": 90,
+          "columns": 115,
+          "header_sha256": "5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983",
+          "explicit_label_timestamp_session_device_columns_observed": false
+        }
+      },
+      "exclusions": [
+        {
+          "exclusion_id": "EXCL-NBAIOT-RQ2-001",
+          "rule": "Do not use N-BaIoT as an RQ2 response-policy dataset unless vulnerability/device-importance/action-outcome context is separately and explicitly contracted.",
+          "status": "proposed"
+        }
+      ],
+      "provenance": {
+        "created_by_plan": "00-03",
+        "created_date": "2026-08-14",
+        "source_priority": "UCI official dataset record and Plan 00-02 N-BaIoT evidence",
+        "last_updated_by_revision": "Plan 00-06 R1 N-BaIoT only",
+        "last_updated_date": "2026-08-15"
+      },
+      "acquisition_evidence": {
+        "dataset_specific_manifest_status": "SATISFIED",
+        "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+        "parent_manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1",
+        "authoritative_source": "UCI Machine Learning Repository dataset 442",
+        "doi": "10.24432/C5RC8J",
+        "license": "CC BY 4.0",
+        "acquired_evidence_scope": "provenance, device hierarchy, path-derived labels, archive/child-file hashes, and internal CSV schema consistency only",
+        "does_not_resolve": [
+          "final train/validation/final-test split",
+          "live FlowBuilder feature equivalence",
+          "response-policy context suitability",
+          "global retained-dataset manifest blocker"
+        ]
+      },
+      "scientific_role": {
+        "bounded_primary_role": "Track A: Sole active primary public benchmark for initial RQ1 per-device benign-normality detector evaluation",
+        "intended_use_boundary": "Per-device benign-normality training and attack evaluation on N-BaIoT 9 IoT devices; within-dataset evidence only; no cross-dataset or cross-testbed detector generalization claims",
+        "cross_device_transfer": "optional / secondary and unresolved",
+        "rq2_policy_context_role": "not applicable; N-BaIoT is not forced to supply contextual RQ2 response signals",
+        "status": "active-frozen-scope"
+      }
+    },
+    {
+      "record_id": "DS-TONIOT-UNSW-2021",
+      "record_kind": "dataset_source",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "dataset-registry-00",
+        "EVID-0008",
+        "COMP-0008"
+      ],
+      "candidate_classification": "DEFERRED_SECONDARY_VALIDATION",
+      "canonical_name": "The TON_IoT Datasets",
+      "authoritative_sources": [
+        {
+          "source_id": "SRC-TONIOT-UNSW-001",
+          "kind": "official_project_page",
+          "url": "https://research.unsw.edu.au/projects/toniot-datasets",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "heterogeneous IoT, IIoT, operating-system, and network sources",
+            "network datasets include pcap, log, and Zeek CSV files",
+            "processed datasets and Train_Test_datasets are provided",
+            "labels are based on hacking event IP addresses and timestamps",
+            "academic/public use is granted; commercial use requires asking the author",
+            "last updated 2021-06-02"
+          ]
+        }
+      ],
+      "release": {
+        "version": "UNSW project page last updated 2021-06-02",
+        "date_or_last_modified": "2021-06-02",
+        "version_caveat": "Exact SharePoint package version and file hashes must be captured during acquisition."
+      },
+      "access": {
+        "method": "UNSW project page download link",
+        "download_policy": "metadata-only in repository; raw packet captures, logs, and CSV files are not committed",
+        "license_or_terms": "free academic/public use granted; commercial use requires author permission",
+        "required_action": "Record exact downloaded package source, file manifest, and citation obligations before final approval."
+      },
+      "hash_or_manifest": {
+        "status": "manifest-required-before-freeze",
+        "verified_available_hashes": [],
+        "manifest_procedure": "Record package path, downloaded filenames, byte sizes, timestamps, and SHA-256 hashes."
+      },
+      "proposed_roles": [
+        {
+          "role_id": "ROLE-TONIOT-EXPLORATORY-001",
+          "role": "exploratory",
+          "status": "proposed",
+          "scope": "dataset schema, heterogeneity, and public-to-live mapping feasibility"
+        },
+        {
+          "role_id": "ROLE-TONIOT-CROSS-DATASET-TEST-001",
+          "role": "external_cross_dataset_test",
+          "status": "unresolved",
+          "scope": "candidate external generalization test if feature mapping and labels can be aligned without leakage"
+        },
+        {
+          "role_id": "ROLE-TONIOT-RQ2-VALIDATION-001",
+          "role": "validation",
+          "status": "unresolved",
+          "scope": "candidate response-policy validation only if context fields can be justified and kept separate from final test"
+        }
+      ],
+      "device_and_label_evidence": {
+        "devices": "more than 10 IoT and IIoT sensors such as weather and Modbus sensors according to UNSW",
+        "labels": "normal and cyber-attack events; security events include timestamps and attacking IP addresses",
+        "label_caveat": "Exact attack subclasses and per-source label fields must be inspected from acquired Description_stats_datasets and SecurityEvents_GroundTruth_datasets."
+      },
+      "exclusions": [
+        {
+          "exclusion_id": "EXCL-TONIOT-SILENT-TRAINTEST-001",
+          "rule": "Do not adopt provided Train_Test_datasets as final split without leakage review against HomeNet-AiSS grouping rules.",
+          "status": "proposed"
+        }
+      ],
+      "provenance": {
+        "created_by_plan": "00-03",
+        "created_date": "2026-08-14",
+        "source_priority": "UNSW official project page and Plan 00-02 ToN_IoT evidence"
+      },
+      "deferral_rationale": "Deferred secondary validation candidate; not acquired; not required for initial active RQ1 benchmark."
+    },
+    {
+      "record_id": "DS-EDGEIIOTSET-2022",
+      "record_kind": "dataset_source",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "dataset-registry-00",
+        "EVID-0007",
+        "COMP-0007"
+      ],
+      "candidate_classification": "DEFERRED_SECONDARY_VALIDATION",
+      "canonical_name": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications",
+      "authoritative_sources": [
+        {
+          "source_id": "SRC-EDGEIIOTSET-IEEE-001",
+          "kind": "publisher_record_or_primary_paper",
+          "url": "https://ieeexplore.ieee.org/document/9751703",
+          "doi": "10.1109/ACCESS.2022.3165809",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "IEEE Access 2022 paper",
+            "dataset publicly accessible through IEEE DataPort identifier 8939 according to publisher metadata",
+            "purpose-built IoT/IIoT testbed",
+            "14 attacks grouped into five threat categories according to primary paper text surfaced in search result",
+            "61 selected features from 1176 found features according to primary paper text surfaced in search result"
+          ]
+        }
+      ],
+      "release": {
+        "version": "IEEE Access 2022 / IEEE DataPort 8939",
+        "date_or_last_modified": "paper publication 2022; exact DataPort version unresolved",
+        "version_caveat": "IEEE DataPort package version, terms, and hashes require direct acquisition verification."
+      },
+      "access": {
+        "method": "IEEE DataPort 8939 or author-published official mirror if approved",
+        "download_policy": "metadata-only in repository; raw packet captures and CSV files are not committed",
+        "license_or_terms": "unresolved until direct DataPort access terms are captured",
+        "required_action": "Record DataPort terms, version, file list, and SHA-256 manifest before publication-grade use."
+      },
+      "hash_or_manifest": {
+        "status": "manifest-required-before-freeze",
+        "verified_available_hashes": [],
+        "manifest_procedure": "Acquire from authoritative source, record archive/file hashes, and preserve citation/license metadata."
+      },
+      "proposed_roles": [
+        {
+          "role_id": "ROLE-EDGEIIOTSET-EXPLORATORY-001",
+          "role": "exploratory",
+          "status": "proposed",
+          "scope": "dataset schema, attack taxonomy, and edge/IIoT benchmark feasibility"
+        },
+        {
+          "role_id": "ROLE-EDGEIIOTSET-CROSS-DATASET-TEST-001",
+          "role": "external_cross_dataset_test",
+          "status": "unresolved",
+          "scope": "candidate external test if feature and label mapping can be aligned with HomeNet-AiSS flow schema"
+        },
+        {
+          "role_id": "ROLE-EDGEIIOTSET-RQ1-FINAL-TEST-001",
+          "role": "final_test",
+          "status": "unresolved",
+          "scope": "candidate detector-resource final-test source only after disjoint grouping and feature alignment are approved"
+        }
+      ],
+      "device_and_label_evidence": {
+        "devices": "IoT/IIoT perception-layer sensors and related testbed devices; exact device names must be verified from acquired dataset/paper tables",
+        "attacks": "14 attacks in five threat categories according to primary paper text surfaced in source discovery",
+        "label_caveat": "Exact source label values and class imbalance must be inspected from acquired files."
+      },
+      "exclusions": [
+        {
+          "exclusion_id": "EXCL-EDGEIIOTSET-DIRECT-HOME-CLAIM-001",
+          "rule": "Do not treat Edge-IIoTset industrial/edge testbed evidence as direct home-IoT equivalence without explicit caveats and mapping validation.",
+          "status": "proposed"
+        }
+      ],
+      "provenance": {
+        "created_by_plan": "00-03",
+        "created_date": "2026-08-14",
+        "source_priority": "IEEE publisher/DataPort evidence and Plan 00-02 dataset evidence"
+      },
+      "deferral_rationale": "Deferred secondary validation candidate; not acquired; not required for initial active RQ1 benchmark."
+    },
+    {
+      "record_id": "DS-UNSWNB15-2015",
+      "record_kind": "dataset_source",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "deferred",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "dataset-registry-00"
+      ],
+      "candidate_classification": "REJECT_FOR_CURRENT_RQ",
+      "canonical_name": "The UNSW-NB15 Dataset",
+      "authoritative_sources": [
+        {
+          "source_id": "SRC-UNSWNB15-UNSW-001",
+          "kind": "official_project_page",
+          "url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+          "verified_date": "2026-08-14",
+          "verified_facts": [
+            "IXIA PerfectStorm cyber range dataset",
+            "100 GB raw traffic captured with tcpdump",
+            "nine attack types",
+            "49 features with class label",
+            "academic use granted; commercial use requires author agreement"
+          ]
+        }
+      ],
+      "rejection_rationale": "UNSW-NB15 is useful general NIDS background but is not a retained Phase 0 HomeNet-AiSS dataset source because it is not IoT/home-IoT specific and Plan 00-02 retained stronger IoT dataset candidates.",
+      "proposed_roles": [
+        {
+          "role_id": "ROLE-UNSWNB15-BACKGROUND-001",
+          "role": "exploratory",
+          "status": "deferred",
+          "scope": "background comparison only if a later human-approved question requires general NIDS contrast"
+        }
+      ],
+      "provenance": {
+        "created_by_plan": "00-03",
+        "created_date": "2026-08-14",
+        "source_priority": "UNSW official project page"
+      }
+    }
+  ],
+  "unresolved_items": [
+    {
+      "id": "UR-DATASET-IOT23-LICENSE-001",
+      "status": "deferred_scope",
+      "description": "Exact IoT-23 v2 license or terms must be recorded before final approval. (Deferred candidate dataset acquisition/terms uncertainty is preserved as deferred scope evidence and does not block Phase 0 while outside active frozen experiment set)."
+    },
+    {
+      "id": "UR-DATASET-IOT23-HASH-001",
+      "status": "deferred_scope",
+      "description": "A SHA-256 manifest for acquired v2 scenario files must be generated before publication-grade use. (Deferred candidate dataset acquisition/terms uncertainty is preserved as deferred scope evidence and does not block Phase 0 while outside active frozen experiment set)."
+    },
+    {
+      "id": "UR-DATASET-IOT23-ROLE-001",
+      "status": "unresolved",
+      "description": "Final dataset roles and scenario assignments remain pending human scientific review."
+    },
+    {
+      "id": "UR-DATASET-TONIOT-VERSION-HASH-001",
+      "status": "deferred_scope",
+      "description": "ToN_IoT exact package version, file manifest, and hashes must be captured from the UNSW download before final approval. (Deferred candidate dataset acquisition/terms uncertainty is preserved as deferred scope evidence and does not block Phase 0 while outside active frozen experiment set)."
+    },
+    {
+      "id": "UR-DATASET-EDGEIIOTSET-TERMS-HASH-001",
+      "status": "deferred_scope",
+      "description": "Edge-IIoTset DataPort terms, exact version, and file hashes must be captured before publication-grade use. (Deferred candidate dataset acquisition/terms uncertainty is preserved as deferred scope evidence and does not block Phase 0 while outside active frozen experiment set)."
+    }
+  ],
+  "resolved_items": [
+    {
+      "id": "UR-DATASET-NBAIOT-HASH-001",
+      "status": "satisfied",
+      "description": "N-BaIoT file manifest and SHA-256 hashes must be generated from UCI-acquired files before publication-grade use.",
+      "resolution": "A1/A1B acquisition manifests record source ZIP SHA-256, top-level extracted leaf files, nested RAR archives, child CSV hashes, and schema evidence for DS-NBAIOT-UCI-2018 only.",
+      "resolved_by_manifest": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+      "resolved_date": "2026-08-15"
+    }
+  ]
+}

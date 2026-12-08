@@ -1,0 +1,58 @@
+% =========================================================================
+% Figure F1: HomeNet-AiSS Architecture and Evaluated System Boundary
+% Format: LaTeX Native TikZ
+% Source Evidence: figure-registry.json#F1, architecture_fixed.md
+% Governance: PAPER-WORKFLOW-AMENDMENT-20260820-001
+% =========================================================================
+
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.5cm,
+    box/.style={rectangle, draw=black!80, fill=blue!5, thick, rounded corners=2pt, minimum height=0.7cm, minimum width=2.8cm, align=center, font=\footnotesize},
+    livebox/.style={rectangle, draw=orange!80, fill=orange!8, thick, rounded corners=2pt, minimum height=0.7cm, minimum width=2.8cm, align=center, font=\footnotesize},
+    alertbox/.style={rectangle, draw=red!80, fill=red!8, thick, dashed, rounded corners=2pt, minimum height=0.6cm, minimum width=2.6cm, align=center, font=\scriptsize},
+    actionbox/.style={rectangle, draw=green!70!black, fill=green!8, thick, rounded corners=2pt, minimum height=0.7cm, minimum width=3.2cm, align=center, font=\footnotesize},
+    arrow/.style={->, >=stealth, thick, draw=black!70},
+    dashedarrow/.style={->, >=stealth, thick, dashed, draw=red!70}
+]
+
+% -------------------------------------------------------------------------
+% Part A: Passive Live Ingestion (Engineering Increment)
+% -------------------------------------------------------------------------
+\node[livebox] (pcap) {\textbf{Passive Traffic Ingestion}\\(Scapy \texttt{AsyncSniffer})};
+\node[livebox, right=1.2cm of pcap] (registry) {\textbf{Link/Network Parser}\\PacketMetadata \& Registry};
+\node[alertbox, right=1.2cm of registry] (boundary) {\textbf{LIVE BOUNDARY}\\Exact packet $\to$ 115\\routing unresolved};
+
+\draw[arrow] (pcap) -- (registry);
+\draw[dashedarrow] (registry) -- node[above, font=\tiny, text=red!80] {$\times$} (boundary);
+
+% -------------------------------------------------------------------------
+% Partition Line
+% -------------------------------------------------------------------------
+\draw[thick, dashed, draw=gray!60] (-1.8, -1.0) -- (10.5, -1.0);
+\node[font=\scriptsize\itshape, text=gray!80, anchor=west] at (-1.7, -0.8) {Current Live Ingestion Boundary};
+\node[font=\scriptsize\itshape, text=blue!80!black, anchor=west] at (-1.7, -1.25) {Governed Offline Scientific Evaluation Pipeline};
+
+% -------------------------------------------------------------------------
+% Part B: Offline Governed Scientific Pipeline
+% -------------------------------------------------------------------------
+\node[box, below=1.0cm of pcap] (features) {\textbf{115-Feature Flow Vector}\\(Governed Benchmark)};
+\node[box, right=1.2cm of features] (prep) {\textbf{Preprocessing Engine}\\Median Impute + StandardScaler};
+
+\node[box, above right=0.3cm and 1.2cm of prep] (iforest) {\textbf{Isolation Forest}\\$S_{\text{IF}} = -\texttt{score\_samples}$};
+\node[box, below right=0.3cm and 1.2cm of prep] (autoenc) {\textbf{Autoencoder}\\$S_{\text{AE}} = \frac{1}{115}\sum(x_j - \hat{x}_j)^2$};
+
+\node[box, below right=0.3cm and 1.2cm of iforest] (consensus) {\textbf{Detector Consensus}\\$C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}})$};
+
+\node[box, below=0.8cm of consensus] (policy) {\textbf{Contextual Response Policy}\\State: $(A, V, D, R, C)$\\Policies: $P_0, P_1, P_2$};
+
+\node[actionbox, left=1.2cm of policy] (action) {\textbf{Semantic Mitigation Action}\\$\mathcal{A} \in \{\text{MONITOR}, \text{RATE\_LIMIT}, \text{BLOCK\_CONTAIN}\}$};
+
+\draw[arrow] (features) -- (prep);
+\draw[arrow] (prep) |- (iforest);
+\draw[arrow] (prep) |- (autoenc);
+\draw[arrow] (iforest) -| (consensus);
+\draw[arrow] (autoenc) -| (consensus);
+\draw[arrow] (consensus) -- (policy);
+\draw[arrow] (policy) -- (action);
+
+\end{tikzpicture}

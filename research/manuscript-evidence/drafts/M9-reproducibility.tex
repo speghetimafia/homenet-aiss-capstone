@@ -1,0 +1,38 @@
+% =========================================================================
+% Block E04: Methodology — Reproducibility and Audit Protocol (Pass M9 Draft)
+% Source Evidence: research/gates/gate-register.json, track-a-freeze-manifest.json
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\subsection{Reproducibility, Audit Trails, and Artifact Governance}\label{subsec:reproducibility}
+
+To guarantee publication-grade reproducibility and eliminate selective reporting bias, all experimental findings in this work are governed by a strict traceability contract implemented directly within the HomeNet-AiSS repository.
+
+\subsubsection{Seven-Point Experiment Traceability Tuple}
+
+Every reported empirical result is bound to an immutable seven-point provenance record:
+\begin{equation}
+    \mathcal{T} = \left(\text{Experiment ID}, \text{Git Commit SHA}, \text{Config Hash}, \text{Dataset Hash}, \text{Random Seed}, \text{Host Environment}, \text{Raw Outputs}\right)
+\end{equation}
+Experiments follow standardized naming identifiers: \texttt{HN-AISS-<PHASE>-<YYYYMMDD>-<NNN>/attempt\_<MMM>}. To ensure total reporting transparency, failed or aborted benchmark attempts (such as preliminary test harness adjustments or transient execution interruptions) are permanently retained in the repository audit log alongside root-cause analyses, preventing the silent omission of unsupportive trials.
+
+\subsubsection{Cryptographic Data and Model Hashes}
+
+Data integrity and model artifact immutability are verified cryptographically:
+\begin{itemize}
+    \item \textbf{Raw Benchmark Archive:} Verified against SHA-256 hash \texttt{64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b}.
+    \item \textbf{115-Feature Schema:} Formally locked to SHA-256 hash \texttt{5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983}.
+    \item \textbf{Trained Weights and Preprocessors:} Exported per-device PyTorch model weights and scikit-learn standard scalers are serialized with SHA-256 integrity checksums referenced in preflight execution manifests.
+\end{itemize}
+
+\subsubsection{Deterministic Random Seed Protocol}
+
+Stochastic components in training and evaluation are controlled using fixed, pre-registered pseudo-random seeds:
+\begin{itemize}
+    \item \textbf{Autoencoder Training:} Evaluated across five governed seeds: $\mathcal{S}_{\text{AE}} = \{42, 1337, 2026, 7, 99\}$.
+    \item \textbf{Resampling and Replay:} Moving block bootstrap and cluster bootstrap iterations are seeded to guarantee identical confidence interval reconstruction.
+\end{itemize}
+
+\subsubsection{Automated Gate Validators and Reproduction Pipelines}
+
+All research phase transitions are enforced via automated validator suites (\texttt{scripts/validate-*.cjs}). These validators programmatically verify dataset row sums, partition boundaries, model threshold consistency, and evidence registry invariants before any experimental phase is formally closed. Complete evaluation pipelines are executable via containerized scripts, enabling independent end-to-end reproduction of all derived metrics, LaTeX tables, and forest plots within the documented host environment.

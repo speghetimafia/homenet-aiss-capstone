@@ -1,0 +1,34 @@
+{
+  "record_id": "B6B2-ORACLE-COMPARISON-001",
+  "fixture_id": "B6B2-PACKET-SEQUENCES-001",
+  "candidate": {
+    "module": "homenet_aiss.ingestion.packet_feature_adapter.PacketFeatureAdapter",
+    "version": "B6B2-PACKET-ADAPTER-0.1.0",
+    "profile": "ENGINEERING_UNQUALIFIED"
+  },
+  "reference": {
+    "repository": "ymirsky/Kitsune-py",
+    "commit": "28a654b5813936380d264c0934136efda672174a",
+    "file": "AfterImage.py",
+    "raw_sha256": "baff6a4e490ced5c56eafdba49421b46040f9fb1b3bf268a5030aeb5cefc3836",
+    "role": "pinned external implementation; not proof of the unknown 2018 N-BaIoT extractor"
+  },
+  "comparison": {
+    "event_count": 5,
+    "features_per_event": 115,
+    "total_comparisons": 575,
+    "rtol": 1e-12,
+    "atol": 1e-12,
+    "mismatches_per_event": [5, 20, 24, 40, 40],
+    "mismatch_count": 129,
+    "mismatch_families": {"H": 45, "HH": 84},
+    "max_absolute_error": 682.6666666666661,
+    "status": "NO_GO"
+  },
+  "interpretation": [
+    "The fixture comparison is complete-vector and preserves the raw input fixture.",
+    "The independent profile keeps H state separate from HH state; the current adapter shares state through the B6-B1 database, producing observable H/HH differences.",
+    "The result does not establish which choice matches the 2018 training extractor.",
+    "No frozen-model inference or canonical qualification is permitted from this result."
+  ]
+}

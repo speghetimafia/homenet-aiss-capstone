@@ -1,0 +1,74 @@
+% =========================================================================
+% Block D01–D02: System Design — HomeNet-AiSS Architecture (Pass M12 Corrected Lock)
+% Source Evidence: architecture_fixed.md, src/homenet_aiss/, B5/B6 engineering evidence
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{HomeNet-AiSS System Architecture and Design}\label{sec:system_design}
+
+HomeNet-AiSS is designed as a modular, edge-oriented security framework for residential Internet of Things (IoT) gateways. Its primary objective is to evaluate whether lightweight unsupervised anomaly detection and inter-model consensus can guide graduated, context-aware intrusion response without imposing severe computational overhead or causing disruptive false-positive containment on benign smart-home traffic.
+
+The framework architecturally separates into three primary operational and engineering components: (i) the Passive Ingestion and Device Registry Layer, (ii) the Dual Anomaly Detection Pipeline, and (iii) the Contextual Consensus-Gated Decision Engine.
+
+\begin{figure}[htbp]
+\centering
+\input{../research/manuscript-evidence/figures/fig1_system_architecture.tex}
+\caption{HomeNet-AiSS architecture and evaluated system boundary. The governed scientific experiments operate on precomputed 115-feature vectors; the current live ingestion component terminates before the unresolved exact packet-to-115-feature compatibility boundary.}\label{fig:system_architecture}
+\end{figure}
+
+\subsection{System Overview and Operational Decomposition}\label{subsec:system_overview}
+
+To maintain strict scientific transparency, we explicitly delineate between the \emph{offline scientific evaluation pipeline} (which governs the experimental findings for RQ1, RQ2, and RQ4) and the \emph{current live engineering components}:
+
+\begin{enumerate}
+    \item \textbf{Offline Scientific Evaluation Pipeline:} In the governed empirical experiments, the system processes precomputed 115-dimensional statistical feature vectors derived from the benchmark corpus. Standardized vectors pass through train-only median imputation and $z$-score standardization (\texttt{StandardScaler}), followed by parallel anomaly scoring under frozen Isolation Forest (IF) and Autoencoder (AE) models. Discrete inter-model consensus ($C$) is extracted, and the decision engine executes contextual response policies ($P_0, P_1, P_2$) against simulated device context ($V, D$).
+    \item \textbf{Current Live Engineering Components:} The repository's live ingestion increment implements passive packet capture, extracting packet metadata, session statistics, and local device registry mappings without network mutation. In parallel, a clean-room implementation of statistical primitives following the pinned AfterImage reference is maintained for primitive mathematical compatibility. Full live packet-to-115-feature extraction and end-to-end live detector inference remain an active engineering compatibility boundary and are not evaluated as a completed scientific result.
+\end{enumerate}
+
+\subsection{Edge Anomaly Detection Pipeline}\label{subsec:edge_detection_pipeline}
+
+The anomaly detection subsystem relies on lightweight, per-device normality models trained exclusively on benign traffic partitions:
+\begin{itemize}
+    \item \textbf{Tree-Based Partitioning:} An Isolation Forest ensemble ($100$ isolation trees) isolates anomalies via recursive random feature partitioning. The implemented score contract defines anomaly severity as $S_{\text{IF}}(x) = -\texttt{score\_samples}(x)$, where higher values correspond to greater anomaly severity.
+    \item \textbf{Neural Reconstruction:} A shallow PyTorch Autoencoder reconstructs expected normality patterns. The implemented score contract defines anomaly severity as the sample Mean Squared Error (MSE) across the 115 retained features:
+    \begin{equation}
+        S_{\text{AE}}(x) = \frac{1}{115} \sum_{j=1}^{115} (x_j - \hat{x}_j)^2.
+    \end{equation}
+    \item \textbf{Validation-Derived Quantile Thresholds:} Decision thresholds were derived independently for each governed device from benign validation scores at $q = 0.01$ (primary operating threshold) and $q = 0.05$ (secondary operating threshold). We emphasize that validation-derived thresholds provide pre-registered operational cutoffs rather than mathematical guarantees of exact out-of-sample false-positive rates.
+\end{itemize}
+
+\subsection{Contextual Decision and Mitigation Engine}\label{subsec:contextual_decision_engine}
+
+Rather than directly mapping binary anomaly flags to severe containment actions, HomeNet-AiSS decouples anomaly detection from response actuation through a contextual policy layer.
+
+The decision engine evaluates a state tuple $(A, V, D, C)$ at each evaluation epoch:
+\begin{itemize}
+    \item $A \in \{0, 1\}$ represents the primary anomaly indicator generated by the Isolation Forest detector at quantile threshold $q=0.01$.
+    \item $V \in \{0, 1\}$ represents the controlled vulnerability-exposure scenario variable ($\text{CTX\_LOW}: V=0$; $\text{CTX\_HIGH}: V=1$).
+    \item $D \in \{0, 1\}$ represents the operational criticality scenario variable ($\text{CTX\_LOW}: D=0$; $\text{CTX\_HIGH}: D=1$).
+    \item $R = V + D \in \{0, 1, 2\}$ denotes the composite environmental risk score ($\text{CTX\_LOW}: R=0$; $\text{CTX\_HIGH}: R=2$).
+    \item $C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}}) \in \{0, 1\}$ represents discrete inter-model consensus, serving as an uncalibrated reliability proxy.
+\end{itemize}
+
+The framework governs three contrasting response policies:
+\begin{enumerate}
+    \item \textbf{Anomaly-Only Baseline ($P_0$):} A traditional binary policy that immediately emits $\text{BLOCK\_CONTAIN}$ upon detecting an anomaly ($A=1$), ignoring environmental context and model agreement.
+    \item \textbf{Contextual Baseline ($P_1$):} Modulates mitigation severity according to composite environmental risk: low-risk anomalies ($R \le 1$) receive graduated rate limiting ($\text{RATE\_LIMIT}$), while high-risk anomalies ($R \ge 2$) receive $\text{BLOCK\_CONTAIN}$.
+    \item \textbf{Contextual Consensus-Gated Policy ($P_2$):} Incorporates model agreement as a demotion mechanism. When detectors disagree ($C=0$), the policy demotes the mitigation action by one severity tier ($R \ge 2 \to \text{RATE\_LIMIT}$; $R \le 1 \to \text{MONITOR}$), reducing false-positive disruption on benign traffic.
+\end{enumerate}
+
+Action severity is encoded analytically as $\text{MONITOR} = 0$, $\text{RATE\_LIMIT} = 1$, and $\text{BLOCK\_CONTAIN} = 2$. The governed policy emits semantic actions ($\text{MONITOR}, \text{RATE\_LIMIT}, \text{BLOCK\_CONTAIN}$). Live network enforcement is a later engineering phase and was not part of the evaluated RQ evidence.
+
+\subsection{Passive Traffic Ingestion and Device Registry}\label{subsec:ingestion_registry}
+
+The live ingestion increment implements Scapy \texttt{AsyncSniffer}-based passive ingestion across an operator-selected network interface and packet filter. The ingestion worker parses link-layer and network headers into structured \texttt{PacketMetadata}, tracks queue drop statistics, and maintains session accounting without modifying active network packets. The live ingestion increment currently produces packet metadata and device identity records; exact packet-to-frozen-115-feature routing remains under compatibility work.
+
+Device identity is managed via a local JSON registry containing verified attributes: observed MAC address, observed IP addresses, manufacturer hint, operator-assigned device class, mapping source, friendly name, device importance rating ($D$), vulnerability context ($V$), and operational status. We emphasize that local OUI heuristics provide operational identity tags; they do not establish exact hardware identity, operator classes do not imply frozen N-BaIoT model equivalence, and manufacturer hints do not represent live CVE/CVSS scanner evidence.
+
+\subsection{Clean-Room Feature Extraction and Compatibility Boundary}\label{subsec:compatibility_boundary}
+
+To explore live edge feasibility, the repository implements a clean-room statistical primitive engine following the pinned AfterImage reference semantics across the governed decay factors $\Lambda \in \{5, 3, 1, 0.1, 0.01\}$. The frozen N-BaIoT schema contains 115 columns across \texttt{MI\_dir}, \texttt{H}, \texttt{HH}, \texttt{HH\_jit}, and \texttt{HpHp} feature groups, but complete live packet-to-115 routing has not yet been validated.
+
+Mathematical parity of primitive update operators was formally verified against the reference implementation (\texttt{ymirsky/Kitsune-py}, commit \texttt{28a654b}): across 86 sequential event states and 674 scalar metric comparisons (Attempt~002), our implementation achieved numerical equivalence to the pinned upstream AfterImage reference under the predeclared tolerances ($\text{rtol}=10^{-12}, \text{atol}=10^{-12}$, maximum observed absolute error $1.455 \times 10^{-11}$, maximum relative error $3.619 \times 10^{-14}$), with some primitive quantities bit-exact.
+
+However, we explicitly delineate the current engineering boundary: full end-to-end transformation from raw live packet streams to exact 115-dimensional N-BaIoT feature vectors remains an active engineering boundary due to unresolved upstream capture-versioning details (\texttt{N\_BAIOT\_EXACT\_EXTRACTOR\_VERSION} and historical standard-deviation versus variance field mappings \texttt{HH\_HPHP\_STD\_VS_VAR\_SEMANTIC}). Consequently, live feature extraction is documented strictly as an engineering compatibility status rather than a completed scientific evaluation result.

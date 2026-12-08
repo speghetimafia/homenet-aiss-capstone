@@ -1,0 +1,14 @@
+{
+  "schema": "HOMENET_AISS_M5_L3_RATE_LIMIT_AUTHORIZATION_V1",
+  "status": "PRE_CREATION_PACKAGE_PENDING_INDEPENDENT_REVIEW",
+  "git_commit": "452652be0198ebd0e68eff3ba0c4a1929906d8df",
+  "experiment_id": "HN-AISS-M5-L3-20261205-452652b",
+  "action": {"class": "RATE_LIMIT", "source": "10.250.42.10", "destination": "10.250.42.20", "interface": "ha-r0", "protocol": "bounded-icmp-lab-traffic", "rate_kbit": 16, "ttl_seconds": 30, "action_id": "PENDING_UNIQUE_ACTION_ID", "owner": "PENDING_OWNER_TOKEN"},
+  "host": {"boot_id": "ee997f7b-7b41-4e0d-b4cf-13f803168d90", "namespace_inode": 4026531833, "baseline_semantic_sha256": "cc86fe69cf4e02d15cb87de5c473579e04d83783ab66f706e8fc667dce17e3ca", "preflight_manifest_sha256": "7557a53462071bd545b407cb1e6fd4b1176047f1a4cb34e47ab1a6062ae01771"},
+  "topology": {"namespaces": ["hn-aiss-source", "hn-aiss-gateway", "hn-aiss-receiver"], "veth_interfaces": ["ha-s0", "ha-gs", "ha-gr", "ha-r0"], "receiver_namespace_inode": "PENDING_POST_CREATION_SEAL", "receiver_interface_identity": "PENDING_POST_CREATION_SEAL", "tc_empty_baseline": "PENDING_POST_CREATION_SEAL"},
+  "provenance": {"tc_executable": "/usr/bin/tc", "tc_executable_sha256": "34806687caab4f53537f76029b02f900d7105056f8ccf6b46fa84a66dfae95ce", "watchdog_identity": "PENDING_POST_CREATION_SEAL"},
+  "evidence_dir": "/home/user/HN-AISS-M5-L3-20261205-452652b",
+  "rollback": "Independent watchdog removes only the owner/preference-scoped qdisc/filter, verifies tc object absence and restored offered/observed rate, then namespace cleanup verifies host baseline.",
+  "stop_conditions": ["identity mismatch", "foreign tc object", "watchdog unavailable", "counter ambiguity", "rollback or host restoration uncertain"],
+  "approval": {"operator": "PENDING_OPERATOR_SIGNATURE", "reviewer": "PENDING_INDEPENDENT_REVIEWER", "approved_at_utc": "PENDING", "expires_at_utc": "PENDING_REGENERATE_AT_APPROVAL", "approved": false}
+}

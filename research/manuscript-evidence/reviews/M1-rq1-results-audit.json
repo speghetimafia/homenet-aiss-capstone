@@ -1,0 +1,136 @@
+{
+  "audit_id": "M1-RQ1-RESULTS-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "F01",
+  "target_section": "Section 6.1: Anomaly Detection Performance and Trade-offs (RQ1)",
+  "draft_file": "research/manuscript-evidence/drafts/M1-rq1-results.tex",
+  "audited_git_sha": "8111c5913e59f30f522d1382d01282c0960c6f6f",
+  "governing_gate": "research/gates/rq1-gate-closure.json",
+  "experiment_id": "HN-AISS-R1-20260816-001",
+  "accepted_attempt": "attempt_002",
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "corrections_incorporated": [
+    {
+      "correction_tag": "PARETO_SCOPE_CORRECTION",
+      "description": "Clarified that non-dominated status for IF and AND derives from the combined detection--resource multi-objective frontier (latency, throughput, F1, FPR in rq1-detection-resource-pareto.csv) rather than F1/FPR alone, and noted that full resource dimensions are detailed in Section 6.2. In detection-only at q=0.01, AE dominates OR on both F1 and FPR.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "LATEX_COLUMN_COUNT_CORRECTION",
+      "description": "Corrected LaTeX tabular declaration from lcccccc (7 columns) to lccccc (6 columns: Threshold, Detector/Ensemble, Macro-F1, Macro-TPR, Macro-FPR, Pareto Status).",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "H1_SCOPE_WORDING_CORRECTION",
+      "description": "Softened H1 resolution conclusion from universal claim to scope-bounded wording: 'Under the governed primary operating-point evaluation, these results do not support an advantage for simple logical threshold fusion over the best-performing standalone detector.' Preserved H1 = NOT_SUPPORTED.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "IF_RANKING_INTERPRETATION_CORRECTION",
+      "description": "Removed unproven mechanistic phrasing ('tree isolation mechanism effectively ranks') and replaced with descriptive phrasing: 'The continuous IF anomaly scores nevertheless showed strong ranking discrimination...'",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "DEVICE_HETEROGENEITY_SCOPE_CORRECTION",
+      "description": "Softened device heterogeneity conclusion from 'necessity of per-device calibration' to 'support retaining the governed per-device calibration strategy and caution against assuming that a common threshold would transfer uniformly across devices.'",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "UNCERTAINTY_RECHECK",
+      "description": "Removed synthetic '+/- 0.000000' from deterministic/single-value metrics (IF at q=0.01 and q=0.05, AND at q=0.01). Exact values matching frozen Table T6: AE (0.816423 +/- 0.010233), OR (0.816374 +/- 0.010233), IF (0.283235), AND (0.283247) at q=0.01; OR (0.931417 +/- 0.010655), AE (0.928534 +/- 0.006637), IF (0.731297), AND (0.728392 +/- 0.006860) at q=0.05.",
+      "status": "VERIFIED_AND_CORRECTED"
+    }
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M1-CLM-01",
+      "claim_type": "OBSERVED",
+      "sentence_text": "To address Research Question 1 (RQ1), we empirically evaluate the detection effectiveness of the retained lightweight anomaly-detector families... on the 9-device N-BaIoT benchmark test set comprising 6,617,867 evaluated traffic records.",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Total evaluated final test rows = 6,617,867 across 9 devices",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-02",
+      "claim_type": "OBSERVED",
+      "sentence_text": "At the primary operating threshold (q = 0.01), standalone Autoencoder demonstrated the strongest observed balance between detection recall and false alarm suppression, achieving a Macro-F1 score of 0.816423 +/- 0.010233 with a Macro-TPR of 0.7207 and a Macro-FPR of 0.0097.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "AE Macro-F1, Macro-TPR, Macro-FPR at q=0.01",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-03",
+      "claim_type": "OBSERVED",
+      "sentence_text": "In contrast, the logical OR ensemble achieved an identical Macro-TPR of 0.7207 and a Macro-F1 score of 0.816374 +/- 0.010233, while increasing the benign false positive rate by 67.0% relative to standalone AE (Macro-FPR rising from 0.0097 to 0.0162).",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "OR Macro-F1, Macro-TPR, Macro-FPR at q=0.01",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-04",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Standalone AE dominates the OR ensemble on both F1 and FPR. Furthermore, in the joint detection--resource Pareto analysis (detailed in Section 6.2), AE strictly dominates OR across detection, latency, and throughput dimensions.",
+      "evidence_source": "research/results/rq1-detection-resource-pareto.csv",
+      "metric_evaluated": "Joint detection--resource Pareto dominance of AE over OR",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-05",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Standalone Isolation Forest achieved a Macro-F1 score of 0.283235 with a Macro-TPR of 0.2028 and a Macro-FPR of 0.0088. The logical AND ensemble achieved a Macro-F1 score of 0.283247 with identical Macro-TPR of 0.2028 and a lower Macro-FPR of 0.0023.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "IF and AND metrics at q=0.01",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-06",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Governed hypothesis H1 posited that a logical ensemble combination of detector families would improve detection performance over individual detector families at the primary operating threshold. Based on the empirical evidence, H1 is NOT_SUPPORTED.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "Hypothesis H1 formal resolution",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-07",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Evaluated over continuous anomaly scores across all 9 devices, Isolation Forest anomaly scores exhibited strong ranking discrimination, with a mean ROC-AUC of 0.9523 (device-level range: 0.8911 to 0.9943) and a PR-AUC exceeding 0.994 for every governed device.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "IF ranking metrics (mean ROC-AUC, device range, min PR-AUC)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-08",
+      "claim_type": "INTERPRETATION",
+      "sentence_text": "This indicates that while the continuous score distribution effectively ranks anomalous flows above benign flows in aggregate, the conservative benign-validation quantile threshold (q=0.01) intercepts the score distribution at a point that excludes a substantial portion of true attacks.",
+      "evidence_source": "research/results/rq1-track-a-finding.md",
+      "metric_evaluated": "Continuous score ranking vs. thresholded recall distinction",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-09",
+      "claim_type": "OBSERVED",
+      "sentence_text": "At this secondary operating point (q=0.05), the logical OR ensemble achieved the highest Macro-F1 score (0.931417 +/- 0.010655) and highest Macro-TPR (0.8990), marginally exceeding standalone AE (Macro-F1 = 0.928534 +/- 0.006637, Macro-TPR = 0.8877)... exhibiting a Macro-FPR of 0.0841 compared to 0.0487 for standalone AE.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "Secondary q=0.05 sensitivity metrics",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M1-CLM-10",
+      "claim_type": "OBSERVED",
+      "sentence_text": "For the Danmini Doorbell, AE achieved an F1 score of 1.0000, TPR of 1.0000, and FPR of 0.0061. In contrast... Ennio Doorbell exhibited an F1 score of 0.5197 (TPR = 0.3512), and Samsung SNH-1011-N Webcam exhibited an F1 score of 0.5241 (TPR = 0.3552).",
+      "evidence_source": "research/results/rq1-track-a-finding.md",
+      "metric_evaluated": "Device-level heterogeneity metrics",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_sota_or_optimal_claims": true,
+    "no_proven_superiority_claims": true,
+    "no_unauthorized_significance_claims": true,
+    "no_jetson_hardware_extrapolation": true,
+    "no_softening_of_negative_h1_result": true
+  },
+  "overall_audit_summary": "Block M1 corrective review complete. All 6 independently identified issues (Pareto scope, LaTeX column count, H1 scope bounding, IF ranking wording, device heterogeneity scope, and uncertainty precision) are verified and resolved. Status remains SCIENTIFIC_REVIEWED."
+}

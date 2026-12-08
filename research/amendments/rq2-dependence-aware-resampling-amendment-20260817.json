@@ -1,0 +1,32 @@
+{
+  "amendment_id": "AMEND-RQ2-STAT-20260817-001",
+  "record_kind": "statistical_governance_amendment",
+  "schema_version": "1.0.0",
+  "amendment_date": "2026-08-17",
+  "status": "GOVERNANCE_AMENDMENT_FROZEN_PRE_OUTCOME",
+  "pre_outcome_status": {
+    "rq2_implemented": false,
+    "rq2_executed": false,
+    "final_test_accessed": false
+  },
+  "original_contract_phrase": "95% BCa Bootstrap CI (B=2000 replicates resampled at independent scenario/run level)",
+  "reason_for_amendment": "Contiguous rows in N-BaIoT exhibit rolling-window temporal autocorrelation; benign final test has 1 file/device. Moving Block Bootstrap for benign and Cluster Bootstrap for attack files are required to prevent pseudoreplication and provide valid standard errors.",
+  "exact_protocol": {
+    "benign_bootstrap": {
+      "method": "Moving Block Bootstrap (MBB)",
+      "block_length_L": 100,
+      "block_length_derivation_source": "BENIGN_VALIDATION empirical autocorrelation (decorrelation lag <= 100 across devices)",
+      "boundary_handling": "non-circular sampling with length truncation to n_d"
+    },
+    "attack_bootstrap": {
+      "method": "Device-Stratified Source-File Cluster Bootstrap",
+      "cluster_population": 80,
+      "family_weighting": "50/50 Gafgyt/Mirai for 7 dual-family devices; 100% Gafgyt for Ennio and Samsung",
+      "subtype_weighting": "equal weighting across available subtypes within family"
+    },
+    "replicate_count_B": 2000,
+    "master_rng_seed": 20260817,
+    "macro_aggregation": "unweighted arithmetic mean across 9 devices",
+    "bca_fallback": "deterministic 95% percentile block bootstrap CI if BCa acceleration is degenerate"
+  }
+}

@@ -1,0 +1,126 @@
+# ============================================================
+# GSD runtime / multi-agent installation artifacts
+# Project-specific GSD state under .planning/ remains tracked.
+# ============================================================
+
+.agents/
+.augment/
+.claude/
+.clinerules/
+.codebuddy/
+.codex/
+.cursor/
+.github/
+.hermes/
+.kilo/
+.opencode/
+.pi/
+.qwen/
+.trae/
+.windsurf/
+.zcode/
+
+agents/
+gsd-core/
+scripts/
+
+# Phase 0 repository-owned contract validator and regression tests.
+!scripts/
+scripts/*
+!scripts/validate-phase0-contract.cjs
+!scripts/validate-phase0-contract.test.cjs
+!scripts/validate-manuscript-evidence.cjs
+!scripts/validate-manuscript-evidence.test.cjs
+!scripts/validate-manuscript-static.cjs
+!scripts/validate-rq4-governance.cjs
+!scripts/validate-rq4-governance.test.cjs
+!scripts/homenet-aiss.sh
+!scripts/homenet-aiss-operational.sh
+!scripts/research/
+!scripts/research/analyze_rq1_integrated_results.py
+!scripts/research/run_rq4_pilot.py
+!scripts/portability/
+!scripts/portability/run_arm64_compatibility.py
+!scripts/portability/generate_x86_portability_reference.py
+!scripts/portability/run_formal_arm64_pass_a.py
+!scripts/audits/
+!scripts/audits/generate_capstone_completion_lock.py
+!scripts/compatibility/
+!scripts/compatibility/verify_frozen_115_schema.py
+
+
+
+
+.gsd-profile
+gsd-file-manifest.json
+gsd-install-state.json
+
+# ============================================================
+# Local editor / OS artifacts
+# ============================================================
+
+.vscode/
+.idea/
+.DS_Store
+
+# ============================================================
+# Python / local environments
+# ============================================================
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.egg
+.venv/
+venv/
+
+# ============================================================
+# Secrets / environment files
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# Logs / local DB runtime files
+# ============================================================
+
+*.log
+*.sqlite
+*.sqlite3
+*.db
+runtime_data/
+.homenet-aiss-runtime/
+var/
+
+# ============================================================
+# Large / generated research artifacts
+# Exact data policy will be refined during Phase 0.
+# ============================================================
+
+data/raw/
+data/processed/
+data/pcap/
+data/honeypot/
+data/workloads/
+/models/
+experiments/
+research/workloads/**/*.npz
+
+# Allow manifests / documentation where explicitly created later
+!data/manifests/
+!data/manifests/**
+!data/**/README.md
+!data/**/.gitkeep
+!models/README.md
+!research/workloads/**/workload-manifest.json
+!research/workloads/**/bundle-inventory.json
+
+# Workspace docs / temporary guides
+GSD_README.md
+HomeNet_AiSS_Research_Roadmap_Context.md
+RESEARCH_PLUGIN_USAGE_GUIDE.md

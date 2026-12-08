@@ -1,0 +1,162 @@
+{
+  "registry_id": "MASTER-EVIDENCE-REGISTRY-20260820",
+  "record_kind": "manuscript_master_evidence_registry",
+  "schema_version": "1.0.0",
+  "created_date": "2026-08-20",
+  "audited_head_commit": "3205e57c3d6c537c4cbb2fd034b4a04cd1fc7f7e",
+  "governing_decision_id": "DECISION-RESEARCH-SCOPE-COMPLETION-20260818",
+  "governance_status": "RESEARCH_SCOPE_COMPLETE_WITH_DECLARED_DEFERRALS",
+  "manuscript_readiness_status": "MANUSCRIPT_EVIDENCE_CORRECTED_AND_READY_FOR_EXTERNAL_REVIEW",
+  "linked_registries": {
+    "section_evidence_packs": "research/manuscript-evidence/section-evidence-packs.md",
+    "table_registry": "research/manuscript-evidence/table-registry.json",
+    "figure_registry": "research/manuscript-evidence/figure-registry.json",
+    "claim_registry": "research/manuscript-evidence/claim-registry.json",
+    "prohibited_claim_register": "research/manuscript-evidence/prohibited-claim-register.json",
+    "literature_readiness_audit": "research/manuscript-evidence/literature-readiness-audit.json",
+    "paper_assembly_readiness_matrix": "research/manuscript-evidence/paper-assembly-readiness-matrix.json",
+    "manuscript_assembly_plan": "research/manuscript-evidence/manuscript-assembly-plan.md",
+    "title_candidates": "research/manuscript-evidence/title-candidates.md",
+    "paper_workflow_role_amendment": "research/manuscript-evidence/paper-workflow-role-amendment.json"
+  },
+  "frozen_evidence_summary": {
+    "dataset": {
+      "identifier": "DS-NBAIOT-UCI-2018",
+      "doi": "10.24432/C5RC8J",
+      "devices_count": 9,
+      "features_count": 115,
+      "benign_train_rows": 333556,
+      "benign_validation_rows": 111183,
+      "benign_final_test_rows": 111193,
+      "attack_final_test_rows": 6506674,
+      "total_final_evaluation_rows": 6617867,
+      "attack_source_files_count": 80
+    },
+    "rq1": {
+      "detection_experiment": "HN-AISS-R1-20260816-001/attempt_002",
+      "resource_experiment": "HN-AISS-R1-RES-X86-20260817-001/attempt_001",
+      "closure_gate": "research/gates/rq1-gate-closure.json",
+      "h1_status": "NOT_SUPPORTED",
+      "primary_q01": {
+        "ae_macro_f1": "0.816423 +/- 0.010233",
+        "ae_macro_tpr": 0.7207,
+        "ae_macro_fpr": 0.0097,
+        "or_macro_f1": "0.816374 +/- 0.010233",
+        "or_macro_tpr": 0.7207,
+        "or_macro_fpr": 0.0162,
+        "if_macro_f1": "0.283235 +/- 0.000000",
+        "if_macro_tpr": 0.2028,
+        "if_macro_fpr": 0.0088,
+        "and_macro_f1": "0.283247 +/- 0.000000",
+        "and_macro_tpr": 0.2028,
+        "and_macro_fpr": 0.0023
+      },
+      "secondary_q05": {
+        "if_macro_f1": 0.731297,
+        "if_macro_tpr": 0.6015,
+        "if_macro_fpr": 0.0465,
+        "ae_macro_f1": "0.928534 +/- 0.006637",
+        "ae_macro_tpr": 0.8877,
+        "ae_macro_fpr": 0.0487,
+        "or_macro_f1": "0.931417 +/- 0.010655",
+        "or_macro_tpr": 0.8990,
+        "or_macro_fpr": 0.0841,
+        "and_macro_f1": "0.728392 +/- 0.006860",
+        "and_macro_tpr": 0.5902,
+        "and_macro_fpr": 0.0111
+      },
+      "ranking_metrics": {
+        "if_mean_roc_auc": 0.9523,
+        "if_roc_auc_range": "0.8911-0.9943",
+        "if_pr_auc_min": 0.994
+      },
+      "resource_benchmarks": {
+        "batch_sizes": [1, 16, 64, 256, 1024],
+        "batch_1_throughput_rows_per_sec": {"IF": 65.3127, "AE": 703.6431, "Combined": 63.3378},
+        "batch_16_throughput_rows_per_sec": {"IF": 1074.2957, "AE": 10538.0537, "Combined": 1037.1648},
+        "batch_64_throughput_rows_per_sec": {"IF": 4181.7430, "AE": 38924.4613, "Combined": 4024.1637},
+        "batch_256_throughput_rows_per_sec": {"IF": 15247.4672, "AE": 121813.6978, "Combined": 14511.7919},
+        "batch_1024_throughput_rows_per_sec": {"IF": 48554.3894, "AE": 267547.7323, "Combined": 44746.6467},
+        "batch_1_pipeline_latency_us": {"IF": 15364.41, "AE": 1451.79, "Combined": 15846.50},
+        "batch_1_components_us": {
+          "preprocess": "985.02 +/- 86.09",
+          "if_inference": "14379.39 +/- 293.06",
+          "ae_inference": "466.77 +/- 71.82"
+        },
+        "whole_process_rss_mean_mb": "1222.4 +/- 10.2",
+        "host_cpu": "AMD Ryzen 5 5600H single-threaded",
+        "total_timing_observations": 1125000
+      }
+    },
+    "arm64_portability": {
+      "portability_experiment": "HN-AISS-PORT-ARM64-20260817-001/attempt_001",
+      "closure_gate": "research/gates/arm64-portability-gate-closure.json",
+      "status": "PASS_A_BIT_EXACT_ON_TESTED_FIXTURE",
+      "fixture_shape": "100 x 115",
+      "match_rate": "100.0%"
+    },
+    "rq2": {
+      "policy_experiment": "HN-AISS-R2-20260817-001/attempt_005",
+      "closure_gate": "research/gates/rq2-gate-closure.json",
+      "h2_status": "SUPPORTED_UNDER_GOVERNED_CONTROLLED_OFFLINE_EVALUATION",
+      "delta_ucr_mean": -0.0032169365237775817,
+      "delta_ucr_sample_sd": 3.8216299409278364e-05,
+      "delta_ucr_matched_null_p": 0.0004997501249375312,
+      "delta_acr_mean": 0.0,
+      "delta_acr_sample_sd": 0.0,
+      "benign_delta_acs_mean": -0.006433873047555163,
+      "benign_delta_acs_sample_sd": 7.643259881855632e-05,
+      "attack_delta_acs_mean": 0.0,
+      "attack_delta_acs_sample_sd": 0.0,
+      "p2_mean_latency_ns": 721.60112,
+      "p2_median_latency_ns": 731.0,
+      "p1_mean_latency_ns": 641.51076,
+      "p1_median_latency_ns": 612.0,
+      "p0_mean_latency_ns": 335.9192,
+      "p0_median_latency_ns": 301.0,
+      "p2_minus_p1_mean_latency_diff_ns": 80.09036,
+      "p2_minus_p1_median_latency_diff_ns": 119.0
+    },
+    "rq3": {
+      "status": "DEFERRED",
+      "scope_note": "Online model adaptation and dynamic honeypot deception were formally deferred under Phase 00 governance. No empirical adaptation result exists."
+    },
+    "rq4": {
+      "finding_id": "RQ4-FINDING-FREEZE-20260820-001",
+      "experiment": "HN-AISS-R4-20260818-001/attempt_004",
+      "closure_gate": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "gate_status": "RQ4_CLOSED_WITH_FROZEN_FINDINGS",
+      "h5_status": "H5_NOT_FORMALLY_TESTABLE_AGAINST_PREDEFINED_ACCEPTABILITY_THRESHOLD",
+      "environment": "x86_64 CPU-only single-worker synthetic replay S4 decision-core boundary",
+      "conditions_valid": "360 / 360",
+      "workload_grid_rec_per_sec": [1, 20, 40, 50, 60, 80, 100, 200],
+      "governed_devices_count": 9,
+      "repetitions": 5,
+      "accounting": {
+        "submitted": 247995,
+        "accepted_processed": 228774,
+        "dropped": 19221,
+        "residual": 0
+      },
+      "frozen_rq4_findings": {
+        "A_sustainable_offered_load": "At the tested 50 rec/s load, the integrated x86_64 CPU-only single-worker pipeline approximately tracked offered load (49.95 ± 0.05 rec/s) with zero observed DROP_NEW input-record loss and negligible accepted-work backlog (0.47 ± 0.36 records).",
+        "B_saturation_onset_evidence": "At the tested 60 rec/s load, all governed devices showed evidence of persistent accepted-work backlog (25.4 ± 8.0 records) and post-measurement drain duration (0.44 ± 0.14 s) while completion rate fell below offered load (57.56 ± 0.72 rec/s) and worker CPU reached ~100% capacity.",
+        "C_empirical_bracket": "Therefore the empirical saturation transition is bracketed between the tested 50 and 60 records/s load points across all 9 governed devices.",
+        "D_completion_plateau": "At higher tested loads (80 to 200 rec/s), completion approaches a roughly 57–58 rec/s single-worker plateau (57.2 to 57.8 rec/s) while queue waiting dominates total latency.",
+        "E_drop_new_loss": "Synthetic replay input-record DROP_NEW loss was observed at the tested 200 rec/s load (mean 21.36 ± 0.40% drop across devices; 19,221 total dropped records).",
+        "F_service_vs_queue_latency": "Worker service time remained approximately stable (median 16.9 to 17.6 ms across all conditions) while queue wait expanded under overload (p99 queue wait from 0.67 ms at 1 rec/s to 17.34 s at 200 rec/s).",
+        "G_worker_rss_envelope": "S4 worker-process RSS remained bounded within the observed x86_64 benchmark envelope (mean 578.1 ± 14.5 MB, peak 711.0 ± 5.2 MB)."
+      },
+      "boundary_exclusions": "Excludes live packet capture, live 115-feature extraction, API/SQLite ingestion, and network actuation."
+    },
+    "engineering_compatibility": {
+      "phase_b6_a": "ACCEPTED_CORRECTIVE_COMPATIBILITY_LOCK",
+      "phase_b6_b1": "ACCEPTED_AFTERIMAGE_CORE_REFERENCE_PARITY (432/432 primitive comparisons bit-exact vs ymirsky/Kitsune-py commit 28a654b5/f3cef35c, max error 0.0)",
+      "unresolved_items": [
+        "N_BAIOT_EXACT_EXTRACTOR_VERSION = UNRESOLVED",
+        "HH_HPHP_STD_VS_VAR_SEMANTIC = UNRESOLVED"
+      ],
+      "governance_classification": "ENGINEERING_COMPATIBILITY_ONLY (Not a scientific RQ result; provides implementation reality and limitations context)."
+    }
+  }
+}

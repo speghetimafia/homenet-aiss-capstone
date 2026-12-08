@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homenet-aiss"
+version = "0.1.0"
+description = "HomeNet-AiSS: Autonomous, Interoperable Security System for Smart Home IoT Networks"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "HomeNet-AiSS Research Team" }
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "scikit-learn>=1.4.0",
+    "pandas>=2.2.0",
+    "joblib>=1.3.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "pydantic>=2.6.0",
+    "scapy>=2.7.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+# The operational LIVE_OPERATIONAL_V1 service is Torch-free.  Historical
+# frozen IF/AE demonstrations and research tests require the separately
+# provisioned, trusted Torch environment.
+research = [
+    "torch>=2.2.0",
+]
+
+browser = [
+    "playwright==1.65.2",
+]
+
+[project.scripts]
+homenet-aiss = "homenet_aiss.operator_cli:main"
+homenet-aiss-demo = "homenet_aiss.demo.cli:main"
+homenet-aiss-api = "homenet_aiss.service.cli:main"
+homenet-aiss-panel = "homenet_aiss.service.panel_cli:main"
+homenet-aiss-sniffer = "homenet_aiss.ingestion.cli:main"
+homenet-aiss-operational = "homenet_aiss.operational_v1.cli:main"
+homenet-aiss-operational-api = "homenet_aiss.service.operational_api:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"homenet_aiss.service" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"

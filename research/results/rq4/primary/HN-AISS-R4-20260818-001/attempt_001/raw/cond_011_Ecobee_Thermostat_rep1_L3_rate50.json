@@ -1,0 +1,5217 @@
+{
+  "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+  "device": "Ecobee_Thermostat",
+  "load_id": "L3",
+  "target_rate_rec_per_sec": 50.0,
+  "repetition": 1,
+  "status": "VALID",
+  "duration_configured_s": 10.0,
+  "actual_measurement_duration_s": 10.0,
+  "measurement_start_ns": 54685354408532,
+  "scheduled_measurement_end_ns": 54695354408532,
+  "producer_stop_ns": 54695334441293,
+  "drain_end_ns": 54695372079858,
+  "drain_duration_s": 0.017671326,
+  "submitted": 500,
+  "accepted": 500,
+  "dropped": 0,
+  "completed_during_measurement": 500,
+  "completed_during_drain": 0,
+  "processed_total": 500,
+  "outstanding_at_measurement_end": 0,
+  "actual_offered_rate_rec_per_sec": 50.0,
+  "measurement_completion_rate_rec_per_sec": 50.0,
+  "measurement_drop_rate": 0.0,
+  "scheduler_lateness_p50_ms": 0.00040950000000000003,
+  "scheduler_lateness_p95_ms": 0.0005901499999999999,
+  "scheduler_lateness_p99_ms": 0.0007040899999999999,
+  "scheduler_lateness_max_ms": 0.019788,
+  "service_time_p50_ms": 17.164147999999997,
+  "service_time_p95_ms": 19.053119999999996,
+  "service_time_p99_ms": 20.65693467,
+  "queue_wait_p50_ms": 0.28429899999999997,
+  "queue_wait_p95_ms": 0.3455014499999998,
+  "queue_wait_p99_ms": 1.3604662999999995,
+  "total_latency_p50_ms": 17.4605085,
+  "total_latency_p95_ms": 19.53990305,
+  "total_latency_p99_ms": 21.12881157,
+  "s4_worker_cpu_percent_mean": 88.12875666661995,
+  "s4_worker_cpu_percent_peak": 119.82360732985774,
+  "s4_worker_rss_mean_mb": 661.9645613704819,
+  "s4_worker_rss_peak_mb": 661.96484375,
+  "accounting_validation": {
+    "disjoint_closure": true,
+    "union_closure": true,
+    "processed_closure": true,
+    "no_duplicate_processed": true,
+    "exact_count_match": true,
+    "producer_exit_ok": true,
+    "diagnostic_queue_empty_observation": true
+  },
+  "raw_timings": [
+    {
+      "attempt_id": 0,
+      "scheduled_deadline_ns": 54685354408532,
+      "enqueue_time_ns": 54685354428320,
+      "service_start_ns": 54685355860522,
+      "service_end_ns": 54685374862185,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 1,
+      "scheduled_deadline_ns": 54685374408532,
+      "enqueue_time_ns": 54685374409988,
+      "service_start_ns": 54685375034841,
+      "service_end_ns": 54685391691183,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 2,
+      "scheduled_deadline_ns": 54685394408532,
+      "enqueue_time_ns": 54685394409030,
+      "service_start_ns": 54685394698828,
+      "service_end_ns": 54685411600595,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 3,
+      "scheduled_deadline_ns": 54685414408532,
+      "enqueue_time_ns": 54685414408893,
+      "service_start_ns": 54685414742254,
+      "service_end_ns": 54685432632883,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 4,
+      "scheduled_deadline_ns": 54685434408532,
+      "enqueue_time_ns": 54685434408916,
+      "service_start_ns": 54685434710687,
+      "service_end_ns": 54685461887902,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 5,
+      "scheduled_deadline_ns": 54685454408532,
+      "enqueue_time_ns": 54685454409089,
+      "service_start_ns": 54685462055329,
+      "service_end_ns": 54685477788883,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 6,
+      "scheduled_deadline_ns": 54685474408532,
+      "enqueue_time_ns": 54685474408972,
+      "service_start_ns": 54685477937985,
+      "service_end_ns": 54685495153966,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 7,
+      "scheduled_deadline_ns": 54685494408532,
+      "enqueue_time_ns": 54685494408875,
+      "service_start_ns": 54685495310423,
+      "service_end_ns": 54685513396982,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 8,
+      "scheduled_deadline_ns": 54685514408532,
+      "enqueue_time_ns": 54685514408889,
+      "service_start_ns": 54685514672868,
+      "service_end_ns": 54685530639083,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 9,
+      "scheduled_deadline_ns": 54685534408532,
+      "enqueue_time_ns": 54685534408992,
+      "service_start_ns": 54685534700965,
+      "service_end_ns": 54685551015860,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 10,
+      "scheduled_deadline_ns": 54685554408532,
+      "enqueue_time_ns": 54685554408855,
+      "service_start_ns": 54685554685889,
+      "service_end_ns": 54685571973767,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 11,
+      "scheduled_deadline_ns": 54685574408532,
+      "enqueue_time_ns": 54685574408978,
+      "service_start_ns": 54685574734735,
+      "service_end_ns": 54685591945156,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 12,
+      "scheduled_deadline_ns": 54685594408532,
+      "enqueue_time_ns": 54685594409212,
+      "service_start_ns": 54685594762952,
+      "service_end_ns": 54685611646924,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 13,
+      "scheduled_deadline_ns": 54685614408532,
+      "enqueue_time_ns": 54685614408874,
+      "service_start_ns": 54685614722719,
+      "service_end_ns": 54685632759424,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 14,
+      "scheduled_deadline_ns": 54685634408532,
+      "enqueue_time_ns": 54685634409008,
+      "service_start_ns": 54685634726339,
+      "service_end_ns": 54685651243968,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 15,
+      "scheduled_deadline_ns": 54685654408532,
+      "enqueue_time_ns": 54685654408961,
+      "service_start_ns": 54685654730600,
+      "service_end_ns": 54685676197962,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 16,
+      "scheduled_deadline_ns": 54685674408532,
+      "enqueue_time_ns": 54685674408964,
+      "service_start_ns": 54685676351242,
+      "service_end_ns": 54685694217435,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 17,
+      "scheduled_deadline_ns": 54685694408532,
+      "enqueue_time_ns": 54685694409037,
+      "service_start_ns": 54685694689308,
+      "service_end_ns": 54685711052875,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 18,
+      "scheduled_deadline_ns": 54685714408532,
+      "enqueue_time_ns": 54685714408880,
+      "service_start_ns": 54685714709259,
+      "service_end_ns": 54685733237626,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 19,
+      "scheduled_deadline_ns": 54685734408532,
+      "enqueue_time_ns": 54685734409024,
+      "service_start_ns": 54685734715194,
+      "service_end_ns": 54685752426152,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 20,
+      "scheduled_deadline_ns": 54685754408532,
+      "enqueue_time_ns": 54685754409007,
+      "service_start_ns": 54685754734674,
+      "service_end_ns": 54685772109416,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 21,
+      "scheduled_deadline_ns": 54685774408532,
+      "enqueue_time_ns": 54685774408880,
+      "service_start_ns": 54685774671026,
+      "service_end_ns": 54685791969704,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 22,
+      "scheduled_deadline_ns": 54685794408532,
+      "enqueue_time_ns": 54685794408923,
+      "service_start_ns": 54685794686809,
+      "service_end_ns": 54685813064000,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 23,
+      "scheduled_deadline_ns": 54685814408532,
+      "enqueue_time_ns": 54685814408976,
+      "service_start_ns": 54685814661775,
+      "service_end_ns": 54685832147968,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 24,
+      "scheduled_deadline_ns": 54685834408532,
+      "enqueue_time_ns": 54685834408970,
+      "service_start_ns": 54685834705431,
+      "service_end_ns": 54685855360695,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 25,
+      "scheduled_deadline_ns": 54685854408532,
+      "enqueue_time_ns": 54685854408903,
+      "service_start_ns": 54685855509958,
+      "service_end_ns": 54685873406157,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 26,
+      "scheduled_deadline_ns": 54685874408532,
+      "enqueue_time_ns": 54685874408876,
+      "service_start_ns": 54685874719584,
+      "service_end_ns": 54685892634248,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 27,
+      "scheduled_deadline_ns": 54685894408532,
+      "enqueue_time_ns": 54685894409119,
+      "service_start_ns": 54685894694670,
+      "service_end_ns": 54685911585175,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 28,
+      "scheduled_deadline_ns": 54685914408532,
+      "enqueue_time_ns": 54685914409002,
+      "service_start_ns": 54685914716875,
+      "service_end_ns": 54685932962476,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 29,
+      "scheduled_deadline_ns": 54685934408532,
+      "enqueue_time_ns": 54685934409006,
+      "service_start_ns": 54685934660672,
+      "service_end_ns": 54685951021905,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 30,
+      "scheduled_deadline_ns": 54685954408532,
+      "enqueue_time_ns": 54685954408808,
+      "service_start_ns": 54685954664593,
+      "service_end_ns": 54685971399783,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 31,
+      "scheduled_deadline_ns": 54685974408532,
+      "enqueue_time_ns": 54685974408952,
+      "service_start_ns": 54685974735600,
+      "service_end_ns": 54685992408096,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 32,
+      "scheduled_deadline_ns": 54685994408532,
+      "enqueue_time_ns": 54685994408895,
+      "service_start_ns": 54685994678505,
+      "service_end_ns": 54686011306533,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 33,
+      "scheduled_deadline_ns": 54686014408532,
+      "enqueue_time_ns": 54686014408918,
+      "service_start_ns": 54686014686764,
+      "service_end_ns": 54686032401791,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 34,
+      "scheduled_deadline_ns": 54686034408532,
+      "enqueue_time_ns": 54686034408951,
+      "service_start_ns": 54686034720371,
+      "service_end_ns": 54686052330629,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 35,
+      "scheduled_deadline_ns": 54686054408532,
+      "enqueue_time_ns": 54686054408915,
+      "service_start_ns": 54686054748007,
+      "service_end_ns": 54686072540790,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 36,
+      "scheduled_deadline_ns": 54686074408532,
+      "enqueue_time_ns": 54686074409188,
+      "service_start_ns": 54686074727140,
+      "service_end_ns": 54686092028714,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 37,
+      "scheduled_deadline_ns": 54686094408532,
+      "enqueue_time_ns": 54686094409302,
+      "service_start_ns": 54686094675205,
+      "service_end_ns": 54686111993700,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 38,
+      "scheduled_deadline_ns": 54686114408532,
+      "enqueue_time_ns": 54686114409024,
+      "service_start_ns": 54686114669538,
+      "service_end_ns": 54686130861409,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 39,
+      "scheduled_deadline_ns": 54686134408532,
+      "enqueue_time_ns": 54686134408937,
+      "service_start_ns": 54686134685371,
+      "service_end_ns": 54686151258915,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 40,
+      "scheduled_deadline_ns": 54686154408532,
+      "enqueue_time_ns": 54686154408970,
+      "service_start_ns": 54686154688029,
+      "service_end_ns": 54686171950809,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 41,
+      "scheduled_deadline_ns": 54686174408532,
+      "enqueue_time_ns": 54686174408954,
+      "service_start_ns": 54686174721606,
+      "service_end_ns": 54686192163084,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 42,
+      "scheduled_deadline_ns": 54686194408532,
+      "enqueue_time_ns": 54686194408997,
+      "service_start_ns": 54686194691512,
+      "service_end_ns": 54686211282790,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 43,
+      "scheduled_deadline_ns": 54686214408532,
+      "enqueue_time_ns": 54686214409140,
+      "service_start_ns": 54686214699961,
+      "service_end_ns": 54686232454562,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 44,
+      "scheduled_deadline_ns": 54686234408532,
+      "enqueue_time_ns": 54686234408933,
+      "service_start_ns": 54686234703962,
+      "service_end_ns": 54686251998031,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 45,
+      "scheduled_deadline_ns": 54686254408532,
+      "enqueue_time_ns": 54686254409097,
+      "service_start_ns": 54686254744412,
+      "service_end_ns": 54686272726273,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 46,
+      "scheduled_deadline_ns": 54686274408532,
+      "enqueue_time_ns": 54686274409010,
+      "service_start_ns": 54686274676516,
+      "service_end_ns": 54686292648178,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 47,
+      "scheduled_deadline_ns": 54686294408532,
+      "enqueue_time_ns": 54686294408913,
+      "service_start_ns": 54686294674175,
+      "service_end_ns": 54686311159242,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 48,
+      "scheduled_deadline_ns": 54686314408532,
+      "enqueue_time_ns": 54686314408816,
+      "service_start_ns": 54686314675781,
+      "service_end_ns": 54686331485453,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 49,
+      "scheduled_deadline_ns": 54686334408532,
+      "enqueue_time_ns": 54686334408959,
+      "service_start_ns": 54686334680353,
+      "service_end_ns": 54686352815896,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 50,
+      "scheduled_deadline_ns": 54686354408532,
+      "enqueue_time_ns": 54686354408842,
+      "service_start_ns": 54686354670708,
+      "service_end_ns": 54686371998551,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 51,
+      "scheduled_deadline_ns": 54686374408532,
+      "enqueue_time_ns": 54686374408986,
+      "service_start_ns": 54686374726116,
+      "service_end_ns": 54686391788937,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 52,
+      "scheduled_deadline_ns": 54686394408532,
+      "enqueue_time_ns": 54686394408989,
+      "service_start_ns": 54686394707344,
+      "service_end_ns": 54686411870284,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 53,
+      "scheduled_deadline_ns": 54686414408532,
+      "enqueue_time_ns": 54686414408882,
+      "service_start_ns": 54686414690255,
+      "service_end_ns": 54686432166569,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 54,
+      "scheduled_deadline_ns": 54686434408532,
+      "enqueue_time_ns": 54686434408975,
+      "service_start_ns": 54686434709524,
+      "service_end_ns": 54686452484354,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 55,
+      "scheduled_deadline_ns": 54686454408532,
+      "enqueue_time_ns": 54686454408928,
+      "service_start_ns": 54686454671886,
+      "service_end_ns": 54686471822764,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 56,
+      "scheduled_deadline_ns": 54686474408532,
+      "enqueue_time_ns": 54686474409021,
+      "service_start_ns": 54686474680916,
+      "service_end_ns": 54686491939989,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 57,
+      "scheduled_deadline_ns": 54686494408532,
+      "enqueue_time_ns": 54686494409015,
+      "service_start_ns": 54686494692712,
+      "service_end_ns": 54686511997581,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 58,
+      "scheduled_deadline_ns": 54686514408532,
+      "enqueue_time_ns": 54686514408878,
+      "service_start_ns": 54686514712853,
+      "service_end_ns": 54686532464619,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 59,
+      "scheduled_deadline_ns": 54686534408532,
+      "enqueue_time_ns": 54686534408891,
+      "service_start_ns": 54686534685715,
+      "service_end_ns": 54686551425605,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 60,
+      "scheduled_deadline_ns": 54686554408532,
+      "enqueue_time_ns": 54686554409104,
+      "service_start_ns": 54686554694866,
+      "service_end_ns": 54686570682230,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 61,
+      "scheduled_deadline_ns": 54686574408532,
+      "enqueue_time_ns": 54686574408817,
+      "service_start_ns": 54686574735225,
+      "service_end_ns": 54686592685968,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 62,
+      "scheduled_deadline_ns": 54686594408532,
+      "enqueue_time_ns": 54686594408981,
+      "service_start_ns": 54686594693960,
+      "service_end_ns": 54686611386109,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 63,
+      "scheduled_deadline_ns": 54686614408532,
+      "enqueue_time_ns": 54686614408894,
+      "service_start_ns": 54686614678083,
+      "service_end_ns": 54686631094400,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 64,
+      "scheduled_deadline_ns": 54686634408532,
+      "enqueue_time_ns": 54686634408867,
+      "service_start_ns": 54686634701260,
+      "service_end_ns": 54686653358942,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 65,
+      "scheduled_deadline_ns": 54686654408532,
+      "enqueue_time_ns": 54686654408940,
+      "service_start_ns": 54686654670315,
+      "service_end_ns": 54686672937387,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 66,
+      "scheduled_deadline_ns": 54686674408532,
+      "enqueue_time_ns": 54686674408983,
+      "service_start_ns": 54686674673955,
+      "service_end_ns": 54686694129567,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 67,
+      "scheduled_deadline_ns": 54686694408532,
+      "enqueue_time_ns": 54686694408806,
+      "service_start_ns": 54686694673107,
+      "service_end_ns": 54686714176259,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 68,
+      "scheduled_deadline_ns": 54686714408532,
+      "enqueue_time_ns": 54686714408809,
+      "service_start_ns": 54686714677859,
+      "service_end_ns": 54686732911617,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 69,
+      "scheduled_deadline_ns": 54686734408532,
+      "enqueue_time_ns": 54686734409103,
+      "service_start_ns": 54686734736233,
+      "service_end_ns": 54686751621487,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 70,
+      "scheduled_deadline_ns": 54686754408532,
+      "enqueue_time_ns": 54686754408946,
+      "service_start_ns": 54686754697332,
+      "service_end_ns": 54686773331829,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 71,
+      "scheduled_deadline_ns": 54686774408532,
+      "enqueue_time_ns": 54686774408869,
+      "service_start_ns": 54686774662269,
+      "service_end_ns": 54686790668659,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 72,
+      "scheduled_deadline_ns": 54686794408532,
+      "enqueue_time_ns": 54686794408972,
+      "service_start_ns": 54686794687319,
+      "service_end_ns": 54686811188748,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 73,
+      "scheduled_deadline_ns": 54686814408532,
+      "enqueue_time_ns": 54686814409086,
+      "service_start_ns": 54686814688234,
+      "service_end_ns": 54686833338161,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 74,
+      "scheduled_deadline_ns": 54686834408532,
+      "enqueue_time_ns": 54686834408999,
+      "service_start_ns": 54686834662118,
+      "service_end_ns": 54686850981551,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 75,
+      "scheduled_deadline_ns": 54686854408532,
+      "enqueue_time_ns": 54686854408932,
+      "service_start_ns": 54686854693611,
+      "service_end_ns": 54686871181674,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 76,
+      "scheduled_deadline_ns": 54686874408532,
+      "enqueue_time_ns": 54686874408885,
+      "service_start_ns": 54686874693524,
+      "service_end_ns": 54686893658237,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 77,
+      "scheduled_deadline_ns": 54686894408532,
+      "enqueue_time_ns": 54686894408898,
+      "service_start_ns": 54686894676164,
+      "service_end_ns": 54686911164317,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 78,
+      "scheduled_deadline_ns": 54686914408532,
+      "enqueue_time_ns": 54686914408941,
+      "service_start_ns": 54686914700493,
+      "service_end_ns": 54686931109617,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 79,
+      "scheduled_deadline_ns": 54686934408532,
+      "enqueue_time_ns": 54686934408975,
+      "service_start_ns": 54686934692101,
+      "service_end_ns": 54686951802833,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 80,
+      "scheduled_deadline_ns": 54686954408532,
+      "enqueue_time_ns": 54686954408918,
+      "service_start_ns": 54686954683768,
+      "service_end_ns": 54686971252754,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 81,
+      "scheduled_deadline_ns": 54686974408532,
+      "enqueue_time_ns": 54686974408991,
+      "service_start_ns": 54686974711293,
+      "service_end_ns": 54686991318522,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 82,
+      "scheduled_deadline_ns": 54686994408532,
+      "enqueue_time_ns": 54686994409034,
+      "service_start_ns": 54686994680017,
+      "service_end_ns": 54687011965440,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 83,
+      "scheduled_deadline_ns": 54687014408532,
+      "enqueue_time_ns": 54687014409158,
+      "service_start_ns": 54687014680361,
+      "service_end_ns": 54687030642127,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 84,
+      "scheduled_deadline_ns": 54687034408532,
+      "enqueue_time_ns": 54687034409151,
+      "service_start_ns": 54687034694050,
+      "service_end_ns": 54687051932013,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 85,
+      "scheduled_deadline_ns": 54687054408532,
+      "enqueue_time_ns": 54687054409034,
+      "service_start_ns": 54687054715053,
+      "service_end_ns": 54687075537384,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 86,
+      "scheduled_deadline_ns": 54687074408532,
+      "enqueue_time_ns": 54687074409137,
+      "service_start_ns": 54687075686256,
+      "service_end_ns": 54687092824760,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 87,
+      "scheduled_deadline_ns": 54687094408532,
+      "enqueue_time_ns": 54687094408910,
+      "service_start_ns": 54687094693449,
+      "service_end_ns": 54687111796536,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 88,
+      "scheduled_deadline_ns": 54687114408532,
+      "enqueue_time_ns": 54687114409073,
+      "service_start_ns": 54687114691328,
+      "service_end_ns": 54687131978354,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 89,
+      "scheduled_deadline_ns": 54687134408532,
+      "enqueue_time_ns": 54687134409137,
+      "service_start_ns": 54687134661304,
+      "service_end_ns": 54687151544114,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 90,
+      "scheduled_deadline_ns": 54687154408532,
+      "enqueue_time_ns": 54687154409090,
+      "service_start_ns": 54687154674733,
+      "service_end_ns": 54687171121437,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 91,
+      "scheduled_deadline_ns": 54687174408532,
+      "enqueue_time_ns": 54687174409023,
+      "service_start_ns": 54687174686819,
+      "service_end_ns": 54687192229198,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 92,
+      "scheduled_deadline_ns": 54687194408532,
+      "enqueue_time_ns": 54687194408956,
+      "service_start_ns": 54687194692232,
+      "service_end_ns": 54687211142123,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 93,
+      "scheduled_deadline_ns": 54687214408532,
+      "enqueue_time_ns": 54687214409079,
+      "service_start_ns": 54687214698277,
+      "service_end_ns": 54687231486418,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 94,
+      "scheduled_deadline_ns": 54687234408532,
+      "enqueue_time_ns": 54687234408862,
+      "service_start_ns": 54687234687440,
+      "service_end_ns": 54687251854508,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 95,
+      "scheduled_deadline_ns": 54687254408532,
+      "enqueue_time_ns": 54687254408925,
+      "service_start_ns": 54687254681692,
+      "service_end_ns": 54687271788346,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 96,
+      "scheduled_deadline_ns": 54687274408532,
+      "enqueue_time_ns": 54687274408898,
+      "service_start_ns": 54687274672488,
+      "service_end_ns": 54687291422707,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 97,
+      "scheduled_deadline_ns": 54687294408532,
+      "enqueue_time_ns": 54687294408982,
+      "service_start_ns": 54687294676699,
+      "service_end_ns": 54687312984067,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 98,
+      "scheduled_deadline_ns": 54687314408532,
+      "enqueue_time_ns": 54687314409155,
+      "service_start_ns": 54687314680860,
+      "service_end_ns": 54687332365779,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 99,
+      "scheduled_deadline_ns": 54687334408532,
+      "enqueue_time_ns": 54687334409018,
+      "service_start_ns": 54687334683829,
+      "service_end_ns": 54687351620591,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 100,
+      "scheduled_deadline_ns": 54687354408532,
+      "enqueue_time_ns": 54687354408991,
+      "service_start_ns": 54687354680005,
+      "service_end_ns": 54687372150207,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 101,
+      "scheduled_deadline_ns": 54687374408532,
+      "enqueue_time_ns": 54687374409055,
+      "service_start_ns": 54687374687963,
+      "service_end_ns": 54687391390832,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 102,
+      "scheduled_deadline_ns": 54687394408532,
+      "enqueue_time_ns": 54687394408998,
+      "service_start_ns": 54687394695671,
+      "service_end_ns": 54687410763838,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 103,
+      "scheduled_deadline_ns": 54687414408532,
+      "enqueue_time_ns": 54687414408931,
+      "service_start_ns": 54687414738906,
+      "service_end_ns": 54687431524362,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 104,
+      "scheduled_deadline_ns": 54687434408532,
+      "enqueue_time_ns": 54687434408844,
+      "service_start_ns": 54687434666672,
+      "service_end_ns": 54687450568865,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 105,
+      "scheduled_deadline_ns": 54687454408532,
+      "enqueue_time_ns": 54687454408937,
+      "service_start_ns": 54687454669811,
+      "service_end_ns": 54687470728461,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 106,
+      "scheduled_deadline_ns": 54687474408532,
+      "enqueue_time_ns": 54687474408830,
+      "service_start_ns": 54687474666458,
+      "service_end_ns": 54687491173096,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 107,
+      "scheduled_deadline_ns": 54687494408532,
+      "enqueue_time_ns": 54687494408783,
+      "service_start_ns": 54687494680157,
+      "service_end_ns": 54687511840493,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 108,
+      "scheduled_deadline_ns": 54687514408532,
+      "enqueue_time_ns": 54687514409187,
+      "service_start_ns": 54687514685731,
+      "service_end_ns": 54687531864081,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 109,
+      "scheduled_deadline_ns": 54687534408532,
+      "enqueue_time_ns": 54687534409060,
+      "service_start_ns": 54687534693970,
+      "service_end_ns": 54687552909574,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 110,
+      "scheduled_deadline_ns": 54687554408532,
+      "enqueue_time_ns": 54687554408903,
+      "service_start_ns": 54687554666240,
+      "service_end_ns": 54687570551522,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 111,
+      "scheduled_deadline_ns": 54687574408532,
+      "enqueue_time_ns": 54687574408926,
+      "service_start_ns": 54687574717190,
+      "service_end_ns": 54687592741251,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 112,
+      "scheduled_deadline_ns": 54687594408532,
+      "enqueue_time_ns": 54687594408819,
+      "service_start_ns": 54687594713125,
+      "service_end_ns": 54687612310579,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 113,
+      "scheduled_deadline_ns": 54687614408532,
+      "enqueue_time_ns": 54687614408812,
+      "service_start_ns": 54687614659898,
+      "service_end_ns": 54687632113940,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 114,
+      "scheduled_deadline_ns": 54687634408532,
+      "enqueue_time_ns": 54687634409016,
+      "service_start_ns": 54687634687934,
+      "service_end_ns": 54687651299120,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 115,
+      "scheduled_deadline_ns": 54687654408532,
+      "enqueue_time_ns": 54687654408809,
+      "service_start_ns": 54687654698477,
+      "service_end_ns": 54687672018115,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 116,
+      "scheduled_deadline_ns": 54687674408532,
+      "enqueue_time_ns": 54687674408962,
+      "service_start_ns": 54687674679795,
+      "service_end_ns": 54687690786736,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 117,
+      "scheduled_deadline_ns": 54687694408532,
+      "enqueue_time_ns": 54687694408885,
+      "service_start_ns": 54687694696390,
+      "service_end_ns": 54687711039949,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 118,
+      "scheduled_deadline_ns": 54687714408532,
+      "enqueue_time_ns": 54687714408888,
+      "service_start_ns": 54687714695561,
+      "service_end_ns": 54687732589707,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 119,
+      "scheduled_deadline_ns": 54687734408532,
+      "enqueue_time_ns": 54687734408952,
+      "service_start_ns": 54687734751580,
+      "service_end_ns": 54687751331487,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 120,
+      "scheduled_deadline_ns": 54687754408532,
+      "enqueue_time_ns": 54687754408935,
+      "service_start_ns": 54687754736595,
+      "service_end_ns": 54687773375761,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 121,
+      "scheduled_deadline_ns": 54687774408532,
+      "enqueue_time_ns": 54687774409038,
+      "service_start_ns": 54687774674090,
+      "service_end_ns": 54687792911566,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 122,
+      "scheduled_deadline_ns": 54687794408532,
+      "enqueue_time_ns": 54687794408951,
+      "service_start_ns": 54687794670276,
+      "service_end_ns": 54687811689094,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 123,
+      "scheduled_deadline_ns": 54687814408532,
+      "enqueue_time_ns": 54687814408874,
+      "service_start_ns": 54687814671251,
+      "service_end_ns": 54687831221071,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 124,
+      "scheduled_deadline_ns": 54687834408532,
+      "enqueue_time_ns": 54687834408907,
+      "service_start_ns": 54687834676604,
+      "service_end_ns": 54687853307815,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 125,
+      "scheduled_deadline_ns": 54687854408532,
+      "enqueue_time_ns": 54687854408921,
+      "service_start_ns": 54687854663623,
+      "service_end_ns": 54687870721241,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 126,
+      "scheduled_deadline_ns": 54687874408532,
+      "enqueue_time_ns": 54687874408984,
+      "service_start_ns": 54687874696689,
+      "service_end_ns": 54687892576277,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 127,
+      "scheduled_deadline_ns": 54687894408532,
+      "enqueue_time_ns": 54687894409067,
+      "service_start_ns": 54687894686082,
+      "service_end_ns": 54687914205595,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 128,
+      "scheduled_deadline_ns": 54687914408532,
+      "enqueue_time_ns": 54687914409040,
+      "service_start_ns": 54687914743714,
+      "service_end_ns": 54687931014876,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 129,
+      "scheduled_deadline_ns": 54687934408532,
+      "enqueue_time_ns": 54687934408933,
+      "service_start_ns": 54687934708180,
+      "service_end_ns": 54687950945197,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 130,
+      "scheduled_deadline_ns": 54687954408532,
+      "enqueue_time_ns": 54687954408786,
+      "service_start_ns": 54687954713854,
+      "service_end_ns": 54687972061534,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 131,
+      "scheduled_deadline_ns": 54687974408532,
+      "enqueue_time_ns": 54687974409290,
+      "service_start_ns": 54687974668992,
+      "service_end_ns": 54687992405990,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 132,
+      "scheduled_deadline_ns": 54687994408532,
+      "enqueue_time_ns": 54687994408873,
+      "service_start_ns": 54687994660129,
+      "service_end_ns": 54688011964687,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 133,
+      "scheduled_deadline_ns": 54688014408532,
+      "enqueue_time_ns": 54688014408886,
+      "service_start_ns": 54688014661364,
+      "service_end_ns": 54688031733633,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 134,
+      "scheduled_deadline_ns": 54688034408532,
+      "enqueue_time_ns": 54688034408839,
+      "service_start_ns": 54688034676927,
+      "service_end_ns": 54688051049371,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 135,
+      "scheduled_deadline_ns": 54688054408532,
+      "enqueue_time_ns": 54688054408882,
+      "service_start_ns": 54688054720923,
+      "service_end_ns": 54688071480710,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 136,
+      "scheduled_deadline_ns": 54688074408532,
+      "enqueue_time_ns": 54688074409036,
+      "service_start_ns": 54688074728471,
+      "service_end_ns": 54688092071332,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 137,
+      "scheduled_deadline_ns": 54688094408532,
+      "enqueue_time_ns": 54688094408949,
+      "service_start_ns": 54688094692836,
+      "service_end_ns": 54688111967769,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 138,
+      "scheduled_deadline_ns": 54688114408532,
+      "enqueue_time_ns": 54688114408942,
+      "service_start_ns": 54688114685536,
+      "service_end_ns": 54688131779386,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 139,
+      "scheduled_deadline_ns": 54688134408532,
+      "enqueue_time_ns": 54688134409015,
+      "service_start_ns": 54688134673817,
+      "service_end_ns": 54688151563580,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 140,
+      "scheduled_deadline_ns": 54688154408532,
+      "enqueue_time_ns": 54688154408958,
+      "service_start_ns": 54688154656347,
+      "service_end_ns": 54688171243076,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 141,
+      "scheduled_deadline_ns": 54688174408532,
+      "enqueue_time_ns": 54688174408911,
+      "service_start_ns": 54688174682399,
+      "service_end_ns": 54688191341566,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 142,
+      "scheduled_deadline_ns": 54688194408532,
+      "enqueue_time_ns": 54688194408834,
+      "service_start_ns": 54688194675209,
+      "service_end_ns": 54688213294898,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 143,
+      "scheduled_deadline_ns": 54688214408532,
+      "enqueue_time_ns": 54688214409048,
+      "service_start_ns": 54688214677917,
+      "service_end_ns": 54688231671317,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 144,
+      "scheduled_deadline_ns": 54688234408532,
+      "enqueue_time_ns": 54688234408981,
+      "service_start_ns": 54688234730169,
+      "service_end_ns": 54688250937400,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 145,
+      "scheduled_deadline_ns": 54688254408532,
+      "enqueue_time_ns": 54688254408934,
+      "service_start_ns": 54688254685889,
+      "service_end_ns": 54688271697242,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 146,
+      "scheduled_deadline_ns": 54688274408532,
+      "enqueue_time_ns": 54688274408997,
+      "service_start_ns": 54688274679359,
+      "service_end_ns": 54688290867384,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 147,
+      "scheduled_deadline_ns": 54688294408532,
+      "enqueue_time_ns": 54688294408920,
+      "service_start_ns": 54688294684502,
+      "service_end_ns": 54688310448203,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 148,
+      "scheduled_deadline_ns": 54688314408532,
+      "enqueue_time_ns": 54688314409024,
+      "service_start_ns": 54688314707870,
+      "service_end_ns": 54688331953016,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 149,
+      "scheduled_deadline_ns": 54688334408532,
+      "enqueue_time_ns": 54688334408907,
+      "service_start_ns": 54688334671043,
+      "service_end_ns": 54688350943969,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 150,
+      "scheduled_deadline_ns": 54688354408532,
+      "enqueue_time_ns": 54688354408940,
+      "service_start_ns": 54688354726251,
+      "service_end_ns": 54688371562373,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 151,
+      "scheduled_deadline_ns": 54688374408532,
+      "enqueue_time_ns": 54688374408943,
+      "service_start_ns": 54688374721575,
+      "service_end_ns": 54688393626314,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 152,
+      "scheduled_deadline_ns": 54688394408532,
+      "enqueue_time_ns": 54688394408956,
+      "service_start_ns": 54688394716769,
+      "service_end_ns": 54688410941984,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 153,
+      "scheduled_deadline_ns": 54688414408532,
+      "enqueue_time_ns": 54688414408839,
+      "service_start_ns": 54688414758301,
+      "service_end_ns": 54688431340582,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 154,
+      "scheduled_deadline_ns": 54688434408532,
+      "enqueue_time_ns": 54688434408903,
+      "service_start_ns": 54688434680076,
+      "service_end_ns": 54688452164065,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 155,
+      "scheduled_deadline_ns": 54688454408532,
+      "enqueue_time_ns": 54688454408846,
+      "service_start_ns": 54688454667566,
+      "service_end_ns": 54688471543713,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 156,
+      "scheduled_deadline_ns": 54688474408532,
+      "enqueue_time_ns": 54688474409069,
+      "service_start_ns": 54688474717523,
+      "service_end_ns": 54688491680475,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 157,
+      "scheduled_deadline_ns": 54688494408532,
+      "enqueue_time_ns": 54688494408912,
+      "service_start_ns": 54688494727075,
+      "service_end_ns": 54688512044298,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 158,
+      "scheduled_deadline_ns": 54688514408532,
+      "enqueue_time_ns": 54688514408905,
+      "service_start_ns": 54688514725986,
+      "service_end_ns": 54688531047022,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 159,
+      "scheduled_deadline_ns": 54688534408532,
+      "enqueue_time_ns": 54688534408939,
+      "service_start_ns": 54688534743532,
+      "service_end_ns": 54688551868661,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 160,
+      "scheduled_deadline_ns": 54688554408532,
+      "enqueue_time_ns": 54688554408982,
+      "service_start_ns": 54688554732154,
+      "service_end_ns": 54688572552139,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 161,
+      "scheduled_deadline_ns": 54688574408532,
+      "enqueue_time_ns": 54688574409135,
+      "service_start_ns": 54688574730995,
+      "service_end_ns": 54688592220273,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 162,
+      "scheduled_deadline_ns": 54688594408532,
+      "enqueue_time_ns": 54688594408958,
+      "service_start_ns": 54688594752869,
+      "service_end_ns": 54688611556630,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 163,
+      "scheduled_deadline_ns": 54688614408532,
+      "enqueue_time_ns": 54688614409011,
+      "service_start_ns": 54688614677189,
+      "service_end_ns": 54688632778357,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 164,
+      "scheduled_deadline_ns": 54688634408532,
+      "enqueue_time_ns": 54688634408944,
+      "service_start_ns": 54688634689666,
+      "service_end_ns": 54688651656365,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 165,
+      "scheduled_deadline_ns": 54688654408532,
+      "enqueue_time_ns": 54688654409058,
+      "service_start_ns": 54688654737219,
+      "service_end_ns": 54688672034955,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 166,
+      "scheduled_deadline_ns": 54688674408532,
+      "enqueue_time_ns": 54688674408821,
+      "service_start_ns": 54688674730249,
+      "service_end_ns": 54688691972320,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 167,
+      "scheduled_deadline_ns": 54688694408532,
+      "enqueue_time_ns": 54688694408834,
+      "service_start_ns": 54688694729641,
+      "service_end_ns": 54688711717040,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 168,
+      "scheduled_deadline_ns": 54688714408532,
+      "enqueue_time_ns": 54688714408927,
+      "service_start_ns": 54688714745464,
+      "service_end_ns": 54688734321334,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 169,
+      "scheduled_deadline_ns": 54688734408532,
+      "enqueue_time_ns": 54688734409030,
+      "service_start_ns": 54688734706394,
+      "service_end_ns": 54688753160830,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 170,
+      "scheduled_deadline_ns": 54688754408532,
+      "enqueue_time_ns": 54688754409084,
+      "service_start_ns": 54688754731454,
+      "service_end_ns": 54688771055386,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 171,
+      "scheduled_deadline_ns": 54688774408532,
+      "enqueue_time_ns": 54688774408947,
+      "service_start_ns": 54688774673177,
+      "service_end_ns": 54688791522684,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 172,
+      "scheduled_deadline_ns": 54688794408532,
+      "enqueue_time_ns": 54688794408930,
+      "service_start_ns": 54688794679973,
+      "service_end_ns": 54688813424479,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 173,
+      "scheduled_deadline_ns": 54688814408532,
+      "enqueue_time_ns": 54688814408903,
+      "service_start_ns": 54688814664256,
+      "service_end_ns": 54688832875252,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 174,
+      "scheduled_deadline_ns": 54688834408532,
+      "enqueue_time_ns": 54688834408936,
+      "service_start_ns": 54688834676914,
+      "service_end_ns": 54688852110076,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 175,
+      "scheduled_deadline_ns": 54688854408532,
+      "enqueue_time_ns": 54688854408899,
+      "service_start_ns": 54688854682107,
+      "service_end_ns": 54688872239124,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 176,
+      "scheduled_deadline_ns": 54688874408532,
+      "enqueue_time_ns": 54688874408892,
+      "service_start_ns": 54688874713850,
+      "service_end_ns": 54688891304407,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 177,
+      "scheduled_deadline_ns": 54688894408532,
+      "enqueue_time_ns": 54688894408976,
+      "service_start_ns": 54688894692533,
+      "service_end_ns": 54688911444635,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 178,
+      "scheduled_deadline_ns": 54688914408532,
+      "enqueue_time_ns": 54688914408929,
+      "service_start_ns": 54688914721871,
+      "service_end_ns": 54688931866548,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 179,
+      "scheduled_deadline_ns": 54688934408532,
+      "enqueue_time_ns": 54688934408912,
+      "service_start_ns": 54688934683632,
+      "service_end_ns": 54688951467375,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 180,
+      "scheduled_deadline_ns": 54688954408532,
+      "enqueue_time_ns": 54688954408855,
+      "service_start_ns": 54688954673556,
+      "service_end_ns": 54688971624896,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 181,
+      "scheduled_deadline_ns": 54688974408532,
+      "enqueue_time_ns": 54688974408798,
+      "service_start_ns": 54688974681775,
+      "service_end_ns": 54688992439763,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 182,
+      "scheduled_deadline_ns": 54688994408532,
+      "enqueue_time_ns": 54688994408811,
+      "service_start_ns": 54688994674825,
+      "service_end_ns": 54689011170993,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 183,
+      "scheduled_deadline_ns": 54689014408532,
+      "enqueue_time_ns": 54689014408824,
+      "service_start_ns": 54689014711958,
+      "service_end_ns": 54689031617632,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 184,
+      "scheduled_deadline_ns": 54689034408532,
+      "enqueue_time_ns": 54689034408838,
+      "service_start_ns": 54689034694328,
+      "service_end_ns": 54689051936249,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 185,
+      "scheduled_deadline_ns": 54689054408532,
+      "enqueue_time_ns": 54689054408921,
+      "service_start_ns": 54689054685274,
+      "service_end_ns": 54689071312761,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 186,
+      "scheduled_deadline_ns": 54689074408532,
+      "enqueue_time_ns": 54689074408984,
+      "service_start_ns": 54689074752865,
+      "service_end_ns": 54689091793525,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 187,
+      "scheduled_deadline_ns": 54689094408532,
+      "enqueue_time_ns": 54689094408997,
+      "service_start_ns": 54689094727020,
+      "service_end_ns": 54689113068723,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 188,
+      "scheduled_deadline_ns": 54689114408532,
+      "enqueue_time_ns": 54689114409021,
+      "service_start_ns": 54689114705592,
+      "service_end_ns": 54689131888481,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 189,
+      "scheduled_deadline_ns": 54689134408532,
+      "enqueue_time_ns": 54689134408984,
+      "service_start_ns": 54689134706778,
+      "service_end_ns": 54689151420137,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 190,
+      "scheduled_deadline_ns": 54689154408532,
+      "enqueue_time_ns": 54689154408807,
+      "service_start_ns": 54689154712943,
+      "service_end_ns": 54689172914500,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 191,
+      "scheduled_deadline_ns": 54689174408532,
+      "enqueue_time_ns": 54689174409020,
+      "service_start_ns": 54689174715771,
+      "service_end_ns": 54689191457735,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 192,
+      "scheduled_deadline_ns": 54689194408532,
+      "enqueue_time_ns": 54689194408923,
+      "service_start_ns": 54689194724260,
+      "service_end_ns": 54689211589788,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 193,
+      "scheduled_deadline_ns": 54689214408532,
+      "enqueue_time_ns": 54689214408976,
+      "service_start_ns": 54689214712812,
+      "service_end_ns": 54689232278646,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 194,
+      "scheduled_deadline_ns": 54689234408532,
+      "enqueue_time_ns": 54689234408960,
+      "service_start_ns": 54689234695723,
+      "service_end_ns": 54689251495696,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 195,
+      "scheduled_deadline_ns": 54689254408532,
+      "enqueue_time_ns": 54689254409003,
+      "service_start_ns": 54689254707398,
+      "service_end_ns": 54689272246872,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 196,
+      "scheduled_deadline_ns": 54689274408532,
+      "enqueue_time_ns": 54689274409026,
+      "service_start_ns": 54689274692433,
+      "service_end_ns": 54689292675707,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 197,
+      "scheduled_deadline_ns": 54689294408532,
+      "enqueue_time_ns": 54689294408909,
+      "service_start_ns": 54689294668290,
+      "service_end_ns": 54689311845688,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 198,
+      "scheduled_deadline_ns": 54689314408532,
+      "enqueue_time_ns": 54689314408982,
+      "service_start_ns": 54689314717637,
+      "service_end_ns": 54689331609885,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 199,
+      "scheduled_deadline_ns": 54689334408532,
+      "enqueue_time_ns": 54689334408915,
+      "service_start_ns": 54689334716017,
+      "service_end_ns": 54689352530161,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 200,
+      "scheduled_deadline_ns": 54689354408532,
+      "enqueue_time_ns": 54689354408919,
+      "service_start_ns": 54689354718064,
+      "service_end_ns": 54689371578472,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 201,
+      "scheduled_deadline_ns": 54689374408532,
+      "enqueue_time_ns": 54689374409002,
+      "service_start_ns": 54689374746631,
+      "service_end_ns": 54689391223393,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 202,
+      "scheduled_deadline_ns": 54689394408532,
+      "enqueue_time_ns": 54689394408925,
+      "service_start_ns": 54689394752345,
+      "service_end_ns": 54689413485950,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 203,
+      "scheduled_deadline_ns": 54689414408532,
+      "enqueue_time_ns": 54689414409138,
+      "service_start_ns": 54689414735066,
+      "service_end_ns": 54689431905330,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 204,
+      "scheduled_deadline_ns": 54689434408532,
+      "enqueue_time_ns": 54689434408911,
+      "service_start_ns": 54689434674684,
+      "service_end_ns": 54689451083998,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 205,
+      "scheduled_deadline_ns": 54689454408532,
+      "enqueue_time_ns": 54689454409045,
+      "service_start_ns": 54689454665861,
+      "service_end_ns": 54689471628312,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 206,
+      "scheduled_deadline_ns": 54689474408532,
+      "enqueue_time_ns": 54689474408867,
+      "service_start_ns": 54689474661185,
+      "service_end_ns": 54689490768277,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 207,
+      "scheduled_deadline_ns": 54689494408532,
+      "enqueue_time_ns": 54689494408911,
+      "service_start_ns": 54689494714349,
+      "service_end_ns": 54689512655994,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 208,
+      "scheduled_deadline_ns": 54689514408532,
+      "enqueue_time_ns": 54689514408904,
+      "service_start_ns": 54689514676080,
+      "service_end_ns": 54689533268638,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 209,
+      "scheduled_deadline_ns": 54689534408532,
+      "enqueue_time_ns": 54689534408907,
+      "service_start_ns": 54689534671885,
+      "service_end_ns": 54689551529568,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 210,
+      "scheduled_deadline_ns": 54689554408532,
+      "enqueue_time_ns": 54689554408920,
+      "service_start_ns": 54689554692587,
+      "service_end_ns": 54689571185890,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 211,
+      "scheduled_deadline_ns": 54689574408532,
+      "enqueue_time_ns": 54689574409024,
+      "service_start_ns": 54689574754317,
+      "service_end_ns": 54689593641052,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 212,
+      "scheduled_deadline_ns": 54689594408532,
+      "enqueue_time_ns": 54689594408886,
+      "service_start_ns": 54689594730185,
+      "service_end_ns": 54689611484502,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 213,
+      "scheduled_deadline_ns": 54689614408532,
+      "enqueue_time_ns": 54689614408890,
+      "service_start_ns": 54689614713166,
+      "service_end_ns": 54689632485190,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 214,
+      "scheduled_deadline_ns": 54689634408532,
+      "enqueue_time_ns": 54689634408963,
+      "service_start_ns": 54689634714962,
+      "service_end_ns": 54689652714778,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 215,
+      "scheduled_deadline_ns": 54689654408532,
+      "enqueue_time_ns": 54689654409086,
+      "service_start_ns": 54689654679058,
+      "service_end_ns": 54689672491979,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 216,
+      "scheduled_deadline_ns": 54689674408532,
+      "enqueue_time_ns": 54689674408879,
+      "service_start_ns": 54689674681285,
+      "service_end_ns": 54689691886616,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 217,
+      "scheduled_deadline_ns": 54689694408532,
+      "enqueue_time_ns": 54689694408922,
+      "service_start_ns": 54689694699943,
+      "service_end_ns": 54689711782853,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 218,
+      "scheduled_deadline_ns": 54689714408532,
+      "enqueue_time_ns": 54689714409026,
+      "service_start_ns": 54689714736065,
+      "service_end_ns": 54689732849305,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 219,
+      "scheduled_deadline_ns": 54689734408532,
+      "enqueue_time_ns": 54689734409099,
+      "service_start_ns": 54689734766165,
+      "service_end_ns": 54689751385907,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 220,
+      "scheduled_deadline_ns": 54689754408532,
+      "enqueue_time_ns": 54689754408992,
+      "service_start_ns": 54689754724800,
+      "service_end_ns": 54689772445778,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 221,
+      "scheduled_deadline_ns": 54689774408532,
+      "enqueue_time_ns": 54689774408995,
+      "service_start_ns": 54689774681381,
+      "service_end_ns": 54689791303578,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 222,
+      "scheduled_deadline_ns": 54689794408532,
+      "enqueue_time_ns": 54689794409008,
+      "service_start_ns": 54689794677206,
+      "service_end_ns": 54689811076341,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 223,
+      "scheduled_deadline_ns": 54689814408532,
+      "enqueue_time_ns": 54689814408991,
+      "service_start_ns": 54689814675466,
+      "service_end_ns": 54689832271988,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 224,
+      "scheduled_deadline_ns": 54689834408532,
+      "enqueue_time_ns": 54689834409245,
+      "service_start_ns": 54689834696760,
+      "service_end_ns": 54689854815227,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 225,
+      "scheduled_deadline_ns": 54689854408532,
+      "enqueue_time_ns": 54689854409008,
+      "service_start_ns": 54689854966704,
+      "service_end_ns": 54689871146363,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 226,
+      "scheduled_deadline_ns": 54689874408532,
+      "enqueue_time_ns": 54689874408841,
+      "service_start_ns": 54689874741290,
+      "service_end_ns": 54689891963203,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 227,
+      "scheduled_deadline_ns": 54689894408532,
+      "enqueue_time_ns": 54689894408884,
+      "service_start_ns": 54689894732036,
+      "service_end_ns": 54689911025390,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 228,
+      "scheduled_deadline_ns": 54689914408532,
+      "enqueue_time_ns": 54689914409078,
+      "service_start_ns": 54689914805528,
+      "service_end_ns": 54689931515261,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 229,
+      "scheduled_deadline_ns": 54689934408532,
+      "enqueue_time_ns": 54689934408880,
+      "service_start_ns": 54689934725770,
+      "service_end_ns": 54689951853625,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 230,
+      "scheduled_deadline_ns": 54689954408532,
+      "enqueue_time_ns": 54689954409204,
+      "service_start_ns": 54689954704804,
+      "service_end_ns": 54689971510568,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 231,
+      "scheduled_deadline_ns": 54689974408532,
+      "enqueue_time_ns": 54689974408877,
+      "service_start_ns": 54689974737649,
+      "service_end_ns": 54689990516108,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 232,
+      "scheduled_deadline_ns": 54689994408532,
+      "enqueue_time_ns": 54689994408900,
+      "service_start_ns": 54689994736701,
+      "service_end_ns": 54690011714431,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 233,
+      "scheduled_deadline_ns": 54690014408532,
+      "enqueue_time_ns": 54690014408883,
+      "service_start_ns": 54690014673113,
+      "service_end_ns": 54690030816814,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 234,
+      "scheduled_deadline_ns": 54690034408532,
+      "enqueue_time_ns": 54690034408886,
+      "service_start_ns": 54690034679408,
+      "service_end_ns": 54690051195464,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 235,
+      "scheduled_deadline_ns": 54690054408532,
+      "enqueue_time_ns": 54690054408849,
+      "service_start_ns": 54690054692166,
+      "service_end_ns": 54690071708940,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 236,
+      "scheduled_deadline_ns": 54690074408532,
+      "enqueue_time_ns": 54690074408983,
+      "service_start_ns": 54690074738216,
+      "service_end_ns": 54690091524464,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 237,
+      "scheduled_deadline_ns": 54690094408532,
+      "enqueue_time_ns": 54690094409036,
+      "service_start_ns": 54690094682464,
+      "service_end_ns": 54690111901280,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 238,
+      "scheduled_deadline_ns": 54690114408532,
+      "enqueue_time_ns": 54690114408909,
+      "service_start_ns": 54690114736539,
+      "service_end_ns": 54690132589146,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 239,
+      "scheduled_deadline_ns": 54690134408532,
+      "enqueue_time_ns": 54690134408862,
+      "service_start_ns": 54690134665899,
+      "service_end_ns": 54690151305909,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 240,
+      "scheduled_deadline_ns": 54690154408532,
+      "enqueue_time_ns": 54690154408955,
+      "service_start_ns": 54690154678406,
+      "service_end_ns": 54690172443737,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 241,
+      "scheduled_deadline_ns": 54690174408532,
+      "enqueue_time_ns": 54690174409019,
+      "service_start_ns": 54690174681214,
+      "service_end_ns": 54690193199121,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 242,
+      "scheduled_deadline_ns": 54690194408532,
+      "enqueue_time_ns": 54690194408982,
+      "service_start_ns": 54690194685666,
+      "service_end_ns": 54690213404473,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 243,
+      "scheduled_deadline_ns": 54690214408532,
+      "enqueue_time_ns": 54690214408905,
+      "service_start_ns": 54690214677012,
+      "service_end_ns": 54690231161518,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 244,
+      "scheduled_deadline_ns": 54690234408532,
+      "enqueue_time_ns": 54690234408908,
+      "service_start_ns": 54690234686944,
+      "service_end_ns": 54690252163960,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 245,
+      "scheduled_deadline_ns": 54690254408532,
+      "enqueue_time_ns": 54690254409081,
+      "service_start_ns": 54690254715882,
+      "service_end_ns": 54690271450201,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 246,
+      "scheduled_deadline_ns": 54690274408532,
+      "enqueue_time_ns": 54690274408994,
+      "service_start_ns": 54690274684266,
+      "service_end_ns": 54690291303166,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 247,
+      "scheduled_deadline_ns": 54690294408532,
+      "enqueue_time_ns": 54690294408977,
+      "service_start_ns": 54690294680912,
+      "service_end_ns": 54690313730566,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 248,
+      "scheduled_deadline_ns": 54690314408532,
+      "enqueue_time_ns": 54690314408941,
+      "service_start_ns": 54690314694622,
+      "service_end_ns": 54690332458400,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 249,
+      "scheduled_deadline_ns": 54690334408532,
+      "enqueue_time_ns": 54690334408864,
+      "service_start_ns": 54690334681821,
+      "service_end_ns": 54690352651569,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 250,
+      "scheduled_deadline_ns": 54690354408532,
+      "enqueue_time_ns": 54690354408887,
+      "service_start_ns": 54690354718864,
+      "service_end_ns": 54690371925517,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 251,
+      "scheduled_deadline_ns": 54690374408532,
+      "enqueue_time_ns": 54690374408830,
+      "service_start_ns": 54690374719258,
+      "service_end_ns": 54690391850949,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 252,
+      "scheduled_deadline_ns": 54690394408532,
+      "enqueue_time_ns": 54690394408933,
+      "service_start_ns": 54690394691168,
+      "service_end_ns": 54690411540374,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 253,
+      "scheduled_deadline_ns": 54690414408532,
+      "enqueue_time_ns": 54690414408946,
+      "service_start_ns": 54690414741236,
+      "service_end_ns": 54690432652734,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 254,
+      "scheduled_deadline_ns": 54690434408532,
+      "enqueue_time_ns": 54690434408930,
+      "service_start_ns": 54690434686756,
+      "service_end_ns": 54690451210646,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 255,
+      "scheduled_deadline_ns": 54690454408532,
+      "enqueue_time_ns": 54690454408893,
+      "service_start_ns": 54690454685717,
+      "service_end_ns": 54690471156276,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 256,
+      "scheduled_deadline_ns": 54690474408532,
+      "enqueue_time_ns": 54690474408896,
+      "service_start_ns": 54690474682364,
+      "service_end_ns": 54690492909139,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 257,
+      "scheduled_deadline_ns": 54690494408532,
+      "enqueue_time_ns": 54690494408819,
+      "service_start_ns": 54690494711462,
+      "service_end_ns": 54690511370398,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 258,
+      "scheduled_deadline_ns": 54690514408532,
+      "enqueue_time_ns": 54690514408922,
+      "service_start_ns": 54690514689023,
+      "service_end_ns": 54690532050319,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 259,
+      "scheduled_deadline_ns": 54690534408532,
+      "enqueue_time_ns": 54690534408845,
+      "service_start_ns": 54690534698103,
+      "service_end_ns": 54690552983079,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 260,
+      "scheduled_deadline_ns": 54690554408532,
+      "enqueue_time_ns": 54690554408919,
+      "service_start_ns": 54690554682296,
+      "service_end_ns": 54690571798358,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 261,
+      "scheduled_deadline_ns": 54690574408532,
+      "enqueue_time_ns": 54690574409162,
+      "service_start_ns": 54690574716173,
+      "service_end_ns": 54690592792083,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 262,
+      "scheduled_deadline_ns": 54690594408532,
+      "enqueue_time_ns": 54690594408915,
+      "service_start_ns": 54690594763386,
+      "service_end_ns": 54690613133252,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 263,
+      "scheduled_deadline_ns": 54690614408532,
+      "enqueue_time_ns": 54690614408998,
+      "service_start_ns": 54690614658591,
+      "service_end_ns": 54690632569548,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 264,
+      "scheduled_deadline_ns": 54690634408532,
+      "enqueue_time_ns": 54690634409001,
+      "service_start_ns": 54690634692628,
+      "service_end_ns": 54690651385900,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 265,
+      "scheduled_deadline_ns": 54690654408532,
+      "enqueue_time_ns": 54690654409065,
+      "service_start_ns": 54690654694104,
+      "service_end_ns": 54690673359861,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 266,
+      "scheduled_deadline_ns": 54690674408532,
+      "enqueue_time_ns": 54690674409038,
+      "service_start_ns": 54690674681273,
+      "service_end_ns": 54690693122685,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 267,
+      "scheduled_deadline_ns": 54690694408532,
+      "enqueue_time_ns": 54690694408961,
+      "service_start_ns": 54690694693970,
+      "service_end_ns": 54690710847510,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 268,
+      "scheduled_deadline_ns": 54690714408532,
+      "enqueue_time_ns": 54690714408944,
+      "service_start_ns": 54690714737145,
+      "service_end_ns": 54690732408809,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 269,
+      "scheduled_deadline_ns": 54690734408532,
+      "enqueue_time_ns": 54690734409017,
+      "service_start_ns": 54690734717361,
+      "service_end_ns": 54690751576066,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 270,
+      "scheduled_deadline_ns": 54690754408532,
+      "enqueue_time_ns": 54690754409040,
+      "service_start_ns": 54690754680955,
+      "service_end_ns": 54690770935706,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 271,
+      "scheduled_deadline_ns": 54690774408532,
+      "enqueue_time_ns": 54690774408993,
+      "service_start_ns": 54690774682722,
+      "service_end_ns": 54690792777467,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 272,
+      "scheduled_deadline_ns": 54690794408532,
+      "enqueue_time_ns": 54690794408816,
+      "service_start_ns": 54690794685200,
+      "service_end_ns": 54690811888417,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 273,
+      "scheduled_deadline_ns": 54690814408532,
+      "enqueue_time_ns": 54690814408970,
+      "service_start_ns": 54690814669713,
+      "service_end_ns": 54690831418510,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 274,
+      "scheduled_deadline_ns": 54690834408532,
+      "enqueue_time_ns": 54690834409013,
+      "service_start_ns": 54690834691398,
+      "service_end_ns": 54690852175396,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 275,
+      "scheduled_deadline_ns": 54690854408532,
+      "enqueue_time_ns": 54690854408966,
+      "service_start_ns": 54690854677905,
+      "service_end_ns": 54690871097128,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 276,
+      "scheduled_deadline_ns": 54690874408532,
+      "enqueue_time_ns": 54690874409019,
+      "service_start_ns": 54690874691785,
+      "service_end_ns": 54690891499463,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 277,
+      "scheduled_deadline_ns": 54690894408532,
+      "enqueue_time_ns": 54690894408932,
+      "service_start_ns": 54690894746562,
+      "service_end_ns": 54690912524858,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 278,
+      "scheduled_deadline_ns": 54690914408532,
+      "enqueue_time_ns": 54690914408925,
+      "service_start_ns": 54690914726236,
+      "service_end_ns": 54690932280929,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 279,
+      "scheduled_deadline_ns": 54690934408532,
+      "enqueue_time_ns": 54690934409019,
+      "service_start_ns": 54690934720489,
+      "service_end_ns": 54690951728977,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 280,
+      "scheduled_deadline_ns": 54690954408532,
+      "enqueue_time_ns": 54690954408912,
+      "service_start_ns": 54690954699412,
+      "service_end_ns": 54690971791318,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 281,
+      "scheduled_deadline_ns": 54690974408532,
+      "enqueue_time_ns": 54690974409035,
+      "service_start_ns": 54690974710145,
+      "service_end_ns": 54690990937675,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 282,
+      "scheduled_deadline_ns": 54690994408532,
+      "enqueue_time_ns": 54690994408958,
+      "service_start_ns": 54690994737771,
+      "service_end_ns": 54691013272419,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 283,
+      "scheduled_deadline_ns": 54691014408532,
+      "enqueue_time_ns": 54691014408871,
+      "service_start_ns": 54691014692388,
+      "service_end_ns": 54691032987543,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 284,
+      "scheduled_deadline_ns": 54691034408532,
+      "enqueue_time_ns": 54691034409015,
+      "service_start_ns": 54691034691810,
+      "service_end_ns": 54691051429245,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 285,
+      "scheduled_deadline_ns": 54691054408532,
+      "enqueue_time_ns": 54691054409148,
+      "service_start_ns": 54691054702083,
+      "service_end_ns": 54691071433787,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 286,
+      "scheduled_deadline_ns": 54691074408532,
+      "enqueue_time_ns": 54691074409121,
+      "service_start_ns": 54691074736922,
+      "service_end_ns": 54691095583628,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 287,
+      "scheduled_deadline_ns": 54691094408532,
+      "enqueue_time_ns": 54691094409064,
+      "service_start_ns": 54691095769050,
+      "service_end_ns": 54691113379498,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 288,
+      "scheduled_deadline_ns": 54691114408532,
+      "enqueue_time_ns": 54691114408917,
+      "service_start_ns": 54691114671464,
+      "service_end_ns": 54691130609085,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 289,
+      "scheduled_deadline_ns": 54691134408532,
+      "enqueue_time_ns": 54691134408910,
+      "service_start_ns": 54691134677589,
+      "service_end_ns": 54691152274031,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 290,
+      "scheduled_deadline_ns": 54691154408532,
+      "enqueue_time_ns": 54691154408823,
+      "service_start_ns": 54691154671601,
+      "service_end_ns": 54691170986466,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 291,
+      "scheduled_deadline_ns": 54691174408532,
+      "enqueue_time_ns": 54691174408866,
+      "service_start_ns": 54691174686232,
+      "service_end_ns": 54691192118532,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 292,
+      "scheduled_deadline_ns": 54691194408532,
+      "enqueue_time_ns": 54691194408870,
+      "service_start_ns": 54691194688780,
+      "service_end_ns": 54691212896829,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 293,
+      "scheduled_deadline_ns": 54691214408532,
+      "enqueue_time_ns": 54691214408903,
+      "service_start_ns": 54691214676660,
+      "service_end_ns": 54691230496177,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 294,
+      "scheduled_deadline_ns": 54691234408532,
+      "enqueue_time_ns": 54691234408846,
+      "service_start_ns": 54691234723903,
+      "service_end_ns": 54691250835813,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 295,
+      "scheduled_deadline_ns": 54691254408532,
+      "enqueue_time_ns": 54691254408829,
+      "service_start_ns": 54691254689420,
+      "service_end_ns": 54691271865125,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 296,
+      "scheduled_deadline_ns": 54691274408532,
+      "enqueue_time_ns": 54691274408962,
+      "service_start_ns": 54691274678823,
+      "service_end_ns": 54691291352888,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 297,
+      "scheduled_deadline_ns": 54691294408532,
+      "enqueue_time_ns": 54691294409026,
+      "service_start_ns": 54691294674879,
+      "service_end_ns": 54691312195638,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 298,
+      "scheduled_deadline_ns": 54691314408532,
+      "enqueue_time_ns": 54691314409049,
+      "service_start_ns": 54691314685873,
+      "service_end_ns": 54691332779146,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 299,
+      "scheduled_deadline_ns": 54691334408532,
+      "enqueue_time_ns": 54691334409112,
+      "service_start_ns": 54691334676569,
+      "service_end_ns": 54691351414715,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 300,
+      "scheduled_deadline_ns": 54691354408532,
+      "enqueue_time_ns": 54691354408915,
+      "service_start_ns": 54691354715746,
+      "service_end_ns": 54691373590378,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 301,
+      "scheduled_deadline_ns": 54691374408532,
+      "enqueue_time_ns": 54691374409028,
+      "service_start_ns": 54691374676916,
+      "service_end_ns": 54691392447487,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 302,
+      "scheduled_deadline_ns": 54691394408532,
+      "enqueue_time_ns": 54691394408981,
+      "service_start_ns": 54691394693140,
+      "service_end_ns": 54691411365742,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 303,
+      "scheduled_deadline_ns": 54691414408532,
+      "enqueue_time_ns": 54691414409105,
+      "service_start_ns": 54691414733209,
+      "service_end_ns": 54691433174310,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 304,
+      "scheduled_deadline_ns": 54691434408532,
+      "enqueue_time_ns": 54691434408807,
+      "service_start_ns": 54691434701391,
+      "service_end_ns": 54691453569812,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 305,
+      "scheduled_deadline_ns": 54691454408532,
+      "enqueue_time_ns": 54691454409021,
+      "service_start_ns": 54691454668973,
+      "service_end_ns": 54691470164466,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 306,
+      "scheduled_deadline_ns": 54691474408532,
+      "enqueue_time_ns": 54691474409004,
+      "service_start_ns": 54691474680879,
+      "service_end_ns": 54691490493402,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 307,
+      "scheduled_deadline_ns": 54691494408532,
+      "enqueue_time_ns": 54691494408927,
+      "service_start_ns": 54691494695760,
+      "service_end_ns": 54691512830952,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 308,
+      "scheduled_deadline_ns": 54691514408532,
+      "enqueue_time_ns": 54691514408830,
+      "service_start_ns": 54691514673131,
+      "service_end_ns": 54691532990347,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 309,
+      "scheduled_deadline_ns": 54691534408532,
+      "enqueue_time_ns": 54691534408953,
+      "service_start_ns": 54691534723750,
+      "service_end_ns": 54691551013467,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 310,
+      "scheduled_deadline_ns": 54691554408532,
+      "enqueue_time_ns": 54691554408876,
+      "service_start_ns": 54691554731908,
+      "service_end_ns": 54691572669506,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 311,
+      "scheduled_deadline_ns": 54691574408532,
+      "enqueue_time_ns": 54691574409030,
+      "service_start_ns": 54691574723616,
+      "service_end_ns": 54691592177297,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 312,
+      "scheduled_deadline_ns": 54691594408532,
+      "enqueue_time_ns": 54691594408903,
+      "service_start_ns": 54691594709342,
+      "service_end_ns": 54691612133928,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 313,
+      "scheduled_deadline_ns": 54691614408532,
+      "enqueue_time_ns": 54691614408796,
+      "service_start_ns": 54691614708283,
+      "service_end_ns": 54691633650062,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 314,
+      "scheduled_deadline_ns": 54691634408532,
+      "enqueue_time_ns": 54691634408839,
+      "service_start_ns": 54691634715129,
+      "service_end_ns": 54691653451780,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 315,
+      "scheduled_deadline_ns": 54691654408532,
+      "enqueue_time_ns": 54691654408912,
+      "service_start_ns": 54691654737284,
+      "service_end_ns": 54691672452781,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 316,
+      "scheduled_deadline_ns": 54691674408532,
+      "enqueue_time_ns": 54691674408886,
+      "service_start_ns": 54691674733540,
+      "service_end_ns": 54691693505157,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 317,
+      "scheduled_deadline_ns": 54691694408532,
+      "enqueue_time_ns": 54691694408849,
+      "service_start_ns": 54691694724637,
+      "service_end_ns": 54691711031656,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 318,
+      "scheduled_deadline_ns": 54691714408532,
+      "enqueue_time_ns": 54691714409022,
+      "service_start_ns": 54691714770987,
+      "service_end_ns": 54691731783113,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 319,
+      "scheduled_deadline_ns": 54691734408532,
+      "enqueue_time_ns": 54691734408985,
+      "service_start_ns": 54691734747526,
+      "service_end_ns": 54691751906680,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 320,
+      "scheduled_deadline_ns": 54691754408532,
+      "enqueue_time_ns": 54691754408788,
+      "service_start_ns": 54691754726229,
+      "service_end_ns": 54691770838961,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 321,
+      "scheduled_deadline_ns": 54691774408532,
+      "enqueue_time_ns": 54691774408851,
+      "service_start_ns": 54691774675967,
+      "service_end_ns": 54691792627772,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 322,
+      "scheduled_deadline_ns": 54691794408532,
+      "enqueue_time_ns": 54691794408784,
+      "service_start_ns": 54691794716908,
+      "service_end_ns": 54691811857737,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 323,
+      "scheduled_deadline_ns": 54691814408532,
+      "enqueue_time_ns": 54691814408817,
+      "service_start_ns": 54691814708795,
+      "service_end_ns": 54691830814324,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 324,
+      "scheduled_deadline_ns": 54691834408532,
+      "enqueue_time_ns": 54691834408841,
+      "service_start_ns": 54691834691185,
+      "service_end_ns": 54691851029695,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 325,
+      "scheduled_deadline_ns": 54691854408532,
+      "enqueue_time_ns": 54691854408834,
+      "service_start_ns": 54691854676971,
+      "service_end_ns": 54691872764263,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 326,
+      "scheduled_deadline_ns": 54691874408532,
+      "enqueue_time_ns": 54691874408827,
+      "service_start_ns": 54691874671855,
+      "service_end_ns": 54691891729196,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 327,
+      "scheduled_deadline_ns": 54691894408532,
+      "enqueue_time_ns": 54691894409041,
+      "service_start_ns": 54691894678932,
+      "service_end_ns": 54691910762548,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 328,
+      "scheduled_deadline_ns": 54691914408532,
+      "enqueue_time_ns": 54691914408933,
+      "service_start_ns": 54691914697179,
+      "service_end_ns": 54691931532800,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 329,
+      "scheduled_deadline_ns": 54691934408532,
+      "enqueue_time_ns": 54691934408907,
+      "service_start_ns": 54691934703044,
+      "service_end_ns": 54691954514209,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 330,
+      "scheduled_deadline_ns": 54691954408532,
+      "enqueue_time_ns": 54691954408820,
+      "service_start_ns": 54691954666908,
+      "service_end_ns": 54691970937860,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 331,
+      "scheduled_deadline_ns": 54691974408532,
+      "enqueue_time_ns": 54691974408863,
+      "service_start_ns": 54691974689434,
+      "service_end_ns": 54691991413193,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 332,
+      "scheduled_deadline_ns": 54691994408532,
+      "enqueue_time_ns": 54691994408826,
+      "service_start_ns": 54691994664861,
+      "service_end_ns": 54692010641836,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 333,
+      "scheduled_deadline_ns": 54692014408532,
+      "enqueue_time_ns": 54692014408919,
+      "service_start_ns": 54692014684000,
+      "service_end_ns": 54692030901060,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 334,
+      "scheduled_deadline_ns": 54692034408532,
+      "enqueue_time_ns": 54692034408862,
+      "service_start_ns": 54692034693301,
+      "service_end_ns": 54692052660374,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 335,
+      "scheduled_deadline_ns": 54692054408532,
+      "enqueue_time_ns": 54692054408855,
+      "service_start_ns": 54692054700147,
+      "service_end_ns": 54692071754592,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 336,
+      "scheduled_deadline_ns": 54692074408532,
+      "enqueue_time_ns": 54692074409049,
+      "service_start_ns": 54692074711692,
+      "service_end_ns": 54692091262574,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 337,
+      "scheduled_deadline_ns": 54692094408532,
+      "enqueue_time_ns": 54692094408892,
+      "service_start_ns": 54692094710313,
+      "service_end_ns": 54692114151948,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 338,
+      "scheduled_deadline_ns": 54692114408532,
+      "enqueue_time_ns": 54692114408825,
+      "service_start_ns": 54692114668236,
+      "service_end_ns": 54692131256048,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 339,
+      "scheduled_deadline_ns": 54692134408532,
+      "enqueue_time_ns": 54692134408828,
+      "service_start_ns": 54692134713916,
+      "service_end_ns": 54692151100827,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 340,
+      "scheduled_deadline_ns": 54692154408532,
+      "enqueue_time_ns": 54692154408941,
+      "service_start_ns": 54692154698089,
+      "service_end_ns": 54692172403978,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 341,
+      "scheduled_deadline_ns": 54692174408532,
+      "enqueue_time_ns": 54692174408915,
+      "service_start_ns": 54692174676030,
+      "service_end_ns": 54692190541073,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 342,
+      "scheduled_deadline_ns": 54692194408532,
+      "enqueue_time_ns": 54692194408968,
+      "service_start_ns": 54692194684520,
+      "service_end_ns": 54692210668648,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 343,
+      "scheduled_deadline_ns": 54692214408532,
+      "enqueue_time_ns": 54692214408931,
+      "service_start_ns": 54692214686196,
+      "service_end_ns": 54692232093249,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 344,
+      "scheduled_deadline_ns": 54692234408532,
+      "enqueue_time_ns": 54692234408924,
+      "service_start_ns": 54692234717759,
+      "service_end_ns": 54692251757236,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 345,
+      "scheduled_deadline_ns": 54692254408532,
+      "enqueue_time_ns": 54692254409027,
+      "service_start_ns": 54692254710188,
+      "service_end_ns": 54692271176920,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 346,
+      "scheduled_deadline_ns": 54692274408532,
+      "enqueue_time_ns": 54692274409101,
+      "service_start_ns": 54692274706173,
+      "service_end_ns": 54692294623931,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 347,
+      "scheduled_deadline_ns": 54692294408532,
+      "enqueue_time_ns": 54692294408783,
+      "service_start_ns": 54692294774325,
+      "service_end_ns": 54692312621171,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 348,
+      "scheduled_deadline_ns": 54692314408532,
+      "enqueue_time_ns": 54692314409007,
+      "service_start_ns": 54692314671584,
+      "service_end_ns": 54692332282593,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 349,
+      "scheduled_deadline_ns": 54692334408532,
+      "enqueue_time_ns": 54692334408900,
+      "service_start_ns": 54692334675535,
+      "service_end_ns": 54692352903913,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 350,
+      "scheduled_deadline_ns": 54692354408532,
+      "enqueue_time_ns": 54692354408983,
+      "service_start_ns": 54692354659898,
+      "service_end_ns": 54692371703513,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 351,
+      "scheduled_deadline_ns": 54692374408532,
+      "enqueue_time_ns": 54692374408896,
+      "service_start_ns": 54692374691631,
+      "service_end_ns": 54692392424291,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 352,
+      "scheduled_deadline_ns": 54692394408532,
+      "enqueue_time_ns": 54692394409070,
+      "service_start_ns": 54692394699199,
+      "service_end_ns": 54692412864848,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 353,
+      "scheduled_deadline_ns": 54692414408532,
+      "enqueue_time_ns": 54692414408902,
+      "service_start_ns": 54692414729770,
+      "service_end_ns": 54692431303104,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 354,
+      "scheduled_deadline_ns": 54692434408532,
+      "enqueue_time_ns": 54692434408946,
+      "service_start_ns": 54692434712440,
+      "service_end_ns": 54692450671842,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 355,
+      "scheduled_deadline_ns": 54692454408532,
+      "enqueue_time_ns": 54692454408899,
+      "service_start_ns": 54692454674792,
+      "service_end_ns": 54692471430391,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 356,
+      "scheduled_deadline_ns": 54692474408532,
+      "enqueue_time_ns": 54692474408992,
+      "service_start_ns": 54692474658995,
+      "service_end_ns": 54692490210164,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 357,
+      "scheduled_deadline_ns": 54692494408532,
+      "enqueue_time_ns": 54692494408875,
+      "service_start_ns": 54692494718862,
+      "service_end_ns": 54692514265246,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 358,
+      "scheduled_deadline_ns": 54692514408532,
+      "enqueue_time_ns": 54692514408948,
+      "service_start_ns": 54692514667438,
+      "service_end_ns": 54692532547336,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 359,
+      "scheduled_deadline_ns": 54692534408532,
+      "enqueue_time_ns": 54692534409042,
+      "service_start_ns": 54692534685806,
+      "service_end_ns": 54692553107520,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 360,
+      "scheduled_deadline_ns": 54692554408532,
+      "enqueue_time_ns": 54692554408965,
+      "service_start_ns": 54692554689486,
+      "service_end_ns": 54692571471255,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 361,
+      "scheduled_deadline_ns": 54692574408532,
+      "enqueue_time_ns": 54692574409028,
+      "service_start_ns": 54692574804918,
+      "service_end_ns": 54692594551851,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 362,
+      "scheduled_deadline_ns": 54692594408532,
+      "enqueue_time_ns": 54692594409021,
+      "service_start_ns": 54692594751239,
+      "service_end_ns": 54692612105592,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 363,
+      "scheduled_deadline_ns": 54692614408532,
+      "enqueue_time_ns": 54692614408914,
+      "service_start_ns": 54692614687562,
+      "service_end_ns": 54692632770765,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 364,
+      "scheduled_deadline_ns": 54692634408532,
+      "enqueue_time_ns": 54692634408917,
+      "service_start_ns": 54692634688005,
+      "service_end_ns": 54692651685733,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 365,
+      "scheduled_deadline_ns": 54692654408532,
+      "enqueue_time_ns": 54692654408890,
+      "service_start_ns": 54692654684432,
+      "service_end_ns": 54692674658456,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 366,
+      "scheduled_deadline_ns": 54692674408532,
+      "enqueue_time_ns": 54692674408953,
+      "service_start_ns": 54692674806987,
+      "service_end_ns": 54692691022484,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 367,
+      "scheduled_deadline_ns": 54692694408532,
+      "enqueue_time_ns": 54692694408876,
+      "service_start_ns": 54692694712762,
+      "service_end_ns": 54692712255712,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 368,
+      "scheduled_deadline_ns": 54692714408532,
+      "enqueue_time_ns": 54692714408960,
+      "service_start_ns": 54692714708427,
+      "service_end_ns": 54692733119832,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 369,
+      "scheduled_deadline_ns": 54692734408532,
+      "enqueue_time_ns": 54692734408933,
+      "service_start_ns": 54692734733477,
+      "service_end_ns": 54692751453610,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 370,
+      "scheduled_deadline_ns": 54692754408532,
+      "enqueue_time_ns": 54692754408936,
+      "service_start_ns": 54692754739472,
+      "service_end_ns": 54692770900415,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 371,
+      "scheduled_deadline_ns": 54692774408532,
+      "enqueue_time_ns": 54692774408909,
+      "service_start_ns": 54692774677718,
+      "service_end_ns": 54692791630301,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 372,
+      "scheduled_deadline_ns": 54692794408532,
+      "enqueue_time_ns": 54692794408982,
+      "service_start_ns": 54692794662863,
+      "service_end_ns": 54692810428588,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 373,
+      "scheduled_deadline_ns": 54692814408532,
+      "enqueue_time_ns": 54692814408925,
+      "service_start_ns": 54692814673697,
+      "service_end_ns": 54692831276216,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 374,
+      "scheduled_deadline_ns": 54692834408532,
+      "enqueue_time_ns": 54692834408798,
+      "service_start_ns": 54692834682637,
+      "service_end_ns": 54692851822865,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 375,
+      "scheduled_deadline_ns": 54692854408532,
+      "enqueue_time_ns": 54692854408872,
+      "service_start_ns": 54692854699021,
+      "service_end_ns": 54692875348584,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 376,
+      "scheduled_deadline_ns": 54692874408532,
+      "enqueue_time_ns": 54692874408875,
+      "service_start_ns": 54692875499240,
+      "service_end_ns": 54692892180939,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 377,
+      "scheduled_deadline_ns": 54692894408532,
+      "enqueue_time_ns": 54692894409038,
+      "service_start_ns": 54692894690792,
+      "service_end_ns": 54692912783864,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 378,
+      "scheduled_deadline_ns": 54692914408532,
+      "enqueue_time_ns": 54692914409212,
+      "service_start_ns": 54692914740880,
+      "service_end_ns": 54692934764478,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 379,
+      "scheduled_deadline_ns": 54692934408532,
+      "enqueue_time_ns": 54692934409185,
+      "service_start_ns": 54692934912478,
+      "service_end_ns": 54692951540806,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 380,
+      "scheduled_deadline_ns": 54692954408532,
+      "enqueue_time_ns": 54692954408887,
+      "service_start_ns": 54692954675933,
+      "service_end_ns": 54692972476561,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 381,
+      "scheduled_deadline_ns": 54692974408532,
+      "enqueue_time_ns": 54692974408991,
+      "service_start_ns": 54692974672510,
+      "service_end_ns": 54692991455070,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 382,
+      "scheduled_deadline_ns": 54692994408532,
+      "enqueue_time_ns": 54692994409064,
+      "service_start_ns": 54692994676010,
+      "service_end_ns": 54693011369151,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 383,
+      "scheduled_deadline_ns": 54693014408532,
+      "enqueue_time_ns": 54693014408837,
+      "service_start_ns": 54693014690560,
+      "service_end_ns": 54693033054926,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 384,
+      "scheduled_deadline_ns": 54693034408532,
+      "enqueue_time_ns": 54693034408810,
+      "service_start_ns": 54693034677689,
+      "service_end_ns": 54693051451112,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 385,
+      "scheduled_deadline_ns": 54693054408532,
+      "enqueue_time_ns": 54693054408973,
+      "service_start_ns": 54693054694885,
+      "service_end_ns": 54693072097810,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 386,
+      "scheduled_deadline_ns": 54693074408532,
+      "enqueue_time_ns": 54693074408987,
+      "service_start_ns": 54693074713734,
+      "service_end_ns": 54693092775547,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 387,
+      "scheduled_deadline_ns": 54693094408532,
+      "enqueue_time_ns": 54693094408960,
+      "service_start_ns": 54693094693438,
+      "service_end_ns": 54693113947008,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 388,
+      "scheduled_deadline_ns": 54693114408532,
+      "enqueue_time_ns": 54693114408983,
+      "service_start_ns": 54693114705534,
+      "service_end_ns": 54693131864247,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 389,
+      "scheduled_deadline_ns": 54693134408532,
+      "enqueue_time_ns": 54693134408926,
+      "service_start_ns": 54693134687614,
+      "service_end_ns": 54693152559547,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 390,
+      "scheduled_deadline_ns": 54693154408532,
+      "enqueue_time_ns": 54693154408859,
+      "service_start_ns": 54693154692947,
+      "service_end_ns": 54693173984008,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 391,
+      "scheduled_deadline_ns": 54693174408532,
+      "enqueue_time_ns": 54693174408902,
+      "service_start_ns": 54693174683412,
+      "service_end_ns": 54693192119199,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 392,
+      "scheduled_deadline_ns": 54693194408532,
+      "enqueue_time_ns": 54693194408996,
+      "service_start_ns": 54693194693955,
+      "service_end_ns": 54693211788096,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 393,
+      "scheduled_deadline_ns": 54693214408532,
+      "enqueue_time_ns": 54693214408828,
+      "service_start_ns": 54693214736950,
+      "service_end_ns": 54693235668006,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 394,
+      "scheduled_deadline_ns": 54693234408532,
+      "enqueue_time_ns": 54693234408952,
+      "service_start_ns": 54693235816968,
+      "service_end_ns": 54693252479221,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 395,
+      "scheduled_deadline_ns": 54693254408532,
+      "enqueue_time_ns": 54693254409125,
+      "service_start_ns": 54693254709213,
+      "service_end_ns": 54693272724138,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 396,
+      "scheduled_deadline_ns": 54693274408532,
+      "enqueue_time_ns": 54693274409018,
+      "service_start_ns": 54693274679380,
+      "service_end_ns": 54693291598169,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 397,
+      "scheduled_deadline_ns": 54693294408532,
+      "enqueue_time_ns": 54693294408901,
+      "service_start_ns": 54693294681698,
+      "service_end_ns": 54693310788308,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 398,
+      "scheduled_deadline_ns": 54693314408532,
+      "enqueue_time_ns": 54693314408814,
+      "service_start_ns": 54693314675209,
+      "service_end_ns": 54693331897602,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 399,
+      "scheduled_deadline_ns": 54693334408532,
+      "enqueue_time_ns": 54693334408877,
+      "service_start_ns": 54693334686824,
+      "service_end_ns": 54693351736159,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 400,
+      "scheduled_deadline_ns": 54693354408532,
+      "enqueue_time_ns": 54693354408901,
+      "service_start_ns": 54693354694371,
+      "service_end_ns": 54693371653486,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 401,
+      "scheduled_deadline_ns": 54693374408532,
+      "enqueue_time_ns": 54693374408954,
+      "service_start_ns": 54693374691048,
+      "service_end_ns": 54693392038909,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 402,
+      "scheduled_deadline_ns": 54693394408532,
+      "enqueue_time_ns": 54693394408987,
+      "service_start_ns": 54693394694918,
+      "service_end_ns": 54693412637826,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 403,
+      "scheduled_deadline_ns": 54693414408532,
+      "enqueue_time_ns": 54693414408860,
+      "service_start_ns": 54693414697116,
+      "service_end_ns": 54693430677086,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 404,
+      "scheduled_deadline_ns": 54693434408532,
+      "enqueue_time_ns": 54693434408943,
+      "service_start_ns": 54693434683223,
+      "service_end_ns": 54693452432263,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 405,
+      "scheduled_deadline_ns": 54693454408532,
+      "enqueue_time_ns": 54693454409017,
+      "service_start_ns": 54693454676683,
+      "service_end_ns": 54693470144083,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 406,
+      "scheduled_deadline_ns": 54693474408532,
+      "enqueue_time_ns": 54693474409020,
+      "service_start_ns": 54693474685714,
+      "service_end_ns": 54693490492657,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 407,
+      "scheduled_deadline_ns": 54693494408532,
+      "enqueue_time_ns": 54693494408973,
+      "service_start_ns": 54693494694954,
+      "service_end_ns": 54693511777833,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 408,
+      "scheduled_deadline_ns": 54693514408532,
+      "enqueue_time_ns": 54693514408976,
+      "service_start_ns": 54693514682814,
+      "service_end_ns": 54693531592976,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 409,
+      "scheduled_deadline_ns": 54693534408532,
+      "enqueue_time_ns": 54693534409019,
+      "service_start_ns": 54693534700190,
+      "service_end_ns": 54693551381529,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 410,
+      "scheduled_deadline_ns": 54693554408532,
+      "enqueue_time_ns": 54693554408932,
+      "service_start_ns": 54693554707207,
+      "service_end_ns": 54693573231766,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 411,
+      "scheduled_deadline_ns": 54693574408532,
+      "enqueue_time_ns": 54693574408985,
+      "service_start_ns": 54693574734041,
+      "service_end_ns": 54693592432025,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 412,
+      "scheduled_deadline_ns": 54693594408532,
+      "enqueue_time_ns": 54693594409049,
+      "service_start_ns": 54693594773128,
+      "service_end_ns": 54693611736882,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 413,
+      "scheduled_deadline_ns": 54693614408532,
+      "enqueue_time_ns": 54693614409122,
+      "service_start_ns": 54693614716584,
+      "service_end_ns": 54693634443701,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 414,
+      "scheduled_deadline_ns": 54693634408532,
+      "enqueue_time_ns": 54693634408845,
+      "service_start_ns": 54693634753006,
+      "service_end_ns": 54693652603249,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 415,
+      "scheduled_deadline_ns": 54693654408532,
+      "enqueue_time_ns": 54693654408998,
+      "service_start_ns": 54693654689880,
+      "service_end_ns": 54693672547025,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 416,
+      "scheduled_deadline_ns": 54693674408532,
+      "enqueue_time_ns": 54693674408911,
+      "service_start_ns": 54693674678201,
+      "service_end_ns": 54693693462943,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 417,
+      "scheduled_deadline_ns": 54693694408532,
+      "enqueue_time_ns": 54693694409024,
+      "service_start_ns": 54693694681460,
+      "service_end_ns": 54693713437748,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 418,
+      "scheduled_deadline_ns": 54693714408532,
+      "enqueue_time_ns": 54693714408947,
+      "service_start_ns": 54693714680381,
+      "service_end_ns": 54693732376802,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 419,
+      "scheduled_deadline_ns": 54693734408532,
+      "enqueue_time_ns": 54693734409011,
+      "service_start_ns": 54693734774212,
+      "service_end_ns": 54693752597303,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 420,
+      "scheduled_deadline_ns": 54693754408532,
+      "enqueue_time_ns": 54693754409074,
+      "service_start_ns": 54693754746984,
+      "service_end_ns": 54693771743890,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 421,
+      "scheduled_deadline_ns": 54693774408532,
+      "enqueue_time_ns": 54693774408897,
+      "service_start_ns": 54693774728442,
+      "service_end_ns": 54693790965279,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 422,
+      "scheduled_deadline_ns": 54693794408532,
+      "enqueue_time_ns": 54693794409010,
+      "service_start_ns": 54693794726581,
+      "service_end_ns": 54693811042849,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 423,
+      "scheduled_deadline_ns": 54693814408532,
+      "enqueue_time_ns": 54693814408963,
+      "service_start_ns": 54693814684675,
+      "service_end_ns": 54693831580530,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 424,
+      "scheduled_deadline_ns": 54693834408532,
+      "enqueue_time_ns": 54693834408936,
+      "service_start_ns": 54693834688005,
+      "service_end_ns": 54693851154356,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 425,
+      "scheduled_deadline_ns": 54693854408532,
+      "enqueue_time_ns": 54693854409010,
+      "service_start_ns": 54693854697295,
+      "service_end_ns": 54693871022750,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 426,
+      "scheduled_deadline_ns": 54693874408532,
+      "enqueue_time_ns": 54693874408832,
+      "service_start_ns": 54693874690095,
+      "service_end_ns": 54693892737781,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 427,
+      "scheduled_deadline_ns": 54693894408532,
+      "enqueue_time_ns": 54693894408936,
+      "service_start_ns": 54693894688575,
+      "service_end_ns": 54693911660544,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 428,
+      "scheduled_deadline_ns": 54693914408532,
+      "enqueue_time_ns": 54693914408959,
+      "service_start_ns": 54693914714558,
+      "service_end_ns": 54693931490275,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 429,
+      "scheduled_deadline_ns": 54693934408532,
+      "enqueue_time_ns": 54693934408922,
+      "service_start_ns": 54693934675166,
+      "service_end_ns": 54693953834447,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 430,
+      "scheduled_deadline_ns": 54693954408532,
+      "enqueue_time_ns": 54693954408895,
+      "service_start_ns": 54693954685389,
+      "service_end_ns": 54693971781964,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 431,
+      "scheduled_deadline_ns": 54693974408532,
+      "enqueue_time_ns": 54693974409018,
+      "service_start_ns": 54693974688227,
+      "service_end_ns": 54693991336634,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 432,
+      "scheduled_deadline_ns": 54693994408532,
+      "enqueue_time_ns": 54693994409022,
+      "service_start_ns": 54693994686216,
+      "service_end_ns": 54694011462214,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 433,
+      "scheduled_deadline_ns": 54694014408532,
+      "enqueue_time_ns": 54694014409055,
+      "service_start_ns": 54694014682422,
+      "service_end_ns": 54694032077753,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 434,
+      "scheduled_deadline_ns": 54694034408532,
+      "enqueue_time_ns": 54694034408918,
+      "service_start_ns": 54694034686503,
+      "service_end_ns": 54694051851859,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 435,
+      "scheduled_deadline_ns": 54694054408532,
+      "enqueue_time_ns": 54694054408961,
+      "service_start_ns": 54694054714760,
+      "service_end_ns": 54694072555214,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 436,
+      "scheduled_deadline_ns": 54694074408532,
+      "enqueue_time_ns": 54694074408994,
+      "service_start_ns": 54694074714252,
+      "service_end_ns": 54694091093749,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 437,
+      "scheduled_deadline_ns": 54694094408532,
+      "enqueue_time_ns": 54694094408897,
+      "service_start_ns": 54694094704567,
+      "service_end_ns": 54694111063565,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 438,
+      "scheduled_deadline_ns": 54694114408532,
+      "enqueue_time_ns": 54694114408950,
+      "service_start_ns": 54694114690854,
+      "service_end_ns": 54694131503061,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 439,
+      "scheduled_deadline_ns": 54694134408532,
+      "enqueue_time_ns": 54694134408893,
+      "service_start_ns": 54694134667032,
+      "service_end_ns": 54694150455981,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 440,
+      "scheduled_deadline_ns": 54694154408532,
+      "enqueue_time_ns": 54694154408947,
+      "service_start_ns": 54694154673648,
+      "service_end_ns": 54694170504676,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 441,
+      "scheduled_deadline_ns": 54694174408532,
+      "enqueue_time_ns": 54694174409030,
+      "service_start_ns": 54694174678661,
+      "service_end_ns": 54694193797635,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 442,
+      "scheduled_deadline_ns": 54694194408532,
+      "enqueue_time_ns": 54694194409053,
+      "service_start_ns": 54694194690406,
+      "service_end_ns": 54694210699962,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 443,
+      "scheduled_deadline_ns": 54694214408532,
+      "enqueue_time_ns": 54694214409126,
+      "service_start_ns": 54694214732178,
+      "service_end_ns": 54694231572247,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 444,
+      "scheduled_deadline_ns": 54694234408532,
+      "enqueue_time_ns": 54694234408939,
+      "service_start_ns": 54694234720339,
+      "service_end_ns": 54694252829431,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 445,
+      "scheduled_deadline_ns": 54694254408532,
+      "enqueue_time_ns": 54694254408982,
+      "service_start_ns": 54694254715202,
+      "service_end_ns": 54694271376573,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 446,
+      "scheduled_deadline_ns": 54694274408532,
+      "enqueue_time_ns": 54694274408905,
+      "service_start_ns": 54694274684487,
+      "service_end_ns": 54694290834239,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 447,
+      "scheduled_deadline_ns": 54694294408532,
+      "enqueue_time_ns": 54694294408919,
+      "service_start_ns": 54694294685973,
+      "service_end_ns": 54694312343972,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 448,
+      "scheduled_deadline_ns": 54694314408532,
+      "enqueue_time_ns": 54694314408972,
+      "service_start_ns": 54694314685425,
+      "service_end_ns": 54694331065914,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 449,
+      "scheduled_deadline_ns": 54694334408532,
+      "enqueue_time_ns": 54694334408915,
+      "service_start_ns": 54694334693835,
+      "service_end_ns": 54694351518945,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 450,
+      "scheduled_deadline_ns": 54694354408532,
+      "enqueue_time_ns": 54694354408828,
+      "service_start_ns": 54694354700340,
+      "service_end_ns": 54694373156870,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 451,
+      "scheduled_deadline_ns": 54694374408532,
+      "enqueue_time_ns": 54694374408871,
+      "service_start_ns": 54694374677640,
+      "service_end_ns": 54694391540252,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 452,
+      "scheduled_deadline_ns": 54694394408532,
+      "enqueue_time_ns": 54694394408974,
+      "service_start_ns": 54694394697511,
+      "service_end_ns": 54694411844141,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 453,
+      "scheduled_deadline_ns": 54694414408532,
+      "enqueue_time_ns": 54694414409018,
+      "service_start_ns": 54694414728473,
+      "service_end_ns": 54694433221031,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 454,
+      "scheduled_deadline_ns": 54694434408532,
+      "enqueue_time_ns": 54694434408991,
+      "service_start_ns": 54694434686015,
+      "service_end_ns": 54694451155543,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 455,
+      "scheduled_deadline_ns": 54694454408532,
+      "enqueue_time_ns": 54694454408924,
+      "service_start_ns": 54694454683374,
+      "service_end_ns": 54694470661831,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 456,
+      "scheduled_deadline_ns": 54694474408532,
+      "enqueue_time_ns": 54694474408967,
+      "service_start_ns": 54694474672486,
+      "service_end_ns": 54694492885565,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 457,
+      "scheduled_deadline_ns": 54694494408532,
+      "enqueue_time_ns": 54694494408920,
+      "service_start_ns": 54694494678951,
+      "service_end_ns": 54694512653679,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 458,
+      "scheduled_deadline_ns": 54694514408532,
+      "enqueue_time_ns": 54694514408913,
+      "service_start_ns": 54694514673945,
+      "service_end_ns": 54694532218268,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 459,
+      "scheduled_deadline_ns": 54694534408532,
+      "enqueue_time_ns": 54694534409006,
+      "service_start_ns": 54694534685079,
+      "service_end_ns": 54694551867457,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 460,
+      "scheduled_deadline_ns": 54694554408532,
+      "enqueue_time_ns": 54694554408909,
+      "service_start_ns": 54694554677057,
+      "service_end_ns": 54694571479175,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 461,
+      "scheduled_deadline_ns": 54694574408532,
+      "enqueue_time_ns": 54694574408953,
+      "service_start_ns": 54694574703971,
+      "service_end_ns": 54694591554631,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 462,
+      "scheduled_deadline_ns": 54694594408532,
+      "enqueue_time_ns": 54694594408816,
+      "service_start_ns": 54694594702111,
+      "service_end_ns": 54694612820050,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 463,
+      "scheduled_deadline_ns": 54694614408532,
+      "enqueue_time_ns": 54694614408939,
+      "service_start_ns": 54694614663521,
+      "service_end_ns": 54694632120569,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 464,
+      "scheduled_deadline_ns": 54694634408532,
+      "enqueue_time_ns": 54694634408812,
+      "service_start_ns": 54694634678232,
+      "service_end_ns": 54694652424948,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 465,
+      "scheduled_deadline_ns": 54694654408532,
+      "enqueue_time_ns": 54694654409236,
+      "service_start_ns": 54694654682483,
+      "service_end_ns": 54694673040547,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 466,
+      "scheduled_deadline_ns": 54694674408532,
+      "enqueue_time_ns": 54694674408938,
+      "service_start_ns": 54694674675794,
+      "service_end_ns": 54694691691225,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 467,
+      "scheduled_deadline_ns": 54694694408532,
+      "enqueue_time_ns": 54694694408942,
+      "service_start_ns": 54694694696877,
+      "service_end_ns": 54694712141230,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 468,
+      "scheduled_deadline_ns": 54694714408532,
+      "enqueue_time_ns": 54694714408905,
+      "service_start_ns": 54694714737878,
+      "service_end_ns": 54694733556103,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 469,
+      "scheduled_deadline_ns": 54694734408532,
+      "enqueue_time_ns": 54694734409008,
+      "service_start_ns": 54694734731038,
+      "service_end_ns": 54694752324975,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 470,
+      "scheduled_deadline_ns": 54694754408532,
+      "enqueue_time_ns": 54694754409161,
+      "service_start_ns": 54694754702407,
+      "service_end_ns": 54694772025671,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 471,
+      "scheduled_deadline_ns": 54694774408532,
+      "enqueue_time_ns": 54694774408934,
+      "service_start_ns": 54694774679957,
+      "service_end_ns": 54694792847250,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 472,
+      "scheduled_deadline_ns": 54694794408532,
+      "enqueue_time_ns": 54694794408827,
+      "service_start_ns": 54694794702072,
+      "service_end_ns": 54694812432528,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 473,
+      "scheduled_deadline_ns": 54694814408532,
+      "enqueue_time_ns": 54694814408900,
+      "service_start_ns": 54694814681907,
+      "service_end_ns": 54694831660269,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 474,
+      "scheduled_deadline_ns": 54694834408532,
+      "enqueue_time_ns": 54694834408934,
+      "service_start_ns": 54694834703051,
+      "service_end_ns": 54694852782116,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 475,
+      "scheduled_deadline_ns": 54694854408532,
+      "enqueue_time_ns": 54694854408957,
+      "service_start_ns": 54694854677215,
+      "service_end_ns": 54694872820642,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 476,
+      "scheduled_deadline_ns": 54694874408532,
+      "enqueue_time_ns": 54694874408890,
+      "service_start_ns": 54694874688389,
+      "service_end_ns": 54694892425006,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 477,
+      "scheduled_deadline_ns": 54694894408532,
+      "enqueue_time_ns": 54694894408913,
+      "service_start_ns": 54694894695586,
+      "service_end_ns": 54694913431836,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 478,
+      "scheduled_deadline_ns": 54694914408532,
+      "enqueue_time_ns": 54694914408936,
+      "service_start_ns": 54694914698154,
+      "service_end_ns": 54694931288831,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 479,
+      "scheduled_deadline_ns": 54694934408532,
+      "enqueue_time_ns": 54694934408949,
+      "service_start_ns": 54694934716131,
+      "service_end_ns": 54694951593431,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 480,
+      "scheduled_deadline_ns": 54694954408532,
+      "enqueue_time_ns": 54694954408922,
+      "service_start_ns": 54694954717036,
+      "service_end_ns": 54694972440157,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 481,
+      "scheduled_deadline_ns": 54694974408532,
+      "enqueue_time_ns": 54694974408896,
+      "service_start_ns": 54694974703624,
+      "service_end_ns": 54694990904472,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 482,
+      "scheduled_deadline_ns": 54694994408532,
+      "enqueue_time_ns": 54694994408999,
+      "service_start_ns": 54694994717914,
+      "service_end_ns": 54695011346042,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 483,
+      "scheduled_deadline_ns": 54695014408532,
+      "enqueue_time_ns": 54695014408952,
+      "service_start_ns": 54695014724700,
+      "service_end_ns": 54695033859835,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 484,
+      "scheduled_deadline_ns": 54695034408532,
+      "enqueue_time_ns": 54695034409005,
+      "service_start_ns": 54695034681531,
+      "service_end_ns": 54695051529906,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 485,
+      "scheduled_deadline_ns": 54695054408532,
+      "enqueue_time_ns": 54695054408958,
+      "service_start_ns": 54695054718484,
+      "service_end_ns": 54695072492983,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 486,
+      "scheduled_deadline_ns": 54695074408532,
+      "enqueue_time_ns": 54695074409011,
+      "service_start_ns": 54695074706244,
+      "service_end_ns": 54695093411065,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 487,
+      "scheduled_deadline_ns": 54695094408532,
+      "enqueue_time_ns": 54695094408894,
+      "service_start_ns": 54695094714894,
+      "service_end_ns": 54695111476855,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 488,
+      "scheduled_deadline_ns": 54695114408532,
+      "enqueue_time_ns": 54695114408928,
+      "service_start_ns": 54695114676835,
+      "service_end_ns": 54695131762459,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 489,
+      "scheduled_deadline_ns": 54695134408532,
+      "enqueue_time_ns": 54695134409041,
+      "service_start_ns": 54695134676467,
+      "service_end_ns": 54695152437270,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 490,
+      "scheduled_deadline_ns": 54695154408532,
+      "enqueue_time_ns": 54695154408894,
+      "service_start_ns": 54695154661913,
+      "service_end_ns": 54695172325291,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 491,
+      "scheduled_deadline_ns": 54695174408532,
+      "enqueue_time_ns": 54695174408877,
+      "service_start_ns": 54695174693636,
+      "service_end_ns": 54695191247233,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 492,
+      "scheduled_deadline_ns": 54695194408532,
+      "enqueue_time_ns": 54695194408930,
+      "service_start_ns": 54695194685694,
+      "service_end_ns": 54695213341211,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 493,
+      "scheduled_deadline_ns": 54695214408532,
+      "enqueue_time_ns": 54695214408923,
+      "service_start_ns": 54695214677151,
+      "service_end_ns": 54695231508644,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 494,
+      "scheduled_deadline_ns": 54695234408532,
+      "enqueue_time_ns": 54695234408977,
+      "service_start_ns": 54695234698284,
+      "service_end_ns": 54695252144482,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 495,
+      "scheduled_deadline_ns": 54695254408532,
+      "enqueue_time_ns": 54695254408990,
+      "service_start_ns": 54695254737973,
+      "service_end_ns": 54695272037111,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 496,
+      "scheduled_deadline_ns": 54695274408532,
+      "enqueue_time_ns": 54695274408893,
+      "service_start_ns": 54695274684715,
+      "service_end_ns": 54695291933438,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 497,
+      "scheduled_deadline_ns": 54695294408532,
+      "enqueue_time_ns": 54695294408856,
+      "service_start_ns": 54695294695378,
+      "service_end_ns": 54695312150202,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 498,
+      "scheduled_deadline_ns": 54695314408532,
+      "enqueue_time_ns": 54695314408979,
+      "service_start_ns": 54695314690011,
+      "service_end_ns": 54695332749730,
+      "completed_phase": "MEASUREMENT"
+    },
+    {
+      "attempt_id": 499,
+      "scheduled_deadline_ns": 54695334408532,
+      "enqueue_time_ns": 54695334408942,
+      "service_start_ns": 54695334824319,
+      "service_end_ns": 54695351791429,
+      "completed_phase": "MEASUREMENT"
+    }
+  ],
+  "resource_samples": [
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685355399309,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 0.0,
+      "rss_mb": 661.95703125
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685431915234,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 91.48187556547802,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685494436468,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 111.96142257045373,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685571212395,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 91.17381704395125,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685631654752,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.72389673104567,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685693108224,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.63522442099622,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685751587334,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.50073419754585,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685812104162,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.14596000722143,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685872405582,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.91685578347251,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685932172901,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.65813884835805,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54685991388946,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 118.21062350507911,
+      "rss_mb": 661.9609375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686051463978,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.229600118194,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686111187664,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.71823208810137,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686170972206,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.63459770701999,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686231400035,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.74293490259815,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686282424078,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.99263652225962,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686351622095,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 86.70749780634165,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686411050262,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.1354725148405,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686470957906,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.46177405403301,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686531510893,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.0862808106478,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686591896132,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.80213143799244,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686652400487,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.63868084858787,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686713024418,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.97048918019085,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686771017737,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 86.21714003496896,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686832524961,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.29143607848556,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686892527515,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.3294529560084,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54686951013518,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.49096572876587,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687010985054,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.04617464229162,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687074519436,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 94.43791974106442,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687131186825,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 88.23398254346671,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687191458228,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.95779170834595,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687251172296,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.73312130769345,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687311916565,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.7740998351791,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687371336106,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.14801231082303,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687430610601,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.3521427329253,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687490387749,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.64515410169732,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687552099520,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.02113594978422,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687611336925,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.40624218421817,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687671104354,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.6579274813167,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687726210466,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 90.73436621943858,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687791924526,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 106.52169975823047,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687852209776,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.93876597931634,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687913142482,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.05771066897282,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54687971027386,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 86.37872468168781,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688030939660,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.45561946005886,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688091250658,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.90392142251194,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688150714542,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.08390126511857,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688212293161,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.43689170772606,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688270838777,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.40267429492542,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688330848915,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.31935095902645,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688386125550,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 108.54547008142326,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688443587534,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 87.01380859993233,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688510972578,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 74.20089384165726,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688571724862,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.30053568674462,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688632080555,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.41073787395445,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688690950194,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.9336128298828,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688752101885,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.76453090573634,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688812592894,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.65667821808916,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688871506526,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.84382819536066,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688931094676,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.90907545010914,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54688991600353,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.16383730407756,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689051181329,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.91999705765848,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689112320436,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.78048948713044,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689171840907,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.80512718965448,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689231458793,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.8683786429489,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689291694419,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.00748055340608,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689351590271,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.47813729208039,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689412620592,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.9264902700228,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689470911114,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.7770750312852,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689531790719,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.55473585722521,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689592637041,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.17344961155679,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689651670591,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.63857131805047,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689710917023,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.39223932970707,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689771534241,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.48484200333596,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689831446535,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.14642408285906,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689891073688,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.85504870835993,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54689951186011,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.17773136270365,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690002371699,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.68326934919833,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690070823743,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 73.0438474136873,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690131762511,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.04973766169675,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690192082496,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.46928989648616,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690251422386,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.26046527232762,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690312670308,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.63558261571757,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690371147153,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 102.60450243250315,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690431017798,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.51370344721444,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690492152356,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.78672188479416,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690551954240,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.6096576739364,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690612349057,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.34561376130422,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690672320112,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.37405599484008,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690731583116,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.24360387115313,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690791686471,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.82765421929926,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690851166205,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.06241506624481,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690911566242,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.78168034615199,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54690970848593,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.34123641888152,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691031936813,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.84912361099283,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691094207472,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 96.35325415677914,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691150984058,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 88.0648756324247,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691202167863,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.68730386919263,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691271112600,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 72.52192439607016,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691331939656,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.20023596269363,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691391166161,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.30604769001187,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691452316589,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.76573697725658,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691511802675,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.86281752639283,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691571897945,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.20179268586818,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691632530973,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.95565827304324,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691692749917,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.03048792817654,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691751083551,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.7144772248079,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691811079703,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.0062620608596,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691871910025,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.19541723243508,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691930686758,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.06807990049892,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54691990704682,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.30851712198739,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692051844920,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.13337080226228,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692113325584,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.32744477517193,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692171504985,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.9409936345285,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692229017484,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 86.93809388281467,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692293321965,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 93.30491804826764,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692351773492,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.54115481253845,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692411806284,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.28778602205676,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692470369042,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.3793410900387,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692531604060,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.9824771142436,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692593723613,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 80.49005824962875,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692673417125,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 87.83629993655214,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692731836522,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 119.82360732985774,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692790642300,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.02575974111932,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692850962626,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.89136349201372,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692911810390,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.17161027688648,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54692971439468,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.62250785821689,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693031893898,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.70660883543057,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693091266289,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.21418422886471,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693151514789,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.5881879002993,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693210921324,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.1652989030893,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693271650945,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.79930683745623,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693330925190,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.35323992985646,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693390723538,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.61433742485956,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693451600468,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.13214928545347,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693510872770,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.35753219005746,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693572318236,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.64706857086914,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693633641141,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.53552261610476,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693712554435,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.37733143708212,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693770930860,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 85.65129432207965,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693830688531,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.67077617709099,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693891668216,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 81.99493815667613,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54693953130925,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.62003970287107,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694010636551,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 86.94789348721626,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694071726534,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.21651415022248,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694130678840,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.814153103553,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694181839461,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 97.73130268525036,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694251983920,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 71.28103902592791,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694311538306,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.95733925288232,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694372374719,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.18757958162715,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694432177395,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.60794921643306,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694492070652,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.17805312560066,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694551013259,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.82843880568632,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694611945624,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.05857525723819,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694672209664,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 99.5612666802171,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694732589012,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.80963416894893,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694791831066,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 84.40048889463537,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694851810767,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 100.0328074214772,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694911894294,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.21780344203593,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54694971600297,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.74381340914259,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695032773308,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 98.08229336373493,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695092522943,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 83.6822814771831,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695151519673,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.69982614007073,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695212048063,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.60694568082248,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695271229191,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 101.38368623531083,
+      "rss_mb": 661.96484375
+    },
+    {
+      "condition_id": "cond_011_Ecobee_Thermostat_rep1_L3_rate50",
+      "timestamp_ns": 54695332011352,
+      "phase": "MEASUREMENT",
+      "cpu_percent": 82.25983969101682,
+      "rss_mb": 661.96484375
+    }
+  ]
+}

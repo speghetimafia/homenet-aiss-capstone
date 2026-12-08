@@ -1,0 +1,56 @@
+% =========================================================================
+% Block F01: Results — RQ1 Anomaly Detection Trade-offs (Pass M1 Draft)
+% Source Evidence: research/gates/rq1-gate-closure.json
+% Experiment: HN-AISS-R1-20260816-001 / attempt_002
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\subsection{Anomaly Detection Performance and Trade-offs (RQ1)}\label{subsec:rq1_detection}
+
+To address Research Question 1 (RQ1), we empirically evaluate the detection effectiveness of the retained lightweight anomaly-detector families---standalone Isolation Forest (IF), standalone deep Autoencoder (AE), and their logical combinations ($\text{OR} = \text{IF} \lor \text{AE}$ and $\text{AND} = \text{IF} \land \text{AE}$)---on the 9-device N-BaIoT benchmark test set comprising 6,617,867 evaluated traffic records. Table~\ref{tab:rq1_detection} summarizes the macro-averaged performance metrics across all governed devices at the primary operating threshold ($q = 0.01$) and the secondary sensitivity threshold ($q = 0.05$).
+
+\begin{table}[htbp]
+\caption{Macro-averaged anomaly detection performance on the N-BaIoT final test set across 9 commercial IoT devices at primary ($q=0.01$) and secondary ($q=0.05$) benign-validation quantile thresholds (Mean $\pm$ Sample SD across 5 autoencoder training seeds where applicable). Pareto classification reflects the joint detection--resource multi-objective frontier evaluated in Section~\ref{subsec:rq1_resources}.}\label{tab:rq1_detection}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{\extracolsep{\fill}}}
+\toprule
+Threshold & Detector / Ensemble & Macro-F1 & Macro-TPR & Macro-FPR & Pareto Status \\
+\midrule
+\multirow{4}{*}{$q=0.01$ (Primary)}
+ & Autoencoder (AE) & $\mathbf{0.816423 \pm 0.010233}$ & $0.7207$ & $0.0097$ & Non-dominated (Best F1) \\
+ & Logical OR ($\text{IF} \lor \text{AE}$) & $0.816374 \pm 0.010233$ & $0.7207$ & $0.0162$ & Dominated by AE \\
+ & Isolation Forest (IF) & $0.283235$ & $0.2028$ & $0.0088$ & Non-dominated \\
+ & Logical AND ($\text{IF} \land \text{AE}$) & $0.283247$ & $0.2028$ & $\mathbf{0.0023}$ & Non-dominated (Lowest FPR) \\
+\midrule
+\multirow{4}{*}{$q=0.05$ (Secondary)}
+ & Logical OR ($\text{IF} \lor \text{AE}$) & $\mathbf{0.931417 \pm 0.010655}$ & $\mathbf{0.8990}$ & $0.0841$ & Secondary Operating Point \\
+ & Autoencoder (AE) & $0.928534 \pm 0.006637$ & $0.8877$ & $0.0487$ & Secondary Operating Point \\
+ & Isolation Forest (IF) & $0.731297$ & $0.6015$ & $0.0465$ & Secondary Operating Point \\
+ & Logical AND ($\text{IF} \land \text{AE}$) & $0.728392 \pm 0.006860$ & $0.5902$ & $\mathbf{0.0111}$ & Secondary Operating Point \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Primary Operating Point Evaluation ($q=0.01$)}
+
+At the primary operating threshold ($q = 0.01$), standalone Autoencoder demonstrated the strongest observed balance between detection recall and false alarm suppression, achieving a Macro-F1 score of $0.816423 \pm 0.010233$ with a Macro-TPR of $0.7207$ and a Macro-FPR of $0.0097$.
+
+In contrast, the logical OR ensemble ($\text{IF} \lor \text{AE}$) achieved an identical Macro-TPR of $0.7207$ and a Macro-F1 score of $0.816374 \pm 0.010233$, while increasing the benign false positive rate by 67.0\% relative to standalone AE (Macro-FPR rising from $0.0097$ to $0.0162$). Standalone AE dominates the OR ensemble on both F1 and FPR. Furthermore, in the joint detection--resource Pareto analysis (detailed in Section~\ref{subsec:rq1_resources}), AE strictly dominates OR across detection, latency, and throughput dimensions.
+
+Standalone Isolation Forest achieved a Macro-F1 score of $0.283235$ with a Macro-TPR of $0.2028$ and a Macro-FPR of $0.0088$. The logical AND ensemble ($\text{IF} \land \text{AE}$) achieved a Macro-F1 score of $0.283247$ with identical Macro-TPR of $0.2028$ and a lower Macro-FPR of $0.0023$. In the combined detection--resource multi-objective analysis, IF, AND, and AE occupy distinct non-dominated positions on the empirical Pareto frontier, though IF and AND operate under substantial recall attenuation at this threshold.
+
+\subsubsection{Resolution of Governing Hypothesis H1}
+
+Governed hypothesis $H_1$ posited that a logical ensemble combination of detector families would improve detection performance over individual detector families at the primary operating threshold. Based on the empirical evidence, $H_1$ is \textbf{NOT\_SUPPORTED}. The logical OR combination failed to improve Macro-F1 over standalone Autoencoder (observed difference of $-0.000049$) and resulted in higher benign false positive rates, while the logical AND combination did not improve recall over standalone Isolation Forest. Under the governed primary operating-point evaluation, these results do not support an advantage for simple logical threshold fusion over the best-performing standalone detector.
+
+\subsubsection{Continuous Score Ranking versus Thresholded Discrimination}
+
+The low thresholded recall of Isolation Forest at $q = 0.01$ ($\text{TPR} = 0.2028$) stands in sharp contrast to its continuous score ranking. Evaluated over continuous anomaly scores across all 9 devices, Isolation Forest anomaly scores exhibited strong ranking discrimination, with a mean ROC-AUC of $0.9523$ (device-level range: $0.8911$ to $0.9943$) and a PR-AUC exceeding $0.994$ for every governed device. This indicates that while the continuous score distribution effectively ranks anomalous flows above benign flows in aggregate, the conservative benign-validation quantile threshold ($q=0.01$) intercepts the score distribution at a point that excludes a substantial portion of true attacks.
+
+\subsubsection{Secondary Operating Point Sensitivity ($q=0.05$)}
+
+Relaxing the benign-validation quantile threshold to $q = 0.05$ shifts the operational trade-off across all models. At this secondary operating point, the logical OR ensemble achieved the highest Macro-F1 score ($0.931417 \pm 0.010655$) and highest Macro-TPR ($0.8990$), marginally exceeding standalone AE ($\text{Macro-F1} = 0.928534 \pm 0.006637$, $\text{Macro-TPR} = 0.8877$). However, this marginal gain of $+0.0113$ in TPR incurred a $72.7\%$ increase in false alarms, with OR exhibiting a Macro-FPR of $0.0841$ compared to $0.0487$ for standalone AE. Standalone IF reached $\text{Macro-F1} = 0.731297$ ($\text{TPR} = 0.6015, \text{FPR} = 0.0465$).
+
+\subsubsection{Device-Level Detection Heterogeneity}
+
+Substantial detection heterogeneity was observed across the 9 evaluated commercial IoT devices under standalone Autoencoder at $q=0.01$. For the Danmini Doorbell, AE achieved an F1 score of $1.0000$, TPR of $1.0000$, and FPR of $0.0061$. For some devices, lower detection recall was observed: Ennio Doorbell exhibited an F1 score of $0.5197$ ($\text{TPR} = 0.3512$), and Samsung SNH-1011-N Webcam exhibited an F1 score of $0.5241$ ($\text{TPR} = 0.3552$). These device-level differences support retaining the governed per-device calibration strategy and caution against assuming that a common threshold would transfer uniformly across devices.

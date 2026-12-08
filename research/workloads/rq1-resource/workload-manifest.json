@@ -1,0 +1,242 @@
+{
+  "workload_id": "WORKLOAD-RQ1-BENIGN-VAL-111183-V1",
+  "generator_version": "1.0.0",
+  "dataset_id": "DS-NBAIOT-UCI-2018",
+  "governed_source_zip_sha256": "64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b",
+  "schema_header_sha256": "5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983",
+  "split_contract_sha256": "8a2015b044dc1b948ec3df3c128d5f76248539b0556dbc6de8cdab8c730015e7",
+  "freeze_manifest_sha256": "747f96f1064872c5d6fcae8bab35b2b8e05ddeebcbc1d108a256550130b2c85b",
+  "source_partition": "BENIGN_VALIDATION",
+  "total_devices": 9,
+  "total_validation_rows": 111183,
+  "final_test_rows_accessed": 0,
+  "feature_count": 115,
+  "dtype": "<f4",
+  "device_fixtures": {
+    "Danmini_Doorbell": {
+      "device": "Danmini_Doorbell",
+      "total_benign_rows": 49548,
+      "train_range": [
+        0,
+        29728
+      ],
+      "validation_range": [
+        29728,
+        39637
+      ],
+      "final_test_range": [
+        39637,
+        49548
+      ],
+      "validation_row_count": 9909,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Danmini_Doorbell.npz",
+      "raw_semantic_sha256": "64472f87446ef984a87e319976983deaeb907fa7e2ead1f67f045212e1fbaa93",
+      "raw_file_sha256": "c8f7aa5607f2545d20554d950d527bce563f72773b0b3cb80757a2e883b020b1",
+      "preprocessed_fixture_path": "workload_preprocessed_Danmini_Doorbell.npz",
+      "preprocessed_semantic_sha256": "13dd175e40f7998a6e7ad6795bbcff11e5247b99cb6127d5bd88de42045124ea",
+      "preprocessed_file_sha256": "ea4c5cab9e666e2cb2e5ba11743fe1ffd643f901b0f5dcfdd05779b39c6fcee7",
+      "frozen_preprocessor_sha256": "ec30cab8786cdce26a11810af69e11457d7bb4d879b3f0a38716c21b5e0af014"
+    },
+    "Ecobee_Thermostat": {
+      "device": "Ecobee_Thermostat",
+      "total_benign_rows": 13113,
+      "train_range": [
+        0,
+        7867
+      ],
+      "validation_range": [
+        7867,
+        10489
+      ],
+      "final_test_range": [
+        10489,
+        13113
+      ],
+      "validation_row_count": 2622,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Ecobee_Thermostat.npz",
+      "raw_semantic_sha256": "6934a15e33296e9c97e7892d5362e14bc33d2d8cbbba375a09870c2022c04384",
+      "raw_file_sha256": "7e4dbbedd185ea689ef9a02753f9c3862c73d906936ef120596c7e667454da24",
+      "preprocessed_fixture_path": "workload_preprocessed_Ecobee_Thermostat.npz",
+      "preprocessed_semantic_sha256": "5fa70321b58ea0852cfccccd351a16e7c7d2486ce2c425bbf9f44a611b3ba22d",
+      "preprocessed_file_sha256": "07dc34be511c699aefa9ab602a8f49128008fe10d58941da058efc731a9a7308",
+      "frozen_preprocessor_sha256": "72171b799b5bfcc1106ffb522ef56f1d2f3b2abec8d3b42284219bf6c256185c"
+    },
+    "Ennio_Doorbell": {
+      "device": "Ennio_Doorbell",
+      "total_benign_rows": 39100,
+      "train_range": [
+        0,
+        23460
+      ],
+      "validation_range": [
+        23460,
+        31280
+      ],
+      "final_test_range": [
+        31280,
+        39100
+      ],
+      "validation_row_count": 7820,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Ennio_Doorbell.npz",
+      "raw_semantic_sha256": "d90b4208cdb089a3a5f4bb0649e36688311078245b59b4e15bb5db7117e4d890",
+      "raw_file_sha256": "62511d4e3ce062c7c0390b8ef97f4c1d6cc73f08fc9b1e5a7ce9cf104678e35c",
+      "preprocessed_fixture_path": "workload_preprocessed_Ennio_Doorbell.npz",
+      "preprocessed_semantic_sha256": "8a67ad75fa74088a834b571336af140d4b4e72fd9ebd43debcdb5c1eb550b16f",
+      "preprocessed_file_sha256": "006b1f2a1061845a5bdfa5f5c770976d12f34dc22954275d1e98926f061d2ff4",
+      "frozen_preprocessor_sha256": "b40b28690a5fc92c5827a2c504490f13b883c2fb72ad173bd338e8c7485a7fc8"
+    },
+    "Philips_B120N10_Baby_Monitor": {
+      "device": "Philips_B120N10_Baby_Monitor",
+      "total_benign_rows": 175240,
+      "train_range": [
+        0,
+        105144
+      ],
+      "validation_range": [
+        105144,
+        140192
+      ],
+      "final_test_range": [
+        140192,
+        175240
+      ],
+      "validation_row_count": 35048,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Philips_B120N10_Baby_Monitor.npz",
+      "raw_semantic_sha256": "ff757371a1834604b7ad23cdce2444da56d257641229eadff549ba0a5a567b28",
+      "raw_file_sha256": "bf952ab584b99689119d8eecb6d05c1e6f6bd09b29941c189d2db180de51dbe1",
+      "preprocessed_fixture_path": "workload_preprocessed_Philips_B120N10_Baby_Monitor.npz",
+      "preprocessed_semantic_sha256": "c52aa2ad188af5611057f44da8610514f39f803e8a78c7d6088daa104a33b5e1",
+      "preprocessed_file_sha256": "7f0f2078efbcc59baffdfa641fe14bf34959c6b5f9b0b70dcf30b327e47ed199",
+      "frozen_preprocessor_sha256": "2e3eb17a0049f8bdaa959136893b9687cb09b665eebac7c52591ccad2f3e199e"
+    },
+    "Provision_PT_737E_Security_Camera": {
+      "device": "Provision_PT_737E_Security_Camera",
+      "total_benign_rows": 62154,
+      "train_range": [
+        0,
+        37292
+      ],
+      "validation_range": [
+        37292,
+        49722
+      ],
+      "final_test_range": [
+        49722,
+        62154
+      ],
+      "validation_row_count": 12430,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Provision_PT_737E_Security_Camera.npz",
+      "raw_semantic_sha256": "2365139066c31b4a9d9abd73557b00f0f40f71863e5ef54d71700e535f93c331",
+      "raw_file_sha256": "b29f2c651bcdab10deb5d16d8cc4da919690b16642e3d0f1051a16d25e9b499d",
+      "preprocessed_fixture_path": "workload_preprocessed_Provision_PT_737E_Security_Camera.npz",
+      "preprocessed_semantic_sha256": "e6e5d8a5be9d742f9e9a26bebec251ce1ed13029161144a53a16abf36bef17a9",
+      "preprocessed_file_sha256": "9e99ba93ce423307525e9e4b32cc84a8aeafd42df3b8c8d8c2310c374d5558ca",
+      "frozen_preprocessor_sha256": "0c4ed3d169f23b977a03b56ad8f99bcc0ce779603a05ca816705d1e619fba895"
+    },
+    "Provision_PT_838_Security_Camera": {
+      "device": "Provision_PT_838_Security_Camera",
+      "total_benign_rows": 98514,
+      "train_range": [
+        0,
+        59108
+      ],
+      "validation_range": [
+        59108,
+        78810
+      ],
+      "final_test_range": [
+        78810,
+        98514
+      ],
+      "validation_row_count": 19702,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Provision_PT_838_Security_Camera.npz",
+      "raw_semantic_sha256": "0a2dcae2eb225331f02dc47324f54b60f22fe15122758717f46815abfd67c68b",
+      "raw_file_sha256": "cbcb6b243b2f954fce6c4a4b06b18a84bfc62583e2e4645d5a27c0fe4814c370",
+      "preprocessed_fixture_path": "workload_preprocessed_Provision_PT_838_Security_Camera.npz",
+      "preprocessed_semantic_sha256": "037559d14ca13541cf5f9a60f23f72749f27fdd94a27b2234e5e0965e84999fe",
+      "preprocessed_file_sha256": "35d45f52abeb0c2c2ba0cd360137a01847e22f9cd8314c2b5df869ef3fedf6ee",
+      "frozen_preprocessor_sha256": "6ebbd1095a90d55d53535e522231395bc7d7394f47dd667f0cc4b41d0a2f70f3"
+    },
+    "Samsung_SNH_1011_N_Webcam": {
+      "device": "Samsung_SNH_1011_N_Webcam",
+      "total_benign_rows": 52150,
+      "train_range": [
+        0,
+        31290
+      ],
+      "validation_range": [
+        31290,
+        41720
+      ],
+      "final_test_range": [
+        41720,
+        52150
+      ],
+      "validation_row_count": 10430,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_Samsung_SNH_1011_N_Webcam.npz",
+      "raw_semantic_sha256": "a18a2eeb0f9285d54be9b5c075e56b2a40969cbea76e1646bcfb014a2c50408c",
+      "raw_file_sha256": "d073fb5a8165bea0ec6339c18197cb2dbf0206a66ecdba51336cc39691f343f7",
+      "preprocessed_fixture_path": "workload_preprocessed_Samsung_SNH_1011_N_Webcam.npz",
+      "preprocessed_semantic_sha256": "415809cf83c64f2f6ab220dfbd515fab4684d8744d70b1f9c3a605da6f856426",
+      "preprocessed_file_sha256": "615993be3caa10fa47bdf2e1174dfffb7b769872cccfb27622fb0dc407b56557",
+      "frozen_preprocessor_sha256": "f3f25bfb7db0b543f57fda031d60335340e359339603a542bca7c5a256c99784"
+    },
+    "SimpleHome_XCS7_1002_WHT_Security_Camera": {
+      "device": "SimpleHome_XCS7_1002_WHT_Security_Camera",
+      "total_benign_rows": 46585,
+      "train_range": [
+        0,
+        27951
+      ],
+      "validation_range": [
+        27951,
+        37268
+      ],
+      "final_test_range": [
+        37268,
+        46585
+      ],
+      "validation_row_count": 9317,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_SimpleHome_XCS7_1002_WHT_Security_Camera.npz",
+      "raw_semantic_sha256": "19b446149f9606165484b2e18a8b36eb35db80c207c937d10b8c0474e3f120d9",
+      "raw_file_sha256": "0f08f603f84208f8672b09c5624754b57c9ddd5a0e1fb8d59a49d69bfbcc34f5",
+      "preprocessed_fixture_path": "workload_preprocessed_SimpleHome_XCS7_1002_WHT_Security_Camera.npz",
+      "preprocessed_semantic_sha256": "f4befb10443dff5c9d8a46b441aa065e8ab1dd64393c10921d160c2c5d35036d",
+      "preprocessed_file_sha256": "7331600367989702073b412e790a2da0992422f568eb830a265fe3c323546bb8",
+      "frozen_preprocessor_sha256": "b4112c8a6ae32a05517b384682e7523d9093755b5dc96d96bd5bb37522583374"
+    },
+    "SimpleHome_XCS7_1003_WHT_Security_Camera": {
+      "device": "SimpleHome_XCS7_1003_WHT_Security_Camera",
+      "total_benign_rows": 19528,
+      "train_range": [
+        0,
+        11716
+      ],
+      "validation_range": [
+        11716,
+        15621
+      ],
+      "final_test_range": [
+        15621,
+        19528
+      ],
+      "validation_row_count": 3905,
+      "feature_count": 115,
+      "raw_fixture_path": "workload_raw_SimpleHome_XCS7_1003_WHT_Security_Camera.npz",
+      "raw_semantic_sha256": "e25794fb35a6cb1114d96bd99937995bd5fb02a07586bbb8c0312ec4b8c22fab",
+      "raw_file_sha256": "b8121a3642cf95578fa46e432cbc09d04c959fe9a8bf194975fffcb481b9b885",
+      "preprocessed_fixture_path": "workload_preprocessed_SimpleHome_XCS7_1003_WHT_Security_Camera.npz",
+      "preprocessed_semantic_sha256": "40d7e12d94190cc7f3d2141485d9bd8338c616f44fcbb44adbcbfc1d82b8334f",
+      "preprocessed_file_sha256": "b9661a58d0ba4264760c1e608fa4d127b5922d27d57459f1799f2f536ad19e27",
+      "frozen_preprocessor_sha256": "6b42b5a78e7fd692201601512618762ae4f755689b5e688721332489063e4230"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "audit_id": "M9-REPRODUCIBILITY-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "E04",
+  "target_section": "Section 5.4: Reproducibility, Audit Trails, and Artifact Governance",
+  "draft_file": "research/manuscript-evidence/drafts/M9-reproducibility.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_gates": [
+    "research/gates/gate-register.json",
+    "research/contracts/track-a-freeze-manifest.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M9-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "Every reported empirical result is bound to an immutable seven-point provenance record: T = (Experiment ID, Git Commit SHA, Config Hash, Dataset Hash, Random Seed, Host Environment, Raw Outputs)... failed or aborted benchmark attempts... are permanently retained in the repository audit log...",
+      "evidence_source": "research/gates/gate-register.json",
+      "metric_evaluated": "Seven-point traceability protocol and non-deletion of failed attempts",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M9-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "Raw Benchmark Archive: Verified against SHA-256 hash 64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b... 115-Feature Schema: Formally locked to SHA-256 hash 5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983.",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Cryptographic dataset and schema hash verification",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M9-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "Autoencoder Training: Evaluated across five governed seeds: {42, 1337, 2026, 7, 99}.",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Pseudo-random seed specification",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M9-CLM-04",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "All research phase transitions are enforced via automated validator suites (scripts/validate-*.cjs)...",
+      "evidence_source": "research/gates/gate-register.json",
+      "metric_evaluated": "Validator test harness implementation",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_universal_hardware_invariance_claims": true,
+    "no_omitted_failed_runs": true
+  },
+  "overall_audit_summary": "Block M9 passes source-backed scientific audit. Traceability tuples, cryptographic hashes, random seed schedules, and validator infrastructures align with repository governance."
+}

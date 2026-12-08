@@ -1,0 +1,47 @@
+{
+  "schema": "HOMENET_AISS_M3_M4_ROOTLESS_EVIDENCE_V1",
+  "experiment_id": "HN-AISS-M3-M4-ROOTLESS-20261204",
+  "git_commit": "36f01ddb0bececd64f7db7801c6052e109a5fcd7",
+  "environment": "Linux x86_64, Python 3.14.10, pytest 9.1.1",
+  "tests": {
+    "m3_m4_focused": "16 passed",
+    "m3_m4_operational_regression": "43 passed",
+    "broader_m1_m2_action_subset": "68 passed",
+    "full_suite": "532 passed, 33 failed, 73 warnings (warnings enabled)"
+  },
+  "failure_classification": {
+    "count": 33,
+    "disposition": "PRESERVED_GOVERNED_FROZEN_ARTIFACT_OR_WORKLOAD_INPUTS",
+    "policy": "No regeneration, replacement, skip or threshold weakening"
+  },
+  "warning_audit": {
+    "resource_warning_regression": "REPAIRED",
+    "resource_warning_error_subset": "PASS",
+    "remaining_actionable_warnings": [
+      "joblib/NumPy array-shape deprecation (repeated across research tests)",
+      "Starlette HTTP_422_UNPROCESSABLE_ENTITY deprecation",
+      "Python multiprocessing fork-from-multithreaded-process deprecation",
+      "existing test/service subprocess and file/database cleanup ResourceWarnings"
+    ],
+    "resolved": [
+      "OperationalEventStore and SQLiteEventStore connections now commit/rollback and close",
+      "RepresentativeWorkloadGenerator benign CSV stream now closes"
+    ]
+  },
+  "implementation_sha256": {
+    "src/homenet_aiss/adaptation/__init__.py": "7ed93d4fbb6d49883eec3d355ef39f789ad1d7c428dccbadf5c2f6e8682867ab",
+    "src/homenet_aiss/adaptation/contracts.py": "a71e79fdf2facd9619d3d7c6a1f7bb70759453f33bff870bea504834a676e0cf",
+    "src/homenet_aiss/adaptation/pipeline.py": "e809a5ebd8882f8b7fcb301bd70cf241da5036fd7e158eda1bf9f9ebb3d138e4",
+    "src/homenet_aiss/operational_v1/closed_loop.py": "96ac3d3c56c97eed43c5d498b9de4c326641379466f36bf9813bd3fcc25b9535",
+    "tests/test_m3_adaptation.py": "70fe345d1fbeedda20a3b71f6c1415e22a191c16179769605261311aa0b6cdfb",
+    "tests/test_m4_closed_loop.py": "9c0da0438e904e6ca7623fa488c48519e38deee4fe11656c86ce4912782a6a1d"
+  },
+  "gates": {
+    "M3_ENGINEERING_BARRIER": "PASS",
+    "M3_RQ3_EFFECTIVENESS": "NO-GO_DEFERRED",
+    "M4_ROOTLESS_NONADAPTIVE_INTEGRATION": "PASS",
+    "M4_PRIVILEGED_CONTAINMENT": "NOT_VALIDATED",
+    "B6_B2": "NO-GO_UNCHANGED",
+    "M5_M6": "NOT_STARTED"
+  }
+}

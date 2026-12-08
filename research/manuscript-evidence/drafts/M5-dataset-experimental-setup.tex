@@ -1,0 +1,68 @@
+% =========================================================================
+% Block C01–C03: Dataset, Partitioning, and Preprocessing Contract (Pass M5)
+% Source Evidence: research/contracts/track-a-freeze-manifest.json, split-leakage-contract.json
+% Dataset: UCI N-BaIoT (DOI: 10.24432/C5RC8J)
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Dataset and Experimental Setup}\label{sec:dataset_setup}
+
+To evaluate lightweight anomaly detection and context-aware mitigation on realistic IoT network traffic, we utilize the widely studied N-BaIoT benchmark dataset (UCI Machine Learning Repository, DOI: \texttt{10.24432/C5RC8J}, archive hash SHA-256: \texttt{64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b}). The dataset encompasses network traffic captured from nine commercial IoT devices spanning four functional categories: doorbells (Danmini, Ennio), a smart thermostat (Ecobee), security cameras (Provision PT-737E, Provision PT-838, SimpleHome 1002b, SimpleHome 1003b), and baby/webcams (Philips B120N10, Samsung SNH-1011-N).
+
+\subsection{Feature Space and Behavioral Statistics}\label{subsec:feature_space}
+
+The benchmark represents traffic flows through 115 continuous statistical features extracted over five decaying time windows ($\Lambda \in \{100\text{ ms}, 500\text{ ms}, 1.5\text{ s}, 10\text{ s}, 1\text{ min}\}$). For each decay factor $\lambda = 1/\Lambda$, twenty-three stream statistics characterize packet counts, packet jitter, and bidirectional packet sizes across five aggregation scopes: outbound source host ($H$), source-destination IP pair ($H\text{-}D$), source-destination socket pair ($S\text{-}S$), socket-to-host pair ($S\text{-}D$), and socket-to-socket neighborhood jitter ($J$). All 115 features are retained in double-precision floating point (\texttt{float64}) matching verified schema hash \texttt{5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983}.
+
+\subsection{Partitioning and Leakage-Controlled Data Split}\label{subsec:partitioning}
+
+To preserve data hygiene and prevent optimistic evaluation bias, each device's benign traffic was partitioned into three contiguous subsets according to its original source recording order: a 60\% training partition ($333,556$ total records across 9 devices), a 20\% validation partition ($111,183$ records), and a 20\% benign final test partition ($111,193$ records), as detailed in Table~\ref{tab:dataset_population}. Shuffling across partitions was strictly prohibited to prevent data leakage between adjacent time slices. We designate this split protocol as \emph{source-order contiguous}; because raw benchmark CSV files omit authoritative per-record absolute timestamps, we avoid asserting temporal indexing beyond verified file-order contiguousness.
+
+All attack traffic---comprising 6,506,674 records spanning 80 attack source files across Mirai and BASHLITE attack vectors (including network scanning, SYN floods, ACK floods, UDP floods, UDPplain floods, combo floods, and junk connections)---was isolated entirely to the final evaluation test partition. Attack traffic was strictly excluded from detector training, autoencoder architecture selection, hyperparameter tuning, and decision threshold estimation.
+
+\begin{table}[htbp]
+\caption{Population breakdown of the 9-device N-BaIoT benchmark dataset across source-order contiguous benign partitions and attack evaluation strata.}\label{tab:dataset_population}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{\extracolsep{\fill}}}
+\toprule
+Device Name & Category & Benign Train (60\%) & Benign Val (20\%) & Benign Test (20\%) & Attack Strata (Files) & Attack Test Rows \\
+\midrule
+Danmini Doorbell & Doorbell & $29,917$ & $9,972$ & $9,973$ & 10 files & $978,418$ \\
+Ecobee Thermostat & Thermostat & $7,867$ & $2,623$ & $2,623$ & 10 files & $784,812$ \\
+Ennio Doorbell & Doorbell & $23,383$ & $7,794$ & $7,795$ & 8 files & $327,600$ \\
+Philips B120N10 & Baby Monitor & $105,142$ & $35,048$ & $35,047$ & 9 files & $946,881$ \\
+Provision PT-737E & Security Camera & $37,288$ & $12,429$ & $12,430$ & 9 files & $788,328$ \\
+Provision PT-838 & Security Camera & $59,109$ & $19,703$ & $19,703$ & 9 files & $788,328$ \\
+Samsung SNH-1011-N & Webcam & $31,288$ & $10,429$ & $10,430$ & 9 files & $340,317$ \\
+SimpleHome 1002b & Security Camera & $27,823$ & $9,274$ & $9,275$ & 8 files & $788,328$ \\
+SimpleHome 1003b & Security Camera & $11,739$ & $3,911$ & $3,917$ & 8 files & $763,662$ \\
+\midrule
+\textbf{Total Benchmark} & \textbf{9 Devices} & $\mathbf{333,556}$ & $\mathbf{111,183}$ & $\mathbf{111,193}$ & \textbf{80 Strata} & $\mathbf{6,506,674}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Preprocessing Protocol}\label{subsec:preprocessing}
+
+Feature preprocessing follows a strict out-of-sample transformation contract to ensure that no validation or test information leaks into the models:
+\begin{enumerate}
+    \item \textbf{Imputation:} Any infinite values are coerced to \texttt{NaN}. Feature-wise medians are computed exclusively on the per-device benign training partition. Missing or corrupted entries in validation and test partitions are imputed using these pre-computed training medians.
+    \item \textbf{Standardization:} A standard z-score normalization transformation (\texttt{StandardScaler}) is fitted strictly on the imputed benign training partition for each device. Validation and test vectors (both benign and attack) are scaled using the training-derived sample mean and sample standard deviation vectors. Robust scaling estimators (\texttt{RobustScaler}) were not employed.
+    \item \textbf{Dimensionality Preservation:} All 115 features are retained throughout preprocessing and model execution without dimensionality reduction or feature elimination.
+\end{enumerate}
+Table~\ref{tab:preprocessing_contract} summarizes the stage-by-stage data transformation and leakage boundaries.
+
+\begin{table}[htbp]
+\caption{Frozen data preprocessing contract, feature representation, and split isolation protocol.}\label{tab:preprocessing_contract}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{\extracolsep{\fill}}}
+\toprule
+Pipeline Stage & Operational Specification & Fitting Scope & Out-of-Sample Application \\
+\midrule
+Type Verification & 115 continuous features, \texttt{float64} & Fixed schema & All partitions verified \\
+Missing/Inf Coercion & Inf $\to$ NaN, median imputation & Benign train only & Benign val, benign test, attack test \\
+Feature Scaling & Standard z-score normalization (\texttt{StandardScaler}) & Benign train only & Benign val, benign test, attack test \\
+Dimensionality & Full 115 features retained & Unmodified & Zero feature elimination \\
+Split Structure & Per-device source-order contiguous (60/20/20) & Benign only & Attack traffic isolated to final test \\
+\bottomrule
+\end{tabular*}
+\end{table}

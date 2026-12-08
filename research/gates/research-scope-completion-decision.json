@@ -1,0 +1,66 @@
+{
+  "record_id": "DECISION-RESEARCH-SCOPE-COMPLETION-20260818",
+  "record_kind": "research_scope_completion_decision",
+  "schema_version": "1.0.0",
+  "decision_date": "2026-08-18",
+  "governing_audit_id": "AUDIT-RESEARCH-COMPLETION-READINESS-20260818",
+  "human_governance_decision": "RESEARCH_SCOPE_COMPLETE_WITH_DECLARED_DEFERRALS",
+  "decision_summary": {
+    "no_additional_experiment_required": true,
+    "current_frozen_scope_complete": true,
+    "not_all_possible_research_complete": true,
+    "manuscript_evidence_preparation_authorized": true
+  },
+  "accepted_research_states": {
+    "rq1": {
+      "status": "CLOSED",
+      "hypothesis": "H1_NOT_SUPPORTED",
+      "gate_record_id": "RQ1-GATE-CLOSURE-20260817",
+      "accepted_experiments": [
+        "HN-AISS-R1-20260816-001/attempt_002",
+        "HN-AISS-R1-RES-X86-20260817-001/attempt_001"
+      ]
+    },
+    "rq2": {
+      "status": "CLOSED",
+      "hypothesis": "H2_SUPPORTED",
+      "governed_scope": "SUPPORTED_UNDER_GOVERNED_CONTROLLED_OFFLINE_EVALUATION",
+      "gate_record_id": "RQ2-GATE-CLOSURE-20260818",
+      "accepted_experiment": "HN-AISS-R2-20260817-001/attempt_005",
+      "primary_contrast": "P2_MINUS_P1"
+    },
+    "arm64_portability": {
+      "status": "COMPLETE",
+      "result": "PASS_A_BIT_EXACT_ON_TESTED_FIXTURE",
+      "gate_record_id": "GATE-ARM64-PORTABILITY-CLOSURE-20260817",
+      "accepted_experiment": "HN-AISS-PORT-ARM64-20260817-001/attempt_001"
+    }
+  },
+  "declared_deferrals": {
+    "rq3_adaptation_and_deception": {
+      "status": "DEFERRED",
+      "rationale": "Formally deferred under Phase 00 agreement; no unvalidated online model adaptation without approved malicious provenance"
+    },
+    "physical_jetson_hardware_benchmarking": {
+      "status": "DEFERRED_HARDWARE_UNAVAILABLE",
+      "rationale": "Physical NVIDIA Jetson Nano hardware was unavailable during formal evaluation window; no Jetson-specific performance claims authorized"
+    },
+    "live_network_testbed_actuation": {
+      "status": "DEFERRED",
+      "rationale": "Live iptables/tc kernel actuation remains outside the accepted offline empirical evaluation scope"
+    },
+    "production_vlan_cloud_siem": {
+      "status": "DEFERRED_TO_V2",
+      "rationale": "Productization features out of scope for research paper"
+    }
+  },
+  "claim_and_scope_boundaries": {
+    "no_claim_expansion": true,
+    "no_new_rqs": true,
+    "no_new_experiments": true,
+    "no_threshold_retuning": true,
+    "no_post_hoc_statistical_tests": true,
+    "no_general_superiority_claim": true,
+    "no_attack_noninferiority_claim": true
+  }
+}

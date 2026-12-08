@@ -1,0 +1,166 @@
+{
+  "audit_id": "AUDIT-RESEARCH-COMPLETION-READINESS-20260818",
+  "record_kind": "research_completion_readiness_audit",
+  "schema_version": "1.0.0",
+  "audit_date": "2026-08-18",
+  "audited_head_commit": "1d01f39c31eadc95715c4d659b847f825e8e2f23",
+  "governance_status": "READY_FOR_HUMAN_RESEARCH_COMPLETION_REVIEW",
+  "proposed_scientific_outcome": "RESEARCH_SCOPE_COMPLETE_WITH_DECLARED_DEFERRALS",
+  "scope_summary": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "rq2_status": "CLOSED",
+    "h2_outcome": "H2_SUPPORTED",
+    "h2_scope": "SUPPORTED_UNDER_GOVERNED_CONTROLLED_OFFLINE_EVALUATION",
+    "rq3_status": "DEFERRED",
+    "arm64_portability_status": "COMPLETE",
+    "physical_jetson_benchmark_status": "DEFERRED_HARDWARE_UNAVAILABLE"
+  },
+  "research_completion_matrix": [
+    {
+      "area": "Phase 0 Research Lock",
+      "governing_role": "Methodology governance & contracts",
+      "hypothesis_status": "N/A",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "FROZEN",
+      "accepted_id": "RQ2-CONTRACT-FREEZE-20260817-001",
+      "gate_status": "PASSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "N-BaIoT Dataset & Splits",
+      "governing_role": "Benchmark data foundation",
+      "hypothesis_status": "N/A",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "FROZEN",
+      "accepted_id": "track-a-freeze-manifest.json",
+      "gate_status": "PASSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "RQ1 Detection Trade-offs",
+      "governing_role": "RQ1: IF vs AE vs IF+AE",
+      "hypothesis_status": "H1_NOT_SUPPORTED",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "ACCEPTED",
+      "accepted_id": "HN-AISS-R1-20260816-001 / attempt_002",
+      "gate_status": "CLOSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "RQ1 x86 Resource Benchmark",
+      "governing_role": "RQ1: Execution cost profiling",
+      "hypothesis_status": "DESCRIPTIVE_EVIDENCE",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "ACCEPTED",
+      "accepted_id": "HN-AISS-R1-RES-X86-20260817-001 / attempt_001",
+      "gate_status": "CLOSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "ARM64 Portability",
+      "governing_role": "Cross-architecture reproducibility",
+      "hypothesis_status": "N/A",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "ACCEPTED",
+      "accepted_id": "HN-AISS-PORT-ARM64-20260817-001 / attempt_001",
+      "gate_status": "COMPLETE",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "RQ2 Policy Trade-offs",
+      "governing_role": "RQ2: P2 vs P1 consensus response policy",
+      "hypothesis_status": "H2_SUPPORTED",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "ACCEPTED",
+      "accepted_id": "HN-AISS-R2-20260817-001 / attempt_005",
+      "gate_status": "CLOSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "RQ2 Policy CPU Latency",
+      "governing_role": "Systems overhead micro-benchmark",
+      "hypothesis_status": "DESCRIPTIVE_EVIDENCE",
+      "implementation_status": "COMPLETE",
+      "experiment_status": "ACCEPTED",
+      "accepted_id": "HN-AISS-R2-20260817-001 / attempt_005 (derived/policy_latency.json)",
+      "gate_status": "CLOSED",
+      "publication_readiness": "READY",
+      "unresolved_items": "NONE"
+    },
+    {
+      "area": "RQ3 Adaptation / Deception",
+      "governing_role": "Online learning & honeypots",
+      "hypothesis_status": "UNTESTED_DEFERRED",
+      "implementation_status": "DEFERRED",
+      "experiment_status": "DEFERRED",
+      "accepted_id": "N/A",
+      "gate_status": "DEFERRED",
+      "publication_readiness": "EXCLUDED_FROM_PRIMARY_CLAIMS",
+      "unresolved_items": "DEFERRED_BY_GOVERNANCE"
+    }
+  ],
+  "forensic_and_failed_attempt_lineage": {
+    "rq1_attempt_001": {
+      "experiment_id": "HN-AISS-R1-20260816-001",
+      "attempt_id": "attempt_001",
+      "status": "INVALID_FORENSIC_ONLY",
+      "reason": "Dropped benign rows during initial streaming parser.",
+      "accepted_as_evidence": false
+    },
+    "rq2_attempt_004": {
+      "experiment_id": "HN-AISS-R2-20260817-001",
+      "attempt_id": "attempt_004",
+      "status": "FAILED_FORENSIC_ONLY",
+      "reason": "Post-streaming latency serialization API mismatch (AttributeError: timing_arrays_dict).",
+      "accepted_as_evidence": false
+    }
+  },
+  "architecture_implementation_reality_check": {
+    "packet_gateway_capture": "DEFERRED (N-BaIoT CSV replay implemented; live PCAP capture deferred)",
+    "feature_construction": "IMPLEMENTED_EXPERIMENT_ONLY (115-feature schema verifier and batch extractor)",
+    "preprocessing": "IMPLEMENTED (StandardScalerTrainOnly with strict train-only fit and finite validation)",
+    "isolation_forest": "IMPLEMENTED (scikit-learn with validation q=0.01 per-device calibration)",
+    "autoencoder": "IMPLEMENTED (PyTorch MLP 115-64-32-64-115 with validation q=0.01 per-device x seed calibration)",
+    "detector_consensus": "IMPLEMENTED (Binary model agreement reliability proxy C_s(x) in {0, 1}, where C=1 iff IF decision == AE_s decision, else 0; uncalibrated reliability signal; calibrated confidence or probability terminology prohibited)",
+    "response_policy": "IMPLEMENTED (Governed policy suite: P0 [A=0->MONITOR, A=1->BLOCK_CONTAIN], P1 [A=0->MONITOR, A=1 & R<=1->RATE_LIMIT, A=1 & R>=2->BLOCK_CONTAIN], P2 [A=0->MONITOR, A=1 & R<=1 & C=1->RATE_LIMIT, A=1 & R<=1 & C=0->MONITOR, A=1 & R>=2 & C=1->BLOCK_CONTAIN, A=1 & R>=2 & C=0->RATE_LIMIT]; P2 differs from P1 strictly via consensus-gated demotion)",
+    "controlled_contexts": "IMPLEMENTED (Controlled experimental contexts: CTX_LOW with V=0, D=0, R=0 and CTX_HIGH with V=1, D=1, R=2, each weighted 0.5 within traffic unit; no real-world context prevalence claim authorized)",
+    "block_contain_action": "IMPLEMENTED (Policy action enumeration with governed policy-analysis severity weight 2; host/firewall filtering semantics in policy abstraction; live iptables DROP kernel execution deferred)",
+    "rate_limit_action": "IMPLEMENTED (Policy action enumeration with governed policy-analysis severity weight 1; live tc kernel execution deferred)",
+    "monitor_action": "IMPLEMENTED (Policy action enumeration with governed policy-analysis severity weight 0)",
+    "vlan_isolation": "NOT_IMPLEMENTED (Deferred to v2)",
+    "vulnerability_cve_handling": "EXPERIMENT_ONLY (Simulated device criticality/exposure levels; live CVE scanning deferred)",
+    "honeypot_deception": "NOT_IMPLEMENTED (Deferred with RQ3)",
+    "feedback_adaptation": "NOT_IMPLEMENTED (Deferred with RQ3)",
+    "redis_runtime_services": "DEFERRED (Deterministic in-memory Python pipeline used for reproducible benchmarking)",
+    "persistence": "IMPLEMENTED (Streaming NPZ shards, JSON metrics, SHA-256 hash manifests, immutable ledgers)",
+    "api_frontend": "DEFERRED (v2 productization)",
+    "jetson_specific_integration": "EXPERIMENT_ONLY (ARM64 userspace test fixture bit-exact; physical Jetson benchmark deferred)"
+  },
+  "claim_boundaries_and_prohibitions": {
+    "prohibited_terms_as_positive_claims": [
+      "prove / proves / proven",
+      "superior / optimal",
+      "state-of-the-art",
+      "guarantees",
+      "without attack degradation / preserved attack containment",
+      "non-inferior / equivalent / comparable / no material degradation (unless governed margin existed)",
+      "calibrated confidence / probability / uncertainty probability (for uncalibrated consensus C)",
+      "jetson nano performance (unmeasured physical hardware)"
+    ],
+    "governed_boundaries": [
+      "H2 is supported strictly under the governed controlled offline evaluation scope.",
+      "Delta_UCR reduction is structurally enabled by the consensus-gated demotion rule. The empirical result establishes that consensus-gated demotion occurred on benign IF-positive/model-disagreement traffic under the governed final population, producing a measurable reduction in unnecessary BLOCK_CONTAIN actions relative to P1. No difference in the governed attack BLOCK_CONTAIN-rate metric was observed between P2 and P1 in this controlled evaluation; this observation is not a non-inferiority or equivalence conclusion.",
+      "Zero observed difference in ACR is an empirical observation across the 80 governed strata, not a non-inferiority or equivalence proof.",
+      "Attack cluster bootstrap quantifies subtype compositional variability across 80 strata, not within-subtype between-capture variability.",
+      "Policy latency microbenchmark reflects scalar Python rule execution on x86 CPU only."
+    ]
+  },
+  "recommended_next_action": "Proceed to Paper Evidence Preparation and Springer Nature LaTeX Manuscript Assembly upon human approval."
+}

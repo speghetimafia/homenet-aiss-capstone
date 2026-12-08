@@ -1,0 +1,85 @@
+{
+  "record_id": "GATE-RQ2-FINAL-EXECUTION-AUTHORIZATION-20260817-005",
+  "record_kind": "research_final_execution_authorization_gate",
+  "schema_version": "1.0.0",
+  "date": "2026-08-17",
+  "activity_name": "RQ2_FINAL_EXECUTION_AUTHORIZATION",
+  "status": "HUMAN_APPROVED",
+  "authorization": true,
+  "final_test_access": "AUTHORIZED_FOR_SINGLE_GOVERNED_ATTEMPT",
+  "human_decision": "AUTHORIZE_RQ2_FINAL_EXECUTION_ATTEMPT_005",
+  "human_decision_date": "2026-08-17",
+  "authorized_experiment": "HN-AISS-R2-20260817-001",
+  "authorized_attempt": "attempt_005",
+  "authorized_contract_sha": "6a76ddfbc625d5815be3c7466b5052deb1436a48d6fa3177d4aa4cb78b283c09",
+  "authorized_execution_code_commit": "ce8ff92",
+  "authorized_config_path": "research/configs/rq2-final-execution-config.json",
+  "authorized_config_sha256": "029831abb8453ba571696f187707eb01c81be06c992a9dd172e4a04ad782de3a",
+  "authorization_scope": "ONE_GOVERNED_CORRECTIVE_ATTEMPT",
+  "corrective_reason": "ATTEMPT_004_FAILED_POST_STREAMING_LATENCY_SERIALIZATION_API_MISMATCH",
+  "forensic_classification": "CASE_A_COMPUTATION_CORRECT_P2_MINUS_P1_REPORT_LABEL_WRONG",
+  "previous_failed_attempt": "attempt_004",
+  "previous_attempt_preservation": "REQUIRED",
+  "prerequisites": {
+    "rq2_contract_frozen": true,
+    "rq2_contract_sha256": "6a76ddfbc625d5815be3c7466b5052deb1436a48d6fa3177d4aa4cb78b283c09",
+    "rq2_freeze_id": "RQ2-CONTRACT-FREEZE-20260817-001",
+    "controlling_amendment_id": "AMEND-RQ2-STAT-20260817-002",
+    "rq2_implementation_verified": true,
+    "full_validation_integration_passed": true,
+    "final_test_rows_accessed": 0,
+    "repository_clean": true,
+    "human_approval_required": true
+  },
+  "formal_execution_template": {
+    "contract_path": "research/contracts/rq2-policy-evaluation-contract.json",
+    "contract_sha256": "6a76ddfbc625d5815be3c7466b5052deb1436a48d6fa3177d4aa4cb78b283c09",
+    "freeze_id": "RQ2-CONTRACT-FREEZE-20260817-001",
+    "amendment_id": "AMEND-RQ2-STAT-20260817-002",
+    "experiment_id": "HN-AISS-R2-20260817-001",
+    "target_devices": [
+      "Danmini_Doorbell",
+      "Ecobee_Thermostat",
+      "Ennio_Doorbell",
+      "Philips_B120N10_Baby_Monitor",
+      "Provision_PT_737E_Security_Camera",
+      "Provision_PT_838_Security_Camera",
+      "Samsung_SNH_1011_N_Webcam",
+      "SimpleHome_XCS7_1002_WHT_Security_Camera",
+      "SimpleHome_XCS7_1003_WHT_Security_Camera"
+    ],
+    "target_ae_seeds": [
+      42,
+      1337,
+      2026,
+      7,
+      99
+    ],
+    "mbb_block_length": 100,
+    "bootstrap_replicates": 2000,
+    "confidence_interval_level": 0.95,
+    "master_rng_seed": 20260817,
+    "chunk_size": 50000,
+    "governed_partitions": [
+      "BENIGN_FINAL_TEST",
+      "ATTACK_FINAL_TEST"
+    ]
+  },
+  "claim_boundaries": {
+    "authorization_state": "HUMAN_APPROVED",
+    "automatic_authorization_prohibited": true,
+    "final_test_execution_authorized": true
+  },
+  "research_state": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "arm64_portability_status": "COMPLETE",
+    "rq2_method_governance_status": "FROZEN",
+    "rq2_implementation_status": "VERIFIED_COMPLETE_CORRECTED",
+    "rq2_final_execution_status": "ATTEMPT_005_AUTHORIZED_NOT_STARTED",
+    "rq2_experiment_status": "FAILED_ATTEMPT_004_PRESERVED_AWAITING_ATTEMPT_005",
+    "rq2_results": "NOT_ACCEPTED",
+    "h2_outcome": "H2_NOT_EVALUATED",
+    "rq3_status": "DEFERRED"
+  }
+}

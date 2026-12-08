@@ -1,0 +1,78 @@
+{
+  "audit_id": "M15-DISCUSSION-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "G01-G03",
+  "target_section": "Section 7: Discussion",
+  "draft_file": "research/manuscript-evidence/drafts/M15-discussion.tex",
+  "audited_git_sha": "e21a85b53a740072f63afd951ba693643fcd471a",
+  "governing_evidence": [
+    "claim-registry.json",
+    "table-registry.json#T10",
+    "research/gates/rq1-gate-closure.json",
+    "research/gates/rq2-gate-closure.json",
+    "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "correction_tags": [
+    "RQ1_PRIMARY_NUMERIC_CORRECTION",
+    "REMOVAL_OF_UNPROVEN_DETECTOR_OVERLAP_CAUSALITY",
+    "REMOVAL_OF_UNPROVEN_HEAVY_TAIL_EXPLANATION",
+    "RQ2_STRUCTURAL_DEMOTION_ALIGNMENT",
+    "RQ2_PER_SEED_RESAMPLING_ALIGNMENT",
+    "PRESERVATION_WORDING_REMOVAL",
+    "COMPUTATIONAL_LATENCY_WORDING_CORRECTION",
+    "RQ4_QUEUE_DELAY_AND_LOAD_POINT_ALIGNMENT"
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M15-CLM-01",
+      "claim_type": "INTERPRETATION",
+      "sentence_text": "At the reported macro operating point, OR matched AE's macro TPR but increased macro FPR, so the additional OR-positive decisions did not translate into an improvement in the reported macro F1.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "Interpretation of negative OR ensemble fusion result without unproven row-level causality",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M15-CLM-02",
+      "claim_type": "OBSERVED",
+      "sentence_text": "When evaluated via threshold-independent ranking metrics, the Isolation Forest demonstrated strong discrimination ability, achieving a mean macro ROC-AUC of approx 0.9523 (device range approx 0.8911-0.9943) and PR-AUC exceeding 0.994 on every governed device class. However, when evaluated at the per-device benign-validation q = 0.01 quantile threshold, its empirical detection recall dropped to TPR = 0.2028.",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "Ranking area under curve vs operating threshold recall discrepancy without invented standard deviations",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M15-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "Importantly, no attack-containment-rate difference was observed in the governed tested population (Delta ACR = 0.00000) across the 80 evaluated attack strata... observed sample equality on the benchmark establishes an empirical observation under tested conditions, but it does not constitute a mathematical proof of universal non-inferiority across unseen attack distributions.",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "Non-inferiority and uncalibrated consensus constraint adherence without preservation claims",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M15-CLM-04",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Standalone Autoencoder inference required a mean per-vector latency of 466.77 +/- 71.82 us, whereas Isolation Forest inference required 14,379.39 +/- 293.06 us... In this implementation and environment, AE inference was substantially faster than IF inference. The benchmark does not isolate which low-level software or microarchitectural factors account for that difference.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Component latency comparison without unsupported microarchitectural claims",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M15-CLM-05",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Decomposing response times illustrates that per-record service execution remained stable (16.9–17.6 ms)... in contrast, 99th-percentile queue wait time increased sharply from 0.67 ms at 1 rec/s to 17.34 s at 200 rec/s... within the measured S4 boundary, queue wait became the dominant measured delay component under overload.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Service time stability vs queue wait escalation without exponential curve-fitting claims",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_universal_hardware_invariance_claims": true,
+    "no_equivalence_proof_assertions": true,
+    "no_uncalibrated_confidence_assertions": true,
+    "no_capacity_limit_overclaims": true,
+    "no_preservation_terms": true
+  },
+  "overall_audit_summary": "Block M15 passes source-backed scientific audit. Discussion prose accurately reflects the negative RQ1 fusion result, ranking vs threshold divergence, consensus demotion safety valve behavior, x86 execution bounds, and queue saturation dynamics without overclaiming."
+}

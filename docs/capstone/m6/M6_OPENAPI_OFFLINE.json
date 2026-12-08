@@ -1,0 +1,1607 @@
+{
+  "components": {
+    "schemas": {
+      "DecisionRequest": {
+        "additionalProperties": false,
+        "description": "Request schema for evaluating a 115-feature IoT traffic record.",
+        "properties": {
+          "ae_seed": {
+            "default": 42,
+            "description": "Autoencoder model seed (42, 1337, 2026, 7, 99).",
+            "title": "Ae Seed",
+            "type": "integer"
+          },
+          "context_preset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Governed context regime preset ('CTX_LOW' or 'CTX_HIGH').",
+            "title": "Context Preset"
+          },
+          "device_criticality": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Binary device importance / criticality indicator D in {0, 1}.",
+            "title": "Device Criticality"
+          },
+          "device_name": {
+            "description": "Governed IoT device name.",
+            "examples": [
+              "Danmini_Doorbell"
+            ],
+            "title": "Device Name",
+            "type": "string"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "object"
+              }
+            ],
+            "description": "Canonical 115-feature representation as an ordered list of finite floats or keyed dict.",
+            "title": "Features"
+          },
+          "persist": {
+            "default": true,
+            "description": "Whether to persist this demonstration decision event to durable storage.",
+            "title": "Persist",
+            "type": "boolean"
+          },
+          "policy": {
+            "default": "all",
+            "description": "Response policy to evaluate ('P0', 'P1', 'P2', or 'all').",
+            "title": "Policy",
+            "type": "string"
+          },
+          "schema_header_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Authoritative SHA-256 digest of canonical 115-feature schema header. Required when features is a list.",
+            "title": "Schema Header Sha256"
+          },
+          "source_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional client-provided provenance source identifier.",
+            "title": "Source Identifier"
+          },
+          "vulnerability_context": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Binary vulnerability context indicator V in {0, 1}.",
+            "title": "Vulnerability Context"
+          }
+        },
+        "required": [
+          "device_name",
+          "features"
+        ],
+        "title": "DecisionRequest",
+        "type": "object"
+      },
+      "DecisionResponse": {
+        "description": "Response schema returned by the decision service.",
+        "properties": {
+          "decision_record": {
+            "additionalProperties": true,
+            "title": "Decision Record",
+            "type": "object"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "persisted": {
+            "title": "Persisted",
+            "type": "boolean"
+          },
+          "service_metadata": {
+            "additionalProperties": true,
+            "title": "Service Metadata",
+            "type": "object"
+          }
+        },
+        "required": [
+          "persisted",
+          "decision_record",
+          "service_metadata"
+        ],
+        "title": "DecisionResponse",
+        "type": "object"
+      },
+      "DemoRunRequest": {
+        "additionalProperties": false,
+        "description": "Request schema for running a decision on the built-in sample demonstration fixture.",
+        "properties": {
+          "ae_seed": {
+            "default": 42,
+            "description": "Autoencoder model seed (42, 1337, 2026, 7, 99).",
+            "title": "Ae Seed",
+            "type": "integer"
+          },
+          "context_preset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "CTX_HIGH",
+            "description": "Governed context regime preset ('CTX_LOW' or 'CTX_HIGH').",
+            "title": "Context Preset"
+          },
+          "device_criticality": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Binary device importance / criticality indicator D in {0, 1}.",
+            "title": "Device Criticality"
+          },
+          "device_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional target device name. If provided, must match fixture manifest device ('Danmini_Doorbell').",
+            "title": "Device Name"
+          },
+          "persist": {
+            "default": true,
+            "description": "Whether to persist this demonstration decision event to durable storage.",
+            "title": "Persist",
+            "type": "boolean"
+          },
+          "policy": {
+            "default": "all",
+            "description": "Response policy to evaluate ('P0', 'P1', 'P2', or 'all').",
+            "title": "Policy",
+            "type": "string"
+          },
+          "row_index": {
+            "default": 0,
+            "description": "Row index (0-9) from the built-in 10-row demonstration fixture.",
+            "maximum": 9.0,
+            "minimum": 0.0,
+            "title": "Row Index",
+            "type": "integer"
+          },
+          "vulnerability_context": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Binary vulnerability context indicator V in {0, 1}.",
+            "title": "Vulnerability Context"
+          }
+        },
+        "title": "DemoRunRequest",
+        "type": "object"
+      },
+      "EventListResponse": {
+        "description": "Paginated list of demonstration decision events.",
+        "properties": {
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total_count",
+          "limit",
+          "offset"
+        ],
+        "title": "EventListResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "description": "Application health status response.",
+        "properties": {
+          "action_mode": {
+            "default": "SIMULATED_OFFLINE",
+            "title": "Action Mode",
+            "type": "string"
+          },
+          "mode": {
+            "default": "OFFLINE_DEMO",
+            "title": "Mode",
+            "type": "string"
+          },
+          "persistence": {
+            "$ref": "#/components/schemas/PersistenceHealth"
+          },
+          "service": {
+            "default": "HomeNet-AiSS Demonstration Decision Service",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "default": "0.1.0",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "persistence"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "PersistenceHealth": {
+        "description": "Sanitized persistence status.",
+        "properties": {
+          "backend": {
+            "default": "sqlite",
+            "title": "Backend",
+            "type": "string"
+          },
+          "event_count": {
+            "title": "Event Count",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "writable": {
+            "default": true,
+            "title": "Writable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "event_count"
+        ],
+        "title": "PersistenceHealth",
+        "type": "object"
+      },
+      "PolicySimulationRequest": {
+        "additionalProperties": false,
+        "description": "Explicit hypothetical decisions; no detector is invoked.",
+        "properties": {
+          "ae_decision": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Ae Decision",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "if_decision": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "If Decision",
+            "type": "integer"
+          },
+          "importance": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Importance",
+            "type": "integer"
+          },
+          "persist": {
+            "default": false,
+            "title": "Persist",
+            "type": "boolean"
+          },
+          "vulnerability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Vulnerability",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "if_decision",
+          "ae_decision",
+          "vulnerability",
+          "importance"
+        ],
+        "title": "PolicySimulationRequest",
+        "type": "object"
+      },
+      "RuntimeCapabilities": {
+        "description": "Immutable runtime capabilities descriptor.",
+        "properties": {
+          "action_mode": {
+            "default": "SIMULATED_OFFLINE",
+            "title": "Action Mode",
+            "type": "string"
+          },
+          "available_actions": {
+            "default": [
+              "MONITOR",
+              "RATE_LIMIT",
+              "BLOCK_CONTAIN"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Actions",
+            "type": "array"
+          },
+          "context_domain": {
+            "additionalProperties": true,
+            "default": {
+              "composite_risk_r": [
+                0,
+                1,
+                2
+              ],
+              "device_criticality_d": [
+                0,
+                1
+              ],
+              "vulnerability_context_v": [
+                0,
+                1
+              ]
+            },
+            "title": "Context Domain",
+            "type": "object"
+          },
+          "feature_count": {
+            "default": 115,
+            "title": "Feature Count",
+            "type": "integer"
+          },
+          "live_capture_available": {
+            "default": false,
+            "title": "Live Capture Available",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "OFFLINE_DEMO",
+            "title": "Mode",
+            "type": "string"
+          },
+          "network_enforcement_available": {
+            "default": false,
+            "title": "Network Enforcement Available",
+            "type": "boolean"
+          },
+          "schema_header_sha256": {
+            "default": "5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983",
+            "title": "Schema Header Sha256",
+            "type": "string"
+          },
+          "supported_ae_seeds": {
+            "default": [
+              42,
+              1337,
+              2026,
+              7,
+              99
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Supported Ae Seeds",
+            "type": "array"
+          },
+          "supported_context_presets": {
+            "default": [
+              "CTX_LOW",
+              "CTX_HIGH"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Context Presets",
+            "type": "array"
+          },
+          "supported_devices": {
+            "default": [
+              "Danmini_Doorbell",
+              "Ecobee_Thermostat",
+              "Ennio_Doorbell",
+              "Philips_B120N10_Baby_Monitor",
+              "Provision_PT_737E_Security_Camera",
+              "Provision_PT_838_Security_Camera",
+              "Samsung_SNH_1011_N_Webcam",
+              "SimpleHome_XCS7_1002_WHT_Security_Camera",
+              "SimpleHome_XCS7_1003_WHT_Security_Camera"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Devices",
+            "type": "array"
+          },
+          "supported_policies": {
+            "default": [
+              "P0",
+              "P1",
+              "P2",
+              "all"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Policies",
+            "type": "array"
+          }
+        },
+        "title": "RuntimeCapabilities",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Local REST API and telemetry web console for inspecting offline IoT anomaly detection and response decisions. ACTION_MODE is strictly SIMULATED_OFFLINE.",
+    "title": "HomeNet-AiSS Offline Capstone Demonstration API & Web Console",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Returns sanitized health status of demonstration service and persistence backend.",
+        "operationId": "get_health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Service Health Status",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/v1/deception/evidence": {
+      "get": {
+        "description": "Return no deception records without starting a provider or listener.",
+        "operationId": "deception_evidence_v1_deception_evidence_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Deception Evidence",
+        "tags": [
+          "Deception"
+        ]
+      }
+    },
+    "/v1/deception/health": {
+      "get": {
+        "description": "Expose the offline app's stopped, non-enforcing deception boundary.",
+        "operationId": "deception_health_v1_deception_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Deception Health",
+        "tags": [
+          "Deception"
+        ]
+      }
+    },
+    "/v1/decisions": {
+      "post": {
+        "description": "Evaluates a 115-feature IoT traffic record and optionally persists the decision event.",
+        "operationId": "evaluate_decision_v1_decisions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Evaluate Traffic Vector Decision",
+        "tags": [
+          "Decisions"
+        ]
+      }
+    },
+    "/v1/demo/fixtures": {
+      "get": {
+        "description": "Returns metadata for the available governed demonstration fixtures.",
+        "operationId": "list_fixtures_v1_demo_fixtures_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Fixtures V1 Demo Fixtures Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Governed Demonstration Fixtures",
+        "tags": [
+          "Demo Fixtures"
+        ]
+      }
+    },
+    "/v1/demo/policy-simulation": {
+      "post": {
+        "description": "Evaluate hypothetical decisions without loading models or claiming inference.",
+        "operationId": "policy_simulation_v1_demo_policy_simulation_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicySimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Policy Simulation",
+        "tags": [
+          "Demo Fixtures"
+        ]
+      }
+    },
+    "/v1/demo/policy-simulations": {
+      "get": {
+        "operationId": "list_policy_simulations_v1_demo_policy_simulations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "correlation_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correlation Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Policy Simulations",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/v1/demo/run": {
+      "post": {
+        "description": "Runs a demonstration decision evaluation using the verified governed sample fixture.",
+        "operationId": "run_demo_fixture_v1_demo_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Governed Demo Fixture Decision",
+        "tags": [
+          "Decisions"
+        ]
+      }
+    },
+    "/v1/devices": {
+      "get": {
+        "description": "Returns the list of 9 governed IoT device identifiers.",
+        "operationId": "list_devices_v1_devices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response List Devices V1 Devices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Governed IoT Devices",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/v1/events": {
+      "get": {
+        "description": "Retrieves paginated demonstration decision events with optional filtering.",
+        "operationId": "list_events_v1_events_get",
+        "parameters": [
+          {
+            "description": "Max records to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Max records to return",
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset for pagination",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Offset for pagination",
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by device name",
+            "in": "query",
+            "name": "device",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by device name",
+              "title": "Device"
+            }
+          },
+          {
+            "description": "Filter by simulated final action",
+            "in": "query",
+            "name": "final_action",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by simulated final action",
+              "title": "Final Action"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Persisted Demonstration Events",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/v1/events/{event_id}": {
+      "get": {
+        "description": "Retrieves exact persisted demonstration decision record by event ID.",
+        "operationId": "get_event_v1_events__event_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Event V1 Events  Event Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Demonstration Event Detail",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/v1/failures": {
+      "get": {
+        "operationId": "list_failures_v1_failures_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "correlation_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correlation Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Failures",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/v1/lab/observation": {
+      "get": {
+        "description": "Read only the evidence file selected in the operator environment.",
+        "operationId": "lab_observation_v1_lab_observation_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Lab Observation",
+        "tags": [
+          "Lab Observation"
+        ]
+      }
+    },
+    "/v1/lab/shadow": {
+      "get": {
+        "description": "Read an operator-configured experimental shadow database, without inference.",
+        "operationId": "lab_shadow_v1_lab_shadow_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Lab Shadow",
+        "tags": [
+          "Lab Shadow"
+        ]
+      }
+    },
+    "/v1/lab/shadow-v2": {
+      "get": {
+        "description": "Read only an operator-configured V2 SQLite result store.",
+        "operationId": "lab_shadow_v2_v1_lab_shadow_v2_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Lab Shadow V2",
+        "tags": [
+          "Lab Shadow"
+        ]
+      }
+    },
+    "/v1/operational/actions": {
+      "get": {
+        "description": "Expose action lifecycle records without submitting network actions.",
+        "operationId": "list_operational_actions_v1_operational_actions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Operational Actions V1 Operational Actions Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Operational Actions",
+        "tags": [
+          "Operational V1"
+        ]
+      }
+    },
+    "/v1/operational/events": {
+      "get": {
+        "description": "Read-only LIVE_OPERATIONAL_V1 history; never invokes capture or enforcement.",
+        "operationId": "list_operational_events_v1_operational_events_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_label",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Label"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_provenance",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Provenance"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Operational Events V1 Operational Events Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Operational Events",
+        "tags": [
+          "Operational V1"
+        ]
+      }
+    },
+    "/v1/operational/events/{event_id}": {
+      "get": {
+        "description": "Return one operational record with provenance derived from its source label.",
+        "operationId": "get_operational_event_v1_operational_events__event_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Operational Event V1 Operational Events  Event Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Operational Event",
+        "tags": [
+          "Operational V1"
+        ]
+      }
+    },
+    "/v1/operational/health": {
+      "get": {
+        "description": "Return operational-store health and explicit qualification boundaries.",
+        "operationId": "operational_health_v1_operational_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Operational Health V1 Operational Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Operational Health",
+        "tags": [
+          "Operational V1"
+        ]
+      }
+    },
+    "/v1/operational/metrics/history": {
+      "get": {
+        "description": "Offline mode has no operational sampler and never invents history.",
+        "operationId": "operational_metric_history_v1_operational_metrics_history_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "window_seconds",
+            "required": false,
+            "schema": {
+              "default": 300,
+              "maximum": 900,
+              "minimum": 1,
+              "title": "Window Seconds",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_provenance",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Provenance"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Operational Metric History V1 Operational Metrics History Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Operational Metric History",
+        "tags": [
+          "Operational V1"
+        ]
+      }
+    },
+    "/v1/runtime/capabilities": {
+      "get": {
+        "description": "Returns immutable specification of supported devices, seeds, policies, and context domain.",
+        "operationId": "get_capabilities_v1_runtime_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuntimeCapabilities"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Capabilities Specification",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/v1/stages": {
+      "get": {
+        "description": "List completed offline stages; old decisions are not backfilled.",
+        "operationId": "list_stages_v1_stages_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "correlation_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correlation Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stage",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stage"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Stages",
+        "tags": [
+          "Events"
+        ]
+      }
+    }
+  }
+}

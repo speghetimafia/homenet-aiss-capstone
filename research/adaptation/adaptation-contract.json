@@ -1,0 +1,192 @@
+{
+  "record_id": "adaptation-contract-00",
+  "record_kind": "adaptation_contract",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "RQ3-SAFETY-GATE-00",
+  "rq3_ref": "RQ3",
+  "hypothesis_ref": "H3",
+  "adaptation_contract_status": "inactive_deferred_proposed",
+  "proposed_disposition": "deferred",
+  "scope": "Plan 00-05 Task 3 proposes RQ3 deferral. This contract preserves safety/provenance barriers for review but does not select, approve, implement, or evaluate adaptation.",
+  "data_zones": [
+    {
+      "zone_id": "TRUSTED_BENIGN_NORMALITY",
+      "purpose": "Approved benign evidence for normality learning.",
+      "entry_rule": "Only approved trusted-benign sources under split and label contracts.",
+      "exit_rule": "May fit benign-normality components only within approved training scope."
+    },
+    {
+      "zone_id": "CONFIRMED_MALICIOUS_OR_ADVERSARIAL",
+      "purpose": "Controlled malicious or adversarial evidence with deterministic/auditable provenance.",
+      "entry_rule": "Requires confirmation criteria, provenance, isolated boundary, and no label conflict.",
+      "exit_rule": "May reach candidate adaptation barrier only; confirmed-malicious evidence must not enter trusted-benign normality training without a separately approved exception experiment."
+    },
+    {
+      "zone_id": "HELD_OUT_EVALUATION",
+      "purpose": "Held-out family, variant, final-test scenario, final-test device, or equivalent protected evaluation evidence.",
+      "entry_rule": "Assigned through split/leakage contract.",
+      "exit_rule": "Evaluation only after freeze; must not influence training, selection, adaptation, thresholds, features, ensemble weights, policy parameters, or baselines."
+    },
+    {
+      "zone_id": "UNKNOWN_OR_AMBIGUOUS",
+      "purpose": "Evidence with unresolved, conflicting, or insufficient source/label/provenance.",
+      "entry_rule": "Any ambiguity or label conflict.",
+      "exit_rule": "Must not become trusted benign or confirmed malicious until adjudicated under an approved rule."
+    }
+  ],
+  "confirmed_malicious_criteria_tracer": {
+    "criteria_id": "CM-CONTROLLED-REPLAY-001",
+    "status": "proposed_tracer_not_final",
+    "route": [
+      "controlled_attack_or_replay",
+      "known_experiment_label",
+      "provenance_record",
+      "isolated_testbed",
+      "no_label_conflict"
+    ],
+    "not_sufficient": [
+      "detector anomaly score alone",
+      "detector decision alone",
+      "unverified honeypot connection alone",
+      "ambiguous traffic without controller label"
+    ],
+    "approval_ref": "RQ3-SAFETY-GATE-00",
+    "deferral_effect": "This tracer remains available for future review but does not approve any adversarial evidence for adaptation while RQ3 is proposed deferred."
+  },
+  "provenance_tracer": {
+    "malicious_evidence_id": "MAL-EVID-CTRL-REPLAY-001",
+    "source": "controlled attack replay inside isolated testbed",
+    "source_experiment_or_controller": "unresolved_future_experiment_controller",
+    "capture_or_session_id": "unresolved_future_session",
+    "source_device": "controlled_attacker_or_replay_node",
+    "target_device": "unresolved_test_device_or_service_role",
+    "attack_family": "known_only_if_controller_label_and_mapping_contract_provide_it",
+    "attack_variant": "known_only_if_controller_label_and_held_out_mapping_provide_it",
+    "timestamp_window": "future_evidence_ledger_start_end_timestamps",
+    "ground_truth_authority": "controlled replay scenario label plus experiment-controller record",
+    "evidence_hash_or_ref": "future_raw_evidence_hash_or_ref",
+    "isolation_boundary": "TOP-PASSIVE-BRIDGE-001",
+    "confirmation_method": "CM-CONTROLLED-REPLAY-001",
+    "reviewer_or_approval_ref": "RQ3-SAFETY-GATE-00",
+    "ambiguity_flag": "unresolved_until_all_required_fields_are_verified",
+    "deferral_effect": "No consuming adaptation run is allowed while RQ3 is proposed deferred."
+  },
+  "held_out_barrier": {
+    "barrier_id": "ADAPT-BARRIER-RQ3-001",
+    "held_out_variant_ref": "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+    "leakage_ref": "LEAK-IOT23-ADAPTATION",
+    "split_contract_ref": "SPLIT-IOT23-V2-PROPOSED-001",
+    "barrier_status": "unresolved_critical_blocker",
+    "candidate_flow": [
+      "confirmed_malicious_evidence",
+      "provenance_validated",
+      "eligible_for_candidate_adaptation_maybe_proposed",
+      "held_out_leakage_check",
+      "STOP"
+    ],
+    "reject_if_influences": [
+      "held_out_attack_family",
+      "held_out_attack_variant",
+      "final_test_scenario",
+      "final_test_device",
+      "validation_only_selection_boundary",
+      "comparison_baseline",
+      "feature_selection",
+      "threshold_selection",
+      "policy_parameters",
+      "adaptation_mechanism_selection"
+    ],
+    "deferral_effect": "Because the protected held-out target is unresolved, this barrier remains closed and no adaptation evidence can pass."
+  },
+  "prohibited_adaptation_while_deferred": [
+    "update_if",
+    "update_ae",
+    "merge_into_benign_normality_training",
+    "update_thresholds",
+    "update_policy",
+    "update_attack_memory_model",
+    "retrain_classifier",
+    "change_production_state",
+    "select_adaptation_component",
+    "select_adaptation_baseline",
+    "claim_adaptation_result"
+  ],
+  "candidate_adaptation_component": {
+    "status": "not_selected_due_to_proposed_deferral",
+    "allowed_future_options_from_literature_position": [
+      "threshold_adaptation_if_approved_later",
+      "attack_memory_or_secondary_malicious_classifier_if_approved_later",
+      "response_policy_parameter_update_if_approved_later",
+      "continual_learning_baseline_if_scope_justifies_later"
+    ],
+    "task3_selection": "none",
+    "selection_rationale": "Selecting an exact component would force a scientific choice before the RQ3 held-out design, comparator set, benign-safety guard, and capstone feasibility are locked."
+  },
+  "conditional_survival_contract_status": {
+    "status": "not_completed_due_to_proposed_deferral",
+    "if_deferral_rejected_required_before_implementation": [
+      "D28 formal adaptation hypothesis",
+      "D29 deterministic confirmed-malicious criteria",
+      "D30 deception/adversarial evidence provenance fields",
+      "D31 before/after held-out-variant protocol",
+      "D32 leakage and contamination protections",
+      "D33 trusted-benign versus adversarial-adaptation separation",
+      "D34 exact adaptation component and comparator set",
+      "D35 benign degradation, false-containment, negative-result, and rejection criteria",
+      "D36 replaceable deception evidence interface"
+    ]
+  },
+  "deception_evidence_provider_interface": {
+    "interface_id": "DECEPTION_EVIDENCE_PROVIDER_INTERFACE",
+    "status": "proposed_replaceable_interface_inactive",
+    "scientific_boundary": "A deception provider is an evidence source interface, not the scientific contribution by itself.",
+    "cowrie_status": "replaceable_future_implementation_choice",
+    "fields": [
+      "session_id",
+      "source_identity",
+      "observed_commands_or_events",
+      "ground_truth_authority",
+      "timestamps",
+      "evidence_hash",
+      "provenance",
+      "isolation_boundary",
+      "feature_extraction_version"
+    ],
+    "deferral_effect": "No Cowrie, lightweight HTTP emulator, or other deception implementation is locked by this contract."
+  },
+  "acceptance_guard": {
+    "status": "deferred_until_rq3_reopened",
+    "rule": "An adapted model or policy cannot replace a baseline merely because attack recall improves; benign degradation and false-containment changes must be considered if RQ3 is later reopened and approved.",
+    "negative_result_rule": "Negative or failed adaptation results must be preserved and must not be overwritten or deleted."
+  },
+  "deferral_contract": {
+    "status": "proposed_for_plan_00_06_human_approval",
+    "reason_refs": [
+      "DEF-RQ3-HOLDOUT-001",
+      "DEF-RQ3-COMPONENT-001",
+      "DEF-RQ3-CONFIRMATION-001",
+      "DEF-RQ3-SCOPE-001"
+    ],
+    "implementation_block": "No deception/adaptation implementation may be treated as research-ready while this proposed deferral is pending or approved.",
+    "future_reopening_requirements": [
+      "approved held-out attack family, variant, scenario, device, or equivalent target",
+      "approved confirmed-malicious criteria and provenance chain",
+      "approved adaptation component and comparator set",
+      "approved benign false-positive and false-containment degradation criteria",
+      "approved leakage and contamination response rules",
+      "approved capstone-scope feasibility assessment"
+    ]
+  }
+}

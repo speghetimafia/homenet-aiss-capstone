@@ -1,0 +1,14 @@
+{
+  "schema": "HOMENET_AISS_M5_L2_BLOCK_AUTHORIZATION_V1",
+  "status": "PRE_CREATION_PACKAGE_PENDING_INDEPENDENT_REVIEW",
+  "git_commit": "452652be0198ebd0e68eff3ba0c4a1929906d8df",
+  "experiment_id": "HN-AISS-M5-L2-20261205-452652b",
+  "action": {"class": "BLOCK_CONTAIN", "source": "10.250.42.10", "destination": "10.250.42.20", "interface": "ha-r0", "protocol": "icmp-echo-request", "ttl_seconds": 10, "action_id": "PENDING_UNIQUE_ACTION_ID", "owner": "PENDING_OWNER_TOKEN"},
+  "host": {"boot_id": "ee997f7b-7b41-4e0d-b4cf-13f803168d90", "namespace_inode": 4026531833, "baseline_semantic_sha256": "cc86fe69cf4e02d15cb87de5c473579e04d83783ab66f706e8fc667dce17e3ca", "preflight_manifest_sha256": "7557a53462071bd545b407cb1e6fd4b1176047f1a4cb34e47ab1a6062ae01771"},
+  "topology": {"namespaces": ["hn-aiss-source", "hn-aiss-gateway", "hn-aiss-receiver"], "veth_interfaces": ["ha-s0", "ha-gs", "ha-gr", "ha-r0"], "receiver_namespace_inode": "PENDING_POST_CREATION_SEAL", "receiver_interface_identity": "PENDING_POST_CREATION_SEAL", "receiver_ruleset_empty": "PENDING_POST_CREATION_SEAL"},
+  "provenance": {"model_version": "LIVE_OPERATIONAL_V1_IF_001", "model_sha256": "0fb0e241c6b91233400b3dfedab1c7a0acd9461157e0476d57c3fa52a8ce16a7", "bridge_socket": "PENDING_WORKER_SEAL", "worker_identity": "PENDING_POST_CREATION_SEAL", "watchdog_identity": "PENDING_POST_CREATION_SEAL"},
+  "evidence_dir": "/home/user/HN-AISS-M5-L2-20261205-452652b",
+  "rollback": "Independent watchdog removes only the owned nftables object/table, verifies object absence, probes 3/3 ICMP recovery, then namespace watchdog removes owned topology and verifies host baseline.",
+  "stop_conditions": ["identity mismatch", "foreign ruleset object", "worker/watchdog unavailable", "receipt mismatch", "traffic effect or cleanup uncertain", "host baseline mismatch"],
+  "approval": {"operator": "PENDING_OPERATOR_SIGNATURE", "reviewer": "PENDING_INDEPENDENT_REVIEWER", "approved_at_utc": "PENDING", "expires_at_utc": "PENDING_REGENERATE_AT_APPROVAL", "approved": false}
+}

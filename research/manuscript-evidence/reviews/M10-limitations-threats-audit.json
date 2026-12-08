@@ -1,0 +1,82 @@
+{
+  "audit_id": "M10-LIMITATIONS-THREATS-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "H01-H03",
+  "target_section": "Section 8: Limitations, Threats to Validity, and Scope Boundaries",
+  "draft_file": "research/manuscript-evidence/drafts/M10-limitations-threats.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_gates": [
+    "research/gates/research-scope-completion-decision.json",
+    "research/gates/gate-register.json",
+    "research/manuscript-evidence/prohibited-claim-register.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M10-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "The evaluation relies on the N-BaIoT (2018) benchmark... encompasses traffic from nine commercial device classes and two botnet families (Mirai and BASHLITE). It does not reflect contemporary zero-day exploit payloads, industrial IoT protocols, or evasive adversarial attacks.",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Dataset scope and threat diversity limitations",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "Because the raw benchmark CSV files do not provide verified per-record timestamps, we do not claim strict temporal sequence modeling.",
+      "evidence_source": "research/contracts/split-leakage-contract.json",
+      "metric_evaluated": "Source-order contiguous split limitation",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "The detector consensus signal C = I(y_hat_IF = y_hat_AE) is an uncalibrated discrete agreement indicator. It must not be interpreted as a calibrated posterior confidence metric.",
+      "evidence_source": "research/contracts/rq2-experimental-design-contract.json",
+      "metric_evaluated": "Uncalibrated consensus construct definition",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "The observed sample equality in attack containment between P1 and P2 across the 80 evaluated attack strata reflects empirical performance on the benchmark. It does not constitute a mathematical proof of statistical equivalence or universal non-inferiority on unseen attack distributions.",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "Non-inferiority claim prohibition on Delta_ACR",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-05",
+      "claim_type": "DESIGN",
+      "sentence_text": "ARM64 verification establishes userspace numerical portability on a governed 100 x 115 validation fixture. It does not establish physical execution performance on embedded NVIDIA Jetson platforms, which remains formally deferred due to hardware unavailability (DEFERRED_HARDWARE_UNAVAILABLE).",
+      "evidence_source": "research/gates/arm64-portability-gate-closure.json",
+      "metric_evaluated": "Jetson deferral and ARM64 fixture portability scope",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-06",
+      "claim_type": "DESIGN",
+      "sentence_text": "Online model retraining, threshold self-adaptation, and dynamic honeypot interaction were deferred to protect baseline detector stability and avoid non-stationary confounding factors. No empirical adaptation results are claimed.",
+      "evidence_source": "research/gates/research-scope-completion-decision.json",
+      "metric_evaluated": "Formal deferral of RQ3 adaptation and deception",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M10-CLM-07",
+      "claim_type": "DESIGN",
+      "sentence_text": "The S4 systems benchmark evaluates the integrated preprocessing, inference, consensus, and policy decision core under synthetic queue replay. It intentionally excludes physical packet capture, live 115-feature extraction, database transactions, and network switch actuation. The DROP_NEW metric reflects queue buffer overflow... not physical packet drop.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "RQ4 boundary and synthetic loss distinction",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_hidden_limitations": true,
+    "no_omitted_deferrals": true,
+    "no_sota_or_superiority_claims": true,
+    "no_packet_loss_conflation": true,
+    "no_calibrated_confidence_conflation": true
+  },
+  "overall_audit_summary": "Block M10 passes source-backed scientific audit. All 20 mandatory limitation dimensions and formal project deferrals (RQ3, Jetson benchmarking, live capture boundaries) are fully and uncompromisingly articulated."
+}

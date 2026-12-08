@@ -1,0 +1,83 @@
+{
+  "audit_id": "AUDIT-ARM64-PASS-A-ATTEMPT-001-20260817",
+  "schema_version": "1.0.0",
+  "audit_date": "2026-08-17",
+  "activity_kind": "FORENSIC_EVIDENCE_AUDIT",
+  "target_experiment": "HN-AISS-PORT-ARM64-20260817-001",
+  "target_attempt": "attempt_001",
+  "formal_execution_commit": "46d11276501a4a113e33543f66b4866d614f7b62",
+  "formal_image_tag": "homenet-aiss-arm64-pass-a:46d11276501a",
+  "formal_image_id": "sha256:d2d584b60cdd5510efdec7b188c4f76e6c5972cbaa329a252a95ffea4b0d44c7",
+  "container_architecture": "aarch64",
+  "evidence_inventory": {
+    "preflight_audit_path": "experiments/portability/HN-AISS-PORT-ARM64-20260817-001/attempt_001/preflight/preflight-audit.json",
+    "preflight_audit_sha256": "c0801d4ace6f20c4cfc9aaba6fb3218ae5fc915c46605acee44a6150b0e9232b",
+    "raw_outputs_path": "experiments/portability/HN-AISS-PORT-ARM64-20260817-001/attempt_001/raw/arm64_outputs.json",
+    "raw_outputs_sha256": "0200dc58352c531c3f594ec08c97f5f0d971d94b5c73516172c5ab2325f03b57",
+    "pass_a_comparison_path": "experiments/portability/HN-AISS-PORT-ARM64-20260817-001/attempt_001/derived/pass_a_comparison.json",
+    "pass_a_comparison_sha256": "19b30f743c29ba6f910a88c87e6be9be1c30637eff182d57f0a3422b44c4e426",
+    "attempt_manifest_path": "experiments/portability/HN-AISS-PORT-ARM64-20260817-001/attempt_001/derived/attempt-manifest.json",
+    "attempt_manifest_sha256": "5bbd6faea8d6fab0d61bb86076e02d75693d13c5a9db9c8691485a8bf34d5d34"
+  },
+  "execution_lifecycle_deviation": {
+    "lifecycle_event": "POST_RUN_DERIVED_EVIDENCE_SUPPLEMENT",
+    "root_cause": "NameError in run_arm64_compatibility.py due to unimported asdict function when formatting dataclasses for derived JSON serialization.",
+    "event_sequence": [
+      "1. Host launcher verified host git state (commit 46d11276501a4a113e33543f66b4866d614f7b62, clean tree) and generated host_provenance_handoff.json.",
+      "2. Container preflight audit passed all checksums and persisted preflight/preflight-audit.json.",
+      "3. Direct inference on all 5 seeds, IF, and preprocessor completed successfully and persisted raw/arm64_outputs.json.",
+      "4. Pass A in-memory descriptive evaluation succeeded with 0 deltas, but writing derived/pass_a_comparison.json halted on asdict NameError.",
+      "5. Attempt directory attempt_001 was preserved append-only with intact preflight and raw evidence.",
+      "6. Deterministic derived comparison and manifest artifacts were supplemented into derived/ directory inside container from raw evidence."
+    ]
+  },
+  "independent_recomputation": {
+    "recomputation_status": "SUCCESSFUL_BIT_EXACT_MATCH",
+    "overall_classification": "ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE",
+    "is_bit_exact": true,
+    "total_scalar_fields_verified": 131,
+    "derived_parity_mismatches": 0,
+    "numeric_comparisons_summary": {
+      "preprocessed_features": { "count": 11500, "exact_matches": 11500, "max_abs_delta": 0.0 },
+      "if_scores": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 },
+      "ae_scores_seed_42": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 },
+      "ae_scores_seed_1337": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 },
+      "ae_scores_seed_2026": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 },
+      "ae_scores_seed_7": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 },
+      "ae_scores_seed_99": { "count": 100, "exact_matches": 100, "max_abs_delta": 0.0 }
+    },
+    "decision_comparisons_summary": {
+      "if_decisions": { "count": 100, "agreement_count": 100, "mismatch_count": 0 },
+      "ae_seeds_decisions": { "seeds": [42, 1337, 2026, 7, 99], "agreement_count_per_seed": 100, "mismatch_count_per_seed": 0 },
+      "or_consensus_decisions": { "seeds": [42, 1337, 2026, 7, 99], "agreement_count_per_seed": 100, "mismatch_count_per_seed": 0 },
+      "and_consensus_decisions": { "seeds": [42, 1337, 2026, 7, 99], "agreement_count_per_seed": 100, "mismatch_count_per_seed": 0 }
+    },
+    "manifest_parity_status": "MATCH"
+  },
+  "warning_audit": {
+    "total_captured_warnings": 103,
+    "warning_categories": {
+      "StandardScaler_InconsistentVersionWarning": 1,
+      "ExtraTreeRegressor_InconsistentVersionWarning": 101,
+      "IsolationForest_InconsistentVersionWarning": 1
+    },
+    "suppression_check": "NO_SUPPRESSION_DIRECT_DESERIALIZATION_SUCCEEDED"
+  },
+  "final_test_audit": {
+    "source_partition": "BENIGN_VALIDATION",
+    "row_count": 100,
+    "feature_count": 115,
+    "final_test_rows_accessed": 0
+  },
+  "performance_and_claim_boundaries": {
+    "emulation_performance_status": "EMULATION_RUNTIME_DIAGNOSTIC_ONLY",
+    "jetson_claims_status": "PROHIBITED_DEPLOYMENT_COMPATIBILITY_ONLY",
+    "supported_claim": "Frozen HomeNet-AiSS detector components were directly executable without retraining or model conversion under an emulated linux/arm64 userspace environment."
+  },
+  "audit_classification": "ARM64_PASS_A_ATTEMPT_001_VALID_WITH_DOCUMENTED_POST_RUN_DERIVED_SUPPLEMENT",
+  "scientific_result": "ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE",
+  "governed_status": {
+    "rq1_status": "CLOSED",
+    "rq2_status": "NOT_STARTED"
+  }
+}

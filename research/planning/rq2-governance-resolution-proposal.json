@@ -1,0 +1,59 @@
+{
+  "record_id": "RQ2-GOVERNANCE-PROPOSAL-20260817",
+  "record_kind": "governance_resolution_proposal",
+  "schema_version": "2.0.0",
+  "proposal_date": "2026-08-17",
+  "status": "RQ2_METHOD_SPEC_READY_FOR_CONTRACT_FREEZE",
+  "governed_program_state": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "arm64_portability_status": "COMPLETE",
+    "physical_jetson_status": "DEFERRED_HARDWARE_UNAVAILABLE",
+    "rq2_status": "NOT_STARTED",
+    "rq3_status": "DEFERRED"
+  },
+  "governance_amendment_ref": "AMEND-RQ2-STAT-20260817-002",
+  "audit_ref": "AUDIT-RQ2-RESAMPLING-20260817-001",
+  "structural_monotonicity": {
+    "truth_table_proven": true,
+    "delta_ucr_monotone": "d_UCR <= 0 everywhere (-0.5 if A=1 and C=0, else 0)",
+    "delta_acr_monotone": "d_ACR <= 0 everywhere (-0.5 if A=1 and C=0, else 0)",
+    "delta_acs_monotone": "d_ACS <= 0 everywhere (-1.0 if A=1 and C=0, else 0)",
+    "scientific_rule": "RQ2_POLICY_SUPERIORITY_NOT_INFERRED_FROM_DELTA_UCR_ALONE"
+  },
+  "candidate_wordings": {
+    "rq2": "Under a reproducible constrained home-IoT setting, does adding an explicitly non-calibrated detector-reliability/model-agreement signal to a matched contextual response policy reduce unnecessary containment, and what effect does it have on attack containment and action severity?",
+    "h2": "Consensus-gated response demotion will reduce unnecessary BLOCK_CONTAIN actions relative to the matched contextual policy; the magnitude of that reduction and the associated changes in attack containment and action severity will be quantified under the governed controlled-context evaluation."
+  },
+  "reconciled_populations": {
+    "benign_validation_rows": 111183,
+    "benign_final_test_rows": 111193,
+    "attack_final_test_rows": 6506674,
+    "attack_final_test_files": 80
+  },
+  "exact_resampling_protocol": {
+    "benign_method": "Moving Block Bootstrap (MBB)",
+    "benign_block_length_L": 100,
+    "benign_derivation_source": "research/analysis/rq2-benign-validation-dependence-analysis-20260817.json",
+    "attack_method": "Stratified Subtype-Cluster Bootstrap",
+    "attack_clusters": 80,
+    "family_weighting": "50/50 Gafgyt/Mirai for 7 dual-family devices; 100% Gafgyt for Ennio and Samsung",
+    "subtype_weighting": "equal weighting across available subtypes within family",
+    "replicate_count_B": 2000,
+    "master_rng_seed": 20260817,
+    "primary_confidence_interval": "95% Percentile Block Bootstrap CI ([q_0.025, q_0.975])"
+  },
+  "matched_null_test": {
+    "centering": "row-level paired difference centering per device (d_{i,s}^{null} = d_{i,s} - mean(d_{d,s}))",
+    "resampling": "MBB over null-centered series with L=100",
+    "p_value_formula": "p = (1 + count(T_b^{null,s} <= T_obs^{UCR,s})) / (B + 1)"
+  },
+  "decision_latency_specification": {
+    "scope": "scalar policy-rule invocation",
+    "timer": "time.perf_counter_ns()",
+    "warmup_runs": 10000,
+    "timed_evaluations": 100000,
+    "baseline_timer_overhead_subtracted": true
+  },
+  "remaining_blockers": 0
+}

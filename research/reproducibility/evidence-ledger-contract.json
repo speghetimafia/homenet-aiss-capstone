@@ -1,0 +1,476 @@
+{
+  "record_id": "evidence-ledger-contract-00",
+  "record_kind": "evidence_ledger_contract",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EVAL-GATE-00",
+  "result_values": "not_recorded",
+  "experiment_id_pattern": "HN-AISS-<PHASE>-<YYYYMMDD>-<NNN>",
+  "experiment_id_example": {
+    "value": "HN-AISS-R2-20260814-001",
+    "status": "example_only_non_executed",
+    "warning": "This illustrates the grammar only and is not an experiment that ran."
+  },
+  "experiment_identity_semantics": {
+    "experiment_id": "Scientific experiment or run identity used by protocols, manifests, derived artifacts, and manuscript trace records.",
+    "attempt_id": "Immutable execution attempt under an experiment. Attempts preserve completed, failed, invalid, contaminated, and aborted evidence.",
+    "attempt_id_pattern": "<experiment_id>-A<NNN>",
+    "attempt_id_example": {
+      "value": "HN-AISS-R2-20260814-001-A001",
+      "status": "example_only_non_executed"
+    },
+    "relationship_vocab": [
+      "supersedes",
+      "retries",
+      "replacement_for",
+      "invalidated_by"
+    ],
+    "rerun_rule": "A rerun is never an overwrite. It must use a new immutable attempt ID under the parent experiment where supported, or a new experiment ID."
+  },
+  "required_fields": {
+    "identity": [
+      "experiment_id",
+      "attempt_id",
+      "research_question_ref",
+      "hypothesis_ref",
+      "experiment_type_or_phase",
+      "start_timestamp",
+      "end_timestamp",
+      "operator_or_executor_identity_if_recorded"
+    ],
+    "repository_state": [
+      "git_commit_sha",
+      "branch_or_ref",
+      "clean_tree_status",
+      "git_status_output_ref",
+      "dirty_tree_rationale_if_dirty",
+      "captured_patch_or_diff_ref_if_dirty",
+      "captured_patch_or_diff_hash_if_dirty",
+      "repository_remote_ref_context"
+    ],
+    "dataset": [
+      "dataset_id",
+      "authoritative_source",
+      "dataset_version_or_release",
+      "dataset_manifest_or_hash_ref",
+      "mapping_contract_ref",
+      "split_contract_ref",
+      "exact_split_role",
+      "held_out_or_final_test_role_if_applicable",
+      "acquisition_manifest_ref"
+    ],
+    "feature_preprocessing": [
+      "feature_schema_id",
+      "preprocessing_contract_ref",
+      "frozen_preprocessing_artifact_or_config_ref",
+      "preprocessing_fit_data_identity"
+    ],
+    "model": [
+      "model_candidate_or_frozen_config_id",
+      "model_config_hash_or_ref",
+      "model_artifact_ref",
+      "model_artifact_hash",
+      "threshold_contract_or_config_ref",
+      "threshold_exact_machine_value_where_applicable",
+      "ensemble_or_reliability_proxy_refs_where_applicable"
+    ],
+    "policy": [
+      "policy_id",
+      "policy_config_ref",
+      "policy_config_hash",
+      "action_vocabulary_ref",
+      "response_cost_or_utility_contract_ref_if_applicable"
+    ],
+    "reproducibility": [
+      "seed_records",
+      "python_seed_where_relevant",
+      "numpy_seed",
+      "ml_framework_seed_where_relevant",
+      "data_order_or_loader_seed",
+      "random_state",
+      "deterministic_mode_settings",
+      "nondeterminism_caveats"
+    ],
+    "environment": [
+      "hardware",
+      "cpu",
+      "ram",
+      "gpu_or_accelerator",
+      "operating_system",
+      "kernel",
+      "container_or_runtime",
+      "python_version",
+      "dependency_versions",
+      "cuda_cudnn_jetpack_if_applicable",
+      "environment_manifest_or_hash_ref"
+    ],
+    "execution": [
+      "exact_command",
+      "working_directory",
+      "relevant_environment_variables_without_secrets",
+      "config_path_or_ref",
+      "start_timestamp",
+      "end_timestamp",
+      "exit_code",
+      "stdout_ref",
+      "stderr_ref"
+    ],
+    "raw_evidence": [
+      "detection_raw_ref",
+      "policy_raw_ref",
+      "system_raw_ref",
+      "execution_raw_ref"
+    ],
+    "derived_evidence": [
+      "derived_metrics_refs",
+      "aggregate_table_refs",
+      "interval_estimate_refs",
+      "statistical_output_refs",
+      "figure_refs",
+      "manuscript_table_refs"
+    ],
+    "status": [
+      "run_status",
+      "engineering_acceptance_status",
+      "research_gate_status",
+      "hypothesis_outcome",
+      "failure_reason_ref_if_failed",
+      "invalidity_or_exclusion_rationale_if_any",
+      "contamination_record_ref_if_any"
+    ],
+    "notes": [
+      "interpretation_notes_ref",
+      "human_review_notes_ref"
+    ]
+  },
+  "raw_evidence_categories": {
+    "detection_raw": [
+      "ground_truth_label_refs",
+      "anomaly_scores",
+      "normalized_scores",
+      "detector_decisions",
+      "threshold_refs",
+      "per_unit_identity_or_pairing_keys"
+    ],
+    "policy_raw": [
+      "anomaly_vulnerability_device_context_inputs",
+      "policy_id",
+      "policy_config_ref",
+      "selected_action",
+      "action_timestamp",
+      "decision_timestamp",
+      "eligible_attack_or_benign_label",
+      "action_execution_or_request_status_if_measured"
+    ],
+    "system_raw": [
+      "latency_timestamp_pairs",
+      "cpu_samples",
+      "memory_samples",
+      "queue_depth",
+      "packet_or_drop_counters",
+      "flow_loss_counters",
+      "throughput_or_load_observations",
+      "storage_measurements"
+    ],
+    "execution_raw": [
+      "stdout",
+      "stderr",
+      "command",
+      "exit_status",
+      "logs",
+      "failure_traces"
+    ],
+    "raw_boundary": "Fields labelled raw hold measurements, logs, labels, decisions, and timestamps only; aggregate metrics and interpretation belong in derived or notes records."
+  },
+  "derived_evidence_contract": {
+    "required_fields": [
+      "derived_artifact_id",
+      "source_experiment_id",
+      "source_attempt_ids",
+      "raw_input_refs",
+      "analysis_script_or_code_ref",
+      "analysis_git_commit_or_ref",
+      "analysis_config_ref",
+      "exact_generation_command",
+      "software_or_environment_refs",
+      "generated_timestamp",
+      "output_hash",
+      "metric_or_statistical_method_refs",
+      "upstream_protocol_refs"
+    ],
+    "artifact_examples": [
+      "metrics.json",
+      "aggregated.csv",
+      "confidence_interval_output",
+      "effect_size_output",
+      "statistical_test_output",
+      "plot",
+      "manuscript_table_candidate"
+    ],
+    "versioning_rule": "If regenerated output changes because code, config, inputs, or environment changed, create a new derived artifact version with a new hash/ref. Do not silently overwrite provenance history."
+  },
+  "status_dimensions": {
+    "run_status": [
+      "planned",
+      "completed",
+      "failed",
+      "invalid",
+      "contaminated",
+      "aborted"
+    ],
+    "engineering_acceptance_status": [
+      "pending",
+      "passed",
+      "failed"
+    ],
+    "research_gate_status": [
+      "pending",
+      "approved",
+      "rejected"
+    ],
+    "hypothesis_outcome": [
+      "not_evaluated",
+      "supported",
+      "not_supported",
+      "inconclusive"
+    ],
+    "separation_rule": "These dimensions are independent. A completed run or passing engineering check does not imply research approval, hypothesis support, scientific validation, publication evidence, or paper claim validation."
+  },
+  "run_status_semantics": {
+    "completed": "Execution reached the planned endpoint and preserved required raw, log, status, and provenance refs. This is not scientific approval.",
+    "failed": "Execution did not complete successfully; preserve attempt identity, command, environment, stdout/stderr, error or failure reason, partial raw evidence where safe, timestamps, and exit status.",
+    "invalid": "Execution or evidence was later judged scientifically invalid; preserve why, detection timestamp, affected evidence, whether evidence was inspected, exclusion rationale, and replacement experiment or attempt refs if created.",
+    "contaminated": "Evidence may have been affected by leakage, split exposure, data corruption, or protocol contamination; preserve vector, affected split/test evidence, decisions potentially influenced, invalidated downstream artifacts, and replacement holdout/run if feasible.",
+    "aborted": "Execution was intentionally stopped before planned completion; preserve trigger, partial logs, timestamps, status, and evidence disposition.",
+    "planned": "Registered or configured but not executed."
+  },
+  "directory_contract": {
+    "conceptual_hierarchy": [
+      "experiments/<experiment_id>/manifest/",
+      "experiments/<experiment_id>/attempts/<attempt_id>/raw/",
+      "experiments/<experiment_id>/attempts/<attempt_id>/logs/",
+      "experiments/<experiment_id>/attempts/<attempt_id>/artifacts/",
+      "experiments/<experiment_id>/derived/",
+      "experiments/<experiment_id>/figures/",
+      "experiments/<experiment_id>/tables/"
+    ],
+    "binding_rule": "The exact storage path may evolve, but raw attempt evidence is immutable in practice and derived figures/tables are regenerable.",
+    "git_boundary": "Do not commit large packet captures, dataset archives, model binaries, secrets, credentials, tokens, private keys, or unsafe network configuration. Use artifact refs, manifests, hashes, and access/provenance notes."
+  },
+  "immutability_policy": {
+    "raw_attempt_evidence": "append_only_in_practice",
+    "prohibited": [
+      "overwrite",
+      "manual_edit_to_match_conclusions",
+      "silent_truncation",
+      "replacement_after_rerun",
+      "deletion_because_failed"
+    ],
+    "correction_rule": "Corrections create a new attempt, corrected derived artifact, or explicit invalidation record. Original evidence history remains traceable."
+  },
+  "failure_preservation_policy": {
+    "rule": "Failed, invalid, contaminated, and aborted attempts must not be deleted or overwritten.",
+    "failed_attempt_required_fields": [
+      "experiment_id",
+      "attempt_id",
+      "exact_command",
+      "environment",
+      "stdout_ref",
+      "stderr_ref",
+      "failure_reason",
+      "partial_raw_evidence_refs_if_safe",
+      "timestamps",
+      "exit_status",
+      "run_status",
+      "excluded_from_final_analysis",
+      "exclusion_or_invalidity_rationale"
+    ],
+    "invalid_attempt_required_fields": [
+      "scientific_invalidity_reason",
+      "invalidity_detection_timestamp",
+      "affected_evidence_refs",
+      "evidence_inspected_before_invalidity",
+      "exclusion_rationale",
+      "replacement_experiment_or_attempt_ref_if_created"
+    ],
+    "contaminated_attempt_required_fields": [
+      "contamination_vector",
+      "affected_split_or_test_evidence",
+      "decisions_potentially_influenced",
+      "invalidated_downstream_artifacts",
+      "replacement_holdout_or_run_ref_if_feasible"
+    ],
+    "negative_result_rule": "No improvement, worse performance, higher false-positive rate, failed adaptation, and resource overload are preserved like positive outcomes."
+  },
+  "evidence_exclusion_rule": {
+    "required_fields": [
+      "original_status",
+      "exclusion_reason",
+      "decision_authority",
+      "timestamp",
+      "affected_derived_outputs",
+      "predeclared_rule_flag"
+    ],
+    "rule": "Excluded evidence remains in the ledger and is not silently removed."
+  },
+  "dirty_tree_policy": {
+    "preferred_status": "clean",
+    "if_dirty_required": [
+      "dirty status",
+      "captured diff or patch artifact",
+      "diff or patch hash",
+      "rationale",
+      "timestamp",
+      "relationship to eventual committed state"
+    ],
+    "prohibited": "A dirty run without captured diff is not publication-grade reproducible evidence.",
+    "non_rule": "Do not silently auto-commit merely to make the tree appear clean."
+  },
+  "config_identity_requirements": [
+    "config_path_or_ref",
+    "sha256_or_equivalent_hash",
+    "resolved_config_after_defaults",
+    "source_config_version",
+    "generated_or_expanded_runtime_values"
+  ],
+  "dataset_manifest_requirements": [
+    "dataset_id",
+    "authoritative_source",
+    "version_or_release",
+    "acquired_file_list",
+    "hashes_or_manifest_ref",
+    "access_or_license_note_where_relevant",
+    "split_manifest_ref",
+    "mapping_manifest_ref"
+  ],
+  "model_artifact_requirements": [
+    "model_artifact_id",
+    "model_config_id",
+    "training_experiment_id",
+    "artifact_hash",
+    "feature_schema_ref",
+    "preprocessing_ref",
+    "threshold_relation_ref"
+  ],
+  "timestamp_clock_requirements": [
+    "clock_source",
+    "timestamp_unit",
+    "monotonic_or_wall_clock_designation",
+    "multi_host_synchronization_assumptions_or_unresolved_marker"
+  ],
+  "system_measurement_provenance": [
+    "sampler_or_tool",
+    "sampling_interval",
+    "target_process_container_or_system_scope",
+    "units",
+    "start_end_relation_to_workload",
+    "monitor_failure_status"
+  ],
+  "privacy_security_large_artifact_boundary": {
+    "forbidden_in_git_or_raw_refs": [
+      "secrets",
+      "credentials",
+      "private_keys",
+      "tokens",
+      "unsafe_network_configuration",
+      "large_packet_captures",
+      "dataset_archives",
+      "model_binaries_when_gitignored"
+    ],
+    "allowed_provenance_forms": [
+      "artifact_path_or_ref",
+      "external_storage_ref",
+      "manifest",
+      "hash",
+      "access_or_provenance_note"
+    ]
+  },
+  "analysis_code_provenance": {
+    "required_for_publication_grade_derived_results": [
+      "analysis_script_or_module",
+      "git_commit",
+      "analysis_config",
+      "generation_command",
+      "source_raw_ids",
+      "dependency_or_environment_ref_where_relevant"
+    ],
+    "spreadsheet_rule": "A manually computed spreadsheet number cannot become a final paper result unless its derivation is reproducibly captured."
+  },
+  "manuscript_traceability_contract": {
+    "chain": [
+      "manuscript_claim",
+      "result_table_or_figure",
+      "derived_output",
+      "analysis_code_and_config",
+      "raw_evidence",
+      "experiment_attempt",
+      "experiment_manifest",
+      "dataset_split_config_model_refs",
+      "git_commit_environment_command"
+    ],
+    "result_bearing_record_fields": [
+      "claim_id",
+      "result_artifact_id",
+      "derived_artifact_id",
+      "experiment_ids",
+      "attempt_ids",
+      "raw_refs",
+      "analysis_code_ref",
+      "protocol_or_metric_id"
+    ],
+    "claim_creation_status": "not_created_by_task_3"
+  },
+  "claim_maturity_vocab": [
+    "LITERATURE",
+    "DESIGN",
+    "IMPLEMENTED",
+    "OBSERVED",
+    "INTERPRETATION",
+    "HYPOTHESIS"
+  ],
+  "claim_maturity_rule": "Claim maturity tracking is descriptive and cannot convert proposed or not_evaluated records into observed results or supported hypotheses.",
+  "raw_derived_interpretation_boundary": "RAW MEASUREMENT != DERIVED METRIC != INTERPRETATION != PAPER CLAIM.",
+  "regeneration_contract": {
+    "formula": "raw evidence + analysis code + config + environment -> derived artifact",
+    "required_records": [
+      "generation_command",
+      "dependencies",
+      "input_refs",
+      "expected_output_ids",
+      "output_hashes"
+    ],
+    "plot_rendering_note": "Numeric and data regeneration is required. Bitwise-identical cosmetic rendering is not required unless later frozen."
+  },
+  "tracer_episode_link": {
+    "episode_id": "EVAL-EP-RQ2-MATCHED-P1-P2-001",
+    "pairing_key_ref": "PAIR-RQ2-POLICY-MATCHED-001",
+    "raw_schema_ref": "RAW-RQ2-MATCHED-POLICY-EPISODE-001",
+    "derived_schema_ref": "DER-RQ2-MATCHED-POLICY-METRICS-001",
+    "readiness_gate_ref": "EVAL-GATE-00"
+  },
+  "unresolved_items": [
+    "exact_primary_metrics",
+    "confidence_level",
+    "ci_method",
+    "exact_statistical_test_branches",
+    "multiplicity_correction",
+    "response_action_utility_semantics",
+    "final_load_points",
+    "rq3_survival",
+    "adaptation_mechanism",
+    "final_dataset_manifests",
+    "final_split_assignments",
+    "final_feature_public_live_equivalence"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "HOMENET_AISS_M5_L1_AUTHORIZATION_V1",
+  "status": "PRE_CREATION_PACKAGE_PENDING_OPERATOR_REVIEW",
+  "git_commit": "a473beb26d8a82cbd850567562125c3baff4bbc9",
+  "experiment_id": "HN-AISS-M5-L1-20261204-a473beb",
+  "scope": {
+    "namespaces": ["hn-aiss-source", "hn-aiss-gateway", "hn-aiss-receiver"],
+    "veth_interfaces": ["ha-s0", "ha-gs", "ha-gr", "ha-r0"],
+    "cidrs": ["10.250.42.0/29", "10.250.42.8/29", "10.250.42.16/29"],
+    "source": "10.250.42.10",
+    "gateway": ["10.250.42.9", "10.250.42.17"],
+    "receiver": "10.250.42.20",
+    "capture_interface": "ha-r0",
+    "bpf_filter": "ip and icmp and src host 10.250.42.10 and dst host 10.250.42.20",
+    "protocol": "ipv4-icmp-echo-request"
+  },
+  "host": {
+    "boot_id": "ee997f7b-7b41-4e0d-b4cf-13f803168d90",
+    "namespace_inode": 4026531833,
+    "baseline_semantic_sha256": "cc86fe69cf4e02d15cb87de5c473579e04d83783ab66f706e8fc667dce17e3ca",
+    "preflight_manifest_sha256": "7557a53462071bd545b407cb1e6fd4b1176047f1a4cb34e47ab1a6062ae01771"
+  },
+  "limits": {"max_duration_seconds": 30, "traffic_only_inside_lab": true},
+  "watchdog": {"implementation": "StageAWatchdog/IpNamespaceBackend", "source_sha256": "9b5643b03b3c1a199177b3679c1c68a2ff06941644dd3c4428121d9e5f3b7ba2", "identity": "PENDING_RUNTIME_PID_AND_HASH", "deadline": "PENDING_OPERATOR_APPROVAL"},
+  "capture": {"executable": "/home/user/Documents/homenet-aiss/.venv/bin/python", "executable_sha256": "2f02aa4f93265e0ad19d8ffaaef9703d515921c14474a451b8e2d83c583ca233", "scapy_sha256": "cf76e841a019cd2b3c38eb659fbdc26fd780f70f8bf8af82b96bb445da415f76", "timestamp_mode": "SO_TIMESTAMPNS_KERNEL_OR_UNKNOWN", "kernel_drop_counter": "PACKET_STATISTICS_OR_UNKNOWN"},
+  "evidence_dir": "/home/user/HN-AISS-M5-L1-20261204-a473beb",
+  "rollback": "Watchdog verifies host identity and owned namespace/interface identities, deletes only approved namespaces, verifies absence and host baseline equality.",
+  "allowed_mutations": ["ip netns add/delete approved names", "ip link add/set/delete approved veths", "namespace-local addresses/routes/loopback", "namespace-local passive capture", "namespace-local bounded ICMP generation"],
+  "forbidden": ["host firewall", "physical interfaces", "default routes", "VPN/WARP/DNS/Docker", "nftables", "tc", "S8 worker", "production worker"],
+  "approval": {"operator": "PENDING_OPERATOR_SIGNATURE", "reviewer": "PENDING_INDEPENDENT_REVIEWER", "approved_at_utc": "PENDING", "expires_at_utc": "PENDING_REGENERATE_AT_APPROVAL", "approved": false}
+}

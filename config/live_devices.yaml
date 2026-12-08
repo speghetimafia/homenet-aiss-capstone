@@ -1,0 +1,34 @@
+# HomeNet-AiSS Controlled Testbed Manual Device Mappings (Template)
+#
+# IMPORTANT NOTICE:
+# This file contains operator-supplied demo mappings only. It is not inferred
+# from OUI and does not establish equivalence to N-BaIoT training-device classes.
+#
+# Boundary Rules:
+#   manufacturer_hint != operator_assigned_device_class != frozen_model_device_class
+#
+# - Unknown devices default to UNKNOWN unless mapped here.
+# - vulnerability_context is a demo operator scenario variable and is NOT
+#   derived from real-world CVE/CVSS assessments.
+
+devices:
+  - mac: "02:00:00:00:00:01"
+    friendly_name: "Testbed Smart Doorbell"
+    operator_assigned_device_class: "TESTBED_DOORBELL"
+    device_importance: 1
+    vulnerability_context: 1
+    notes: "Controlled testbed smart doorbell node (demo operator mapping)"
+
+  - mac: "02:00:00:00:00:02"
+    friendly_name: "Testbed Smart Plug"
+    operator_assigned_device_class: "TESTBED_SMART_PLUG"
+    device_importance: 0
+    vulnerability_context: 0
+    notes: "Controlled testbed smart plug / secondary appliance (demo operator mapping)"
+
+  - mac: "02:00:00:00:00:03"
+    friendly_name: "Testbed Sensor Node"
+    operator_assigned_device_class: "TESTBED_SENSOR_NODE"
+    device_importance: 1
+    vulnerability_context: 0
+    notes: "Controlled testbed sensor controller (demo operator mapping)"

@@ -1,0 +1,127 @@
+{
+  "audit_id": "M4-RQ4-RESULTS-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "F04",
+  "target_section": "Section 6.4: Systems Operating Envelope and Saturation Dynamics (RQ4)",
+  "draft_file": "research/manuscript-evidence/drafts/M4-rq4-results.tex",
+  "audited_git_sha": "ed46d3f3a48d96a35f4f04387b30f76f5c3e98b8",
+  "governing_gate": "research/gates/rq4-extension-readiness.json",
+  "finding_freeze_artifact": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+  "experiment_id": "HN-AISS-R4-20260818-001",
+  "accepted_attempt": "attempt_004",
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "corrections_incorporated": [
+    {
+      "correction_tag": "RQ4_CAPACITY_LANGUAGE_CORRECTION",
+      "description": "Avoided 'tracking capacity' and 'maximum sustainable rate'; replaced with neutral scope-bounded language: 'tested 50 rec/s point approximately tracked offered load', 'at the tested 60 rec/s point persistent backlog was observed', and 'transition is bracketed between the tested 50 and 60 rec/s points.'",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ4_TABLE_LOAD_LABEL_CORRECTION",
+      "description": "Replaced capacity-implying table row labels with neutral numerical offered load points in Table T9.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ4_RSS_SCOPE_CORRECTION",
+      "description": "Qualified worker RSS as within the observed x86_64 benchmark envelope (mean 578.1 +/- 14.5 MB, peak 711.0 +/- 5.2 MB) without over-generalizing across arbitrary unproven operational profiles.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ4_PLATFORM_SCOPE_CORRECTION",
+      "description": "Consistently designated the evaluation host as a tested x86_64 CPU host rather than generic 'edge-class infrastructure.'",
+      "status": "VERIFIED_AND_CORRECTED"
+    }
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M4-CLM-01",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Across the entire benchmark execution, exact record accounting was maintained: 247,995 total records were submitted, 228,774 were accepted and processed, 19,221 were dropped due to queue overflow, and 0 residual records remained in the pipeline.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Record accounting (247,995 / 228,774 / 19,221 / 0)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-02",
+      "claim_type": "OBSERVED",
+      "sentence_text": "At the tested 50 records/s load point, the single-worker pipeline approximately tracked the offered workload with near-zero queue backlog (0.47 +/- 0.36 records) and zero observed DROP_NEW record loss, achieving an empirical completion rate of 49.95 +/- 0.05 records/s (Finding A).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding A (50 rec/s tracking metrics)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-03",
+      "claim_type": "OBSERVED",
+      "sentence_text": "At the tested 60 records/s point, persistent backlog was observed across all 9 devices, characterized by end-of-interval queued records (25.40 +/- 8.02 records), post-interval drain duration (0.44 +/- 0.14 s), completion rate falling below offered load (57.56 +/- 0.72 records/s), and worker CPU core saturation (~100%) (Finding B).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding B (60 rec/s saturation onset metrics)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-04",
+      "claim_type": "OBSERVED",
+      "sentence_text": "These observations bracket the empirical saturation transition of the single-worker decision pipeline between the tested 50 and 60 records/s load points (Finding C).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding C (Saturation bracket 50-60 rec/s)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-05",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Under sustained higher offered loads (80 to 200 records/s), processing completion reached a descriptive plateau of approximately 57–58 records/s (Finding D).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding D (Descriptive completion plateau)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-06",
+      "claim_type": "OBSERVED",
+      "sentence_text": "When offered load reached 200 records/s, the 1,000-record queue capacity was completely saturated... Across all 9 devices, macro input-record drop loss reached 21.36 +/- 0.40% (19,221 total dropped records across the benchmark) (Finding E).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding E (DROP_NEW loss at 200 rec/s)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-07",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Decomposing response times indicates that per-record worker service time remained stable across all loads, with medians ranging tightly between 16.9 ms and 17.6 ms. In contrast, 99th-percentile queue wait time escalated by over four orders of magnitude, rising from 0.67 ms at 1 rec/s to 55.80 ms at 50 rec/s, and reaching 17.34 s at 200 rec/s (Finding F).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding F (Service vs queue latency dynamics)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-08",
+      "claim_type": "OBSERVED",
+      "sentence_text": "The resident set size (RSS) of the isolated S4 worker process remained within the observed x86_64 benchmark envelope, averaging 578.1 +/- 14.5 MB across the evaluated conditions and reaching a peak of 711.0 +/- 5.2 MB under severe queue saturation at 200 rec/s (Finding G).",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Finding G (Worker RSS mean and peak)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-09",
+      "claim_type": "HYPOTHESIS",
+      "sentence_text": "Because no formal numerical acceptability threshold was pre-registered prior to benchmark execution, H5 is classified as H5_NOT_FORMALLY_TESTABLE_AGAINST_PREDEFINED_ACCEPTABILITY_THRESHOLD.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "H5 hypothesis disposition",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M4-CLM-10",
+      "claim_type": "DESIGN",
+      "sentence_text": "We explicitly delineate the system boundary of this evaluation: the S4 decision core benchmark measures the integrated Python preprocessing, Isolation Forest inference, Autoencoder inference, and consensus-gated response policy evaluation under synthetic queue replay on a verified x86_64 CPU host. It intentionally excludes physical network packet capture, live 115-feature extraction, external database/API logging, and downstream network firewall/VLAN actuation.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "Evaluation boundaries and synthetic input loss characterization",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_maximum_capacity_overclaims": true,
+    "no_live_packet_loss_confusion": true,
+    "no_line_rate_claims": true,
+    "no_jetson_extrapolation": true,
+    "no_post_hoc_h5_acceptance": true
+  },
+  "overall_audit_summary": "Block M4 passes corrected source-backed scientific audit. Exact load labels, bracketed transition language, RSS envelope bounds, and x86 platform designations match frozen findings."
+}

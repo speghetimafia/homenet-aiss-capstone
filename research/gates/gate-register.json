@@ -1,0 +1,1258 @@
+{
+  "record_id": "phase0-gate-register-00",
+  "record_kind": "phase0_gate_register",
+  "schema_version": "1.0.0",
+  "record_version": 9,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "passed",
+  "research_gate_status": "approved",
+  "hypothesis_outcome": "not_evaluated",
+  "gate_status": "approved",
+  "decision_evidence": {
+    "engineering_acceptance": [
+      "GSD-PHASE0-VALIDATORS-PASS",
+      "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+    ],
+    "research_gate": [
+      "HUMAN-PHASE0-APPROVAL-20260815",
+      "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+    ],
+    "hypothesis": []
+  },
+  "gate_ref": "phase0-gate-register-00",
+  "created_by_plan": "00-06",
+  "created_date": "2026-08-14",
+  "scope": "Plan 00-06 Task 3 request-revisions checkpoint with R1 N-BaIoT dataset-specific acquisition/mapping evidence recorded; all gates remain pending.",
+  "status_separation_rule": "Engineering acceptance does not imply research-gate approval, hypothesis support, publication evidence, scientific validation, or paper claim validity.",
+  "change_control_rule_ref": "D-16-CHANGE-CONTROL-00",
+  "review_outcomes": [
+    "APPROVE_LOCKS_PLUS_RQ3_SURVIVES",
+    "APPROVE_LOCKS_PLUS_RQ3_DEFERRED",
+    "REQUEST_REVISIONS"
+  ],
+  "approval_assumption": "One human checkpoint may approve the core locks together only when every underlying gate has zero blockers. If any core lock has a blocker, the packet routes to REQUEST_REVISIONS.",
+  "common_change_control": {
+    "change_control_id": "D-16-CHANGE-CONTROL-00",
+    "post_approval_scientific_contract_change_requires": [
+      "new artifact version",
+      "new SHA-256",
+      "rationale",
+      "change description",
+      "methodology impact assessment",
+      "implementation impact assessment",
+      "experiment impact assessment",
+      "paper-claim impact assessment",
+      "affected gate IDs",
+      "human re-review decision"
+    ],
+    "silent_in_place_methodology_edits": "prohibited",
+    "engineering_only_change_rule": "Engineering-only changes that genuinely do not affect a frozen scientific contract may be handled separately only when the distinction and non-impact rationale are explicit."
+  },
+  "records": [
+    {
+      "record_id": "LIT-GATE-00",
+      "record_kind": "literature_lock_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 2,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Review the bounded literature, nearest-work, novelty-threat, comparator, contradiction, residual-uncertainty, gap-chain, and provisional research-position evidence.",
+      "dependencies": [
+        "00-02"
+      ],
+      "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "governed_artifacts": [
+        {
+          "path": "research/literature/literature-matrix.md",
+          "sha256": "2f91d380c591e601b0a085452ffd72e81d369089f61a4dff0ee32875c385498e",
+          "artifact_role": "bounded literature matrix and gap-chain evidence",
+          "source_gate_relation": "governed_literature_source",
+          "version_or_status": "Plan 00-02 literature-ready; gate pending"
+        },
+        {
+          "path": "research/literature/search-log.md",
+          "sha256": "edb11f3cb529c45e241fb100dee756abb30826c0ffa4fca21da163ab28d90096",
+          "artifact_role": "canonical bounded search log",
+          "source_gate_relation": "governed_literature_source",
+          "version_or_status": "Plan 00-02 literature-ready; canonical repository path"
+        },
+        {
+          "path": "research/literature/nearest-work-dossier.md",
+          "sha256": "58f1f8ff270141f31a019a1bbfca685471e5a1454843d5685a9add6c25dc81ee",
+          "artifact_role": "nearest-work, novelty-threat, comparator, overlap, contradiction, and residual-uncertainty dossier",
+          "source_gate_relation": "governed_literature_source",
+          "version_or_status": "Plan 00-02 literature-ready; gate pending"
+        },
+        {
+          "path": "research/position/research-position.md",
+          "sha256": "214b5d7d7012f1d5de38d0370674f702822f078e4ce963058220786809bd13ee",
+          "artifact_role": "provisional research-position dossier",
+          "source_gate_relation": "governed_position_source",
+          "version_or_status": "RQ1/RQ2/RQ3, H1/H2/H3, and contributions provisional"
+        },
+        {
+          "path": "research/gates/literature-lock.json",
+          "sha256": "8fdd9f13dceb05699e7a87e563153ac6e78a06294d8a44f7a4fc2a4aac0bb82a",
+          "artifact_role": "literature-lock source record",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "literature_readiness_status ready_to_close_00_02; research_gate_status pending"
+        }
+      ],
+      "freeze_criteria": [
+        {
+          "id": "D03-FREEZE-01",
+          "criterion": "nearest prior work is identifiable",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-02",
+          "criterion": "major novelty threats documented",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-03",
+          "criterion": "each retained research direction has literature motivation",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-04",
+          "criterion": "each contribution candidate has a meaningful comparator",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-05",
+          "criterion": "claimed gaps are evidence-backed",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-06",
+          "criterion": "contradictions or overlapping prior work reconciled",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        },
+        {
+          "id": "D03-FREEZE-07",
+          "criterion": "remaining literature uncertainty unlikely to materially change RQs or experiment design",
+          "ready": true,
+          "blocker_refs": [],
+          "status": "ready_for_human_review_not_approved"
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [
+        "RU-0001",
+        "RU-0002",
+        "RU-0003",
+        "RU-0004",
+        "RU-0005",
+        "RU-0006",
+        "RU-0007",
+        "RU-0008",
+        "RU-0009",
+        "RU-0010",
+        "RU-0011",
+        "RU-0012",
+        "RU-0013",
+        "RU-0014",
+        "RU-0015",
+        "RU-0016",
+        "RU-0017",
+        "RU-0018",
+        "RU-0019"
+      ],
+      "non_blocking_limitations": [
+        "Literature evidence narrows RQ1/RQ2/RQ3 but does not support hypotheses.",
+        "RQ3 disposition is separate and still pending."
+      ],
+      "future_implementation_details": [
+        "Exact detector, dataset, split, policy, and evaluation implementation choices belong to later gates."
+      ],
+      "unlocks_if_approved": [
+        "Later review may rely on this exact literature evidence snapshot.",
+        "Final Phase 0 wording may use narrowed literature boundaries subject to other gates."
+      ],
+      "does_not_unlock": [
+        "hypothesis support",
+        "dataset/split/feature/model/threshold/policy freeze",
+        "live capture or live network action",
+        "deception/adaptation implementation",
+        "Phase 1 start"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded."
+    },
+    {
+      "record_id": "EXP-GATE-00",
+      "record_kind": "experiment_contract_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 2,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Review whether dataset, mapping, split/leakage, feature/public-live, preprocessing, model, threshold, detector-reliability, and response-policy contracts are ready to freeze.",
+      "dependencies": [
+        "LIT-GATE-00",
+        "00-03"
+      ],
+      "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "governed_artifacts": [
+        {
+          "path": "research/contracts/dataset-registry.json",
+          "sha256": "b951429d8eff3f2679917ba0e81253d3189d0e2522961bd089ac50e025b2aab1",
+          "artifact_role": "dataset identity, role, source/access, and manifest/hash contract",
+          "source_gate_relation": "experiment_contract_source",
+          "version_or_status": "proposed",
+          "status": "proposed-with-nbaiot-manifest-evidence"
+        },
+        {
+          "path": "research/contracts/mapping-contract.json",
+          "sha256": "b41e2df3ee7dea980813cf39b50e21ad9f50e10a3d5de18becc84b0f20ec038d",
+          "artifact_role": "device/class, attack-family/variant, label, ambiguity, and exclusion mapping contract",
+          "source_gate_relation": "experiment_contract_source",
+          "version_or_status": "proposed",
+          "status": "proposed-with-nbaiot-mapping-evidence"
+        },
+        {
+          "path": "research/contracts/split-leakage-contract.json",
+          "sha256": "8a2015b044dc1b948ec3df3c128d5f76248539b0556dbc6de8cdab8c730015e7",
+          "artifact_role": "train/validation/final-test, held-out, grouping, and leakage contract",
+          "source_gate_relation": "experiment_contract_source",
+          "version_or_status": "proposed-with-unresolved-decisions",
+          "status": "proposed-with-nbaiot-split-blocker"
+        },
+        {
+          "path": "research/contracts/feature-public-live-contract.json",
+          "sha256": "76c4f81a4d3b684ecd2e33f6d5ca144a67ad3423e7e723a61bf59d4e39917bc8",
+          "artifact_role": "feature schema and public-to-live mapping contract",
+          "source_gate_relation": "experiment_contract_source",
+          "version_or_status": "proposed-with-unresolved-decisions",
+          "status": "proposed-with-nbaiot-public-schema-evidence"
+        },
+        {
+          "path": "research/contracts/model-threshold-policy-contract.json",
+          "sha256": "a65d6121d37ed0108cff65b86443047c6e0a63caa1a3c37cc4075f73b4c450fc",
+          "artifact_role": "preprocessing, model, threshold, reliability-proxy, and policy procedure contract",
+          "source_gate_relation": "experiment_contract_source",
+          "version_or_status": "proposed-with-unresolved-decisions",
+          "status": "proposed-with-unresolved-decisions"
+        },
+        {
+          "path": "research/gates/experiment-contract-readiness.json",
+          "sha256": "a957d73869f44e73320d28d18df9339f89aa1c70dea4ec35537f53d785ac0aed",
+          "artifact_role": "experiment-contract readiness gate source",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "readiness_status pending",
+          "status": "readiness_status pending; R1 N-BaIoT evidence recorded"
+        }
+      ],
+      "freeze_criteria": [
+        {
+          "id": "EXP-FREEZE-01",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-02",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-03",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-04",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-05",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-06",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-07",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-08",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-09",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-10",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-11",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-12",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-13",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EXP-FREEZE-14",
+          "ready": true,
+          "blocker_refs": []
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [],
+      "non_blocking_limitations": [
+        "Retained datasets are retained with limitations, not approved final evidence sources."
+      ],
+      "future_implementation_details": [
+        "Dataset acquisition occurs outside git; implementation may consume only approved manifests later."
+      ],
+      "unlocks_if_approved": [
+        "Frozen experiment-contract choices may guide Phase 1/2 reproducibility and observation work."
+      ],
+      "does_not_unlock": [
+        "final-test access",
+        "live network action",
+        "hypothesis support",
+        "publication-grade results"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded.",
+      "r1_dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": {
+          "dataset_manifest": "SATISFIED",
+          "mapping_taxonomy": "SATISFIED for device/family/subtype provenance mapping",
+          "feature_internal_schema_consistency": "SATISFIED",
+          "live_feature_equivalence": "NOT ESTABLISHED",
+          "final_split": "TRUE BLOCKER UNRESOLVED"
+        },
+        "global_dataset_manifest_blocker_remains": true,
+        "remaining_manifest_required_datasets": [
+          "DS-IOT23-V2",
+          "DS-TONIOT-UNSW-2021",
+          "DS-EDGEIIOTSET-2022"
+        ]
+      }
+    },
+    {
+      "record_id": "FINALTEST-GATE-00",
+      "record_kind": "final_test_freeze_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Ensure final-test evidence remains untouched until all permitted selections are frozen.",
+      "dependencies": [
+        "EXP-GATE-00",
+        "EVAL-GATE-00"
+      ],
+      "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "governed_artifacts": [
+        {
+          "path": "research/contracts/split-leakage-contract.json",
+          "sha256": "8a2015b044dc1b948ec3df3c128d5f76248539b0556dbc6de8cdab8c730015e7",
+          "artifact_role": "final-test assignment and leakage boundary source",
+          "source_gate_relation": "final_test_boundary_source",
+          "version_or_status": "proposed-with-unresolved-decisions"
+        },
+        {
+          "path": "research/contracts/model-threshold-policy-contract.json",
+          "sha256": "a65d6121d37ed0108cff65b86443047c6e0a63caa1a3c37cc4075f73b4c450fc",
+          "artifact_role": "selection/freeze prohibition source",
+          "source_gate_relation": "final_test_boundary_source",
+          "version_or_status": "proposed-with-unresolved-decisions"
+        },
+        {
+          "path": "research/evaluation/evaluation-protocol.md",
+          "sha256": "fe75ff308d3bf8fffe79d787cb4786eb3540944b792344a7cc0ce9dbfc51fb35",
+          "artifact_role": "evaluation-only final-test protocol source",
+          "source_gate_relation": "final_test_boundary_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/gates/experiment-contract-readiness.json",
+          "sha256": "a957d73869f44e73320d28d18df9339f89aa1c70dea4ec35537f53d785ac0aed",
+          "artifact_role": "EXP-FREEZE-06 and EXP-FREEZE-14 final-test criteria source",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "readiness_status pending"
+        }
+      ],
+      "prohibited_final_test_influence": [
+        "preprocessing fitting",
+        "feature selection",
+        "model selection",
+        "hyperparameter selection",
+        "threshold selection",
+        "ensemble normalization or weighting",
+        "reliability-proxy selection",
+        "policy parameter selection",
+        "action-cost or utility selection",
+        "ablation selection",
+        "statistical-test selection",
+        "adaptation mechanism selection"
+      ],
+      "freeze_criteria": [
+        {
+          "id": "FINALTEST-FREEZE-01",
+          "ready": true,
+          "blocker_refs": [],
+          "criterion": "Exact final-test split assignments are approved."
+        },
+        {
+          "id": "FINALTEST-FREEZE-02",
+          "ready": true,
+          "blocker_refs": [],
+          "criterion": "Final-test data is evaluation-only and cannot influence selection decisions."
+        },
+        {
+          "id": "FINALTEST-FREEZE-03",
+          "ready": true,
+          "blocker_refs": [],
+          "criterion": "All selections that final-test data must not influence are frozen before final-test access."
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [],
+      "non_blocking_limitations": [],
+      "future_implementation_details": [
+        "Final-test data handling can be implemented later only from the locked split/evaluation contract."
+      ],
+      "unlocks_if_approved": [
+        "Future final-test manifests may be treated as protected evaluation-only artifacts."
+      ],
+      "does_not_unlock": [
+        "final-test evaluation before model/policy/statistics freeze",
+        "threshold tuning against final test",
+        "hypothesis support"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded."
+    },
+    {
+      "record_id": "EVAL-GATE-00",
+      "record_kind": "evaluation_statistics_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 2,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Review metric, statistical, ablation, evidence-ledger, raw/derived, failure-preservation, and manuscript traceability protocol.",
+      "dependencies": [
+        "EXP-GATE-00"
+      ],
+      "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "governed_artifacts": [
+        {
+          "path": "research/evaluation/metric-dictionary.json",
+          "sha256": "738002235757628d428aabead844899869315c4e424f9aa62f4a92c1f7c93730",
+          "artifact_role": "metric dictionary",
+          "source_gate_relation": "evaluation_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/evaluation/evaluation-protocol.md",
+          "sha256": "fe75ff308d3bf8fffe79d787cb4786eb3540944b792344a7cc0ce9dbfc51fb35",
+          "artifact_role": "pre-result evaluation and statistical protocol",
+          "source_gate_relation": "evaluation_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/evaluation/ablation-matrix.json",
+          "sha256": "b7caeadd7e2dc6984d2f04eb6c2daa2975967be969dfd0a0a0b6adf1d44a15ed",
+          "artifact_role": "candidate ablation matrix",
+          "source_gate_relation": "evaluation_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/reproducibility/evidence-ledger-contract.json",
+          "sha256": "7414f40921cc2cf5293724f7b42279c600ef21f8748b239738d75edb5b7c913c",
+          "artifact_role": "publication-grade evidence-ledger contract",
+          "source_gate_relation": "reproducibility_source",
+          "version_or_status": "task3-proposed"
+        },
+        {
+          "path": "research/reproducibility/raw-derived-protocol.md",
+          "sha256": "5bf3f3110761c31cab49b0e46e80447c004e151e861cadcf91068fdf4232639b",
+          "artifact_role": "raw/derived/failure/regeneration protocol",
+          "source_gate_relation": "reproducibility_source",
+          "version_or_status": "task3-proposed"
+        },
+        {
+          "path": "research/gates/evaluation-readiness.json",
+          "sha256": "6807d53d7f33caed5fb0414548a4f866e61a79a3f9ff22eeb60ba27ef982d27a",
+          "artifact_role": "evaluation-readiness gate source",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "readiness_status pending",
+          "status": "readiness_status pending; N-BaIoT dataset-specific evaluation blockers annotated"
+        }
+      ],
+      "freeze_criteria": [
+        {
+          "id": "EVAL-FREEZE-01",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-02",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-03",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-04",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-05",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-06",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "EVAL-FREEZE-07",
+          "ready": true,
+          "blocker_refs": []
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [],
+      "non_blocking_limitations": [
+        "Protocol completeness does not create result values or publication evidence."
+      ],
+      "future_implementation_details": [
+        "Exact analysis code and regenerated figures/tables are Phase 1/3/6 work after lock approval."
+      ],
+      "unlocks_if_approved": [
+        "Later phases may implement evaluation harnesses against this approved protocol."
+      ],
+      "does_not_unlock": [
+        "post-hoc test selection",
+        "publication claims",
+        "hypothesis support",
+        "final-test tuning"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded.",
+      "r1_dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": {
+          "dataset_manifest": "SATISFIED",
+          "split_assignments": "UNRESOLVED",
+          "feature_equivalence": "NOT ESTABLISHED"
+        },
+        "global_evaluation_blockers_remain": [
+          "UR-EVAL-DATASET-MANIFESTS-001",
+          "UR-EVAL-SPLIT-ASSIGNMENTS-001",
+          "UR-EVAL-FEATURE-EQUIVALENCE-001"
+        ]
+      }
+    },
+    {
+      "record_id": "SAFETY-GATE-00",
+      "record_kind": "safety_approval_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Review isolated-testbed, passive capture, action semantics, terminology, data handling, safety controls, and approval boundary.",
+      "dependencies": [
+        "00-05"
+      ],
+      "decision_authority": "Human safety/scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "governed_artifacts": [
+        {
+          "path": "research/safety/safety-validity-contract.md",
+          "sha256": "396cc9d378c9c9ec30cc577d3a1ccab76c2c1b6d1cbf417189be276f8920b154",
+          "artifact_role": "safety, topology, action, evidence, and approval contract",
+          "source_gate_relation": "safety_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/safety/terminology-glossary.json",
+          "sha256": "58cf5103e82962c412d2e31a3a90ad3032a609e3fb167c85fef9ed118b0dd99c",
+          "artifact_role": "terminology rules and prohibited-overclaim controls",
+          "source_gate_relation": "safety_source",
+          "version_or_status": "task2-proposed"
+        },
+        {
+          "path": "research/gates/safety-rq3-readiness.json",
+          "sha256": "e5633e02656a79c697ea752226a8631674932b7efdfc747a7fc2af59d1212f99",
+          "artifact_role": "safety/RQ3 readiness gate source",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "safety_gate_status pending"
+        }
+      ],
+      "preserved_boundaries": [
+        "Passive gateway/bridge and managed-switch SPAN/mirror are preferred.",
+        "ARP spoofing is non-default and separately gated.",
+        "BLOCK_CONTAIN does not mean VLAN quarantine.",
+        "Detector consensus does not mean experimentally validated calibrated confidence.",
+        "Vendor/OUI heuristic is not exact device CVE/CVSS attribution.",
+        "Confirmed malicious/adversarial evidence must not enter trusted-benign normality training without an approved exception experiment."
+      ],
+      "freeze_criteria": [
+        {
+          "id": "SAFETY-FREEZE-01",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-02",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-03",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-04",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-05",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-06",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-07",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-08",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-09",
+          "ready": true,
+          "blocker_refs": []
+        },
+        {
+          "id": "SAFETY-FREEZE-10",
+          "ready": true,
+          "blocker_refs": []
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [],
+      "non_blocking_limitations": [
+        "Safety contract is complete for review, not approved for runtime."
+      ],
+      "future_implementation_details": [
+        "Exact interfaces, subnets, action actuator implementation, and deception endpoint details are later implementation work after approval."
+      ],
+      "unlocks_if_approved": [
+        "Later isolated-testbed implementation planning may use the approved safety boundary."
+      ],
+      "does_not_unlock": [
+        "live network control",
+        "active testing without exact topology approval",
+        "deception implementation",
+        "publication evidence"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded."
+    },
+    {
+      "record_id": "RQ3-GATE-00",
+      "record_kind": "rq3_disposition_gate_register_entry",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "passed",
+      "research_gate_status": "approved",
+      "hypothesis_outcome": "not_evaluated",
+      "gate_status": "approved",
+      "decision_evidence": {
+        "engineering_acceptance": [
+          "GSD-PHASE0-VALIDATORS-PASS",
+          "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+        ],
+        "research_gate": [
+          "HUMAN-PHASE0-APPROVAL-20260815",
+          "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+        ],
+        "hypothesis": []
+      },
+      "gate_ref": "phase0-gate-register-00",
+      "purpose": "Review the RQ3 survives/deferred disposition separately from safety approval and core locks.",
+      "dependencies": [
+        "LIT-GATE-00",
+        "EXP-GATE-00",
+        "EVAL-GATE-00",
+        "SAFETY-GATE-00"
+      ],
+      "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+      "decision_option": "approve-locks-plus-rq3-deferred",
+      "decision_timestamp": "2026-08-15T01:20:04+05:30",
+      "current_proposed_disposition": "deferred",
+      "final_rq3_decision": "approved_as_deferred",
+      "governed_artifacts": [
+        {
+          "path": "research/adaptation/adaptation-contract.json",
+          "sha256": "0a53e1a80bcc412879eaee433ef026e51ef7d3d6fe72df423c915673c9cfcc9d",
+          "artifact_role": "inactive proposed adaptation contract and provenance barrier",
+          "source_gate_relation": "rq3_source",
+          "version_or_status": "inactive_deferred_proposed"
+        },
+        {
+          "path": "research/adaptation/rq3-disposition.json",
+          "sha256": "7657dfc8c83a4c7a540d74689eb84874e0164ed7a1f97f811f97ef475aedf0f5",
+          "artifact_role": "proposed RQ3 deferral record",
+          "source_gate_relation": "rq3_source",
+          "version_or_status": "proposed_disposition deferred; rq3_status provisional"
+        },
+        {
+          "path": "research/gates/safety-rq3-readiness.json",
+          "sha256": "e5633e02656a79c697ea752226a8631674932b7efdfc747a7fc2af59d1212f99",
+          "artifact_role": "safety/RQ3 readiness and D-27 predicate source",
+          "source_gate_relation": "governed_gate_source",
+          "version_or_status": "rq3_gate_status pending"
+        }
+      ],
+      "d27_predicate_outcomes": [
+        {
+          "id": "D27-LITERATURE-UNRESOLVED-QUESTION",
+          "outcome": "partially_satisfied_bounded_residue_only"
+        },
+        {
+          "id": "D27-LEAKAGE-SAFE-REPRODUCIBLE-DESIGN",
+          "outcome": "not_satisfied_critical_blocker"
+        },
+        {
+          "id": "D27-CAPSTONE-SCOPE-FEASIBILITY",
+          "outcome": "not_satisfied"
+        },
+        {
+          "id": "D27-REPRODUCIBILITY-FEASIBILITY",
+          "outcome": "partially_satisfied_but_blocked"
+        },
+        {
+          "id": "D27-SAFETY-FEASIBILITY",
+          "outcome": "satisfied_as_contract_pending_approval"
+        }
+      ],
+      "blockers": [],
+      "residual_uncertainties": [
+        "If deferral is approved, RQ3 becomes future work rather than an active result claim.",
+        "If survival is approved, D-28 through D-36 must be completed before implementation."
+      ],
+      "non_blocking_limitations": [
+        "Current proposal defers RQ3 without invalidating RQ1/RQ2."
+      ],
+      "future_implementation_details": [
+        "Any later deception service remains replaceable behind the evidence interface."
+      ],
+      "if_deferred_approved_later": [
+        "adaptation research implementation remains blocked",
+        "H3 remains not_evaluated unless the project formally removes or reframes it",
+        "no RQ3 experimental contribution may appear in Results",
+        "RQ3 may be future work",
+        "deception may only remain as a separately justified system capability"
+      ],
+      "if_survives_approved_later": [
+        "Complete D-28 through D-36 before implementation.",
+        "Do not fabricate missing survival evidence from the current deferral proposal."
+      ],
+      "does_not_unlock": [
+        "adaptation implementation",
+        "deception implementation",
+        "H3 support",
+        "RQ3 result claims"
+      ],
+      "decision_rationale": "Request revisions because one or more core Phase 0 gates have nonzero blockers; no partial approval is recorded."
+    }
+  ],
+  "high_severity_threat_closure": [
+    {
+      "threat_id": "T-HIGH-01",
+      "description": "methodology drift",
+      "source": "D-16",
+      "mitigation_ref": "D-16-CHANGE-CONTROL-00",
+      "mitigation_status": "mitigated_by_contract_pending_approval",
+      "residual_risk": "post-approval edits require re-review",
+      "blocker_status": "not_blocking_if_D16_approved",
+      "owning_gate": "all"
+    },
+    {
+      "threat_id": "T-HIGH-02",
+      "description": "final-test leakage",
+      "source": "D-10/D-13/final-test gate",
+      "mitigation_ref": "FINALTEST-GATE-00",
+      "mitigation_status": "partially_mitigated_blocked_until_splits_and_selection_freeze",
+      "residual_risk": "final split assignments unresolved",
+      "blocker_status": "BLOCKER",
+      "owning_gate": "FINALTEST-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-03",
+      "description": "duplicate/session/scenario/device leakage",
+      "source": "split-leakage contract",
+      "mitigation_ref": "BLK-EXP-FINAL-SPLITS-001",
+      "mitigation_status": "blocked_until_exact_assignments",
+      "residual_risk": "grouping not final",
+      "blocker_status": "BLOCKER",
+      "owning_gate": "EXP-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-04",
+      "description": "malicious-to-benign training contamination",
+      "source": "SV-05/D-33",
+      "mitigation_ref": "SAFETY-FREEZE-03",
+      "mitigation_status": "mitigated_by_data_zone_contract_pending_approval",
+      "residual_risk": "future exception experiments require approval",
+      "blocker_status": "not_blocking_if_safety_approved",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-05",
+      "description": "detector-consensus overclaim",
+      "source": "SV-02",
+      "mitigation_ref": "TERM-DETECTOR-AGREEMENT-001",
+      "mitigation_status": "mitigated_by_terminology_validator",
+      "residual_risk": "future paper wording must preserve caveat",
+      "blocker_status": "not_blocking_if_safety_approved",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-06",
+      "description": "vendor vulnerability precision overclaim",
+      "source": "SV-03",
+      "mitigation_ref": "TERM-VULN-CONTEXT-001",
+      "mitigation_status": "mitigated_by_terminology_contract",
+      "residual_risk": "exact attribution remains out of scope",
+      "blocker_status": "not_blocking_if_safety_approved",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-07",
+      "description": "BLOCK/VLAN terminology overclaim",
+      "source": "SV-04",
+      "mitigation_ref": "TERM-NETWORK-ACTION-001",
+      "mitigation_status": "mitigated_by_action_semantics",
+      "residual_risk": "future UI/docs must avoid VLAN quarantine wording",
+      "blocker_status": "not_blocking_if_safety_approved",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-08",
+      "description": "untrusted metadata/provenance",
+      "source": "mapping/evidence contracts",
+      "mitigation_ref": "BLK-EXP-DATASET-MANIFESTS-001",
+      "mitigation_status": "blocked_until_manifests_and_label_sources_approved",
+      "residual_risk": "source packages not finalized",
+      "blocker_status": "BLOCKER",
+      "owning_gate": "EXP-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-09",
+      "description": "missing artifact hashes",
+      "source": "gate register",
+      "mitigation_ref": "governed_artifacts",
+      "mitigation_status": "mitigated_for_current_packet",
+      "residual_risk": "hash drift requires D-16",
+      "blocker_status": "not_blocking",
+      "owning_gate": "all"
+    },
+    {
+      "threat_id": "T-HIGH-10",
+      "description": "dirty-tree publication evidence",
+      "source": "D-22",
+      "mitigation_ref": "evidence-ledger-contract-00",
+      "mitigation_status": "mitigated_by_contract_pending_approval",
+      "residual_risk": "no publication-grade runs yet",
+      "blocker_status": "not_blocking_for_phase0_packet",
+      "owning_gate": "EVAL-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-11",
+      "description": "failed-run deletion or overwrite",
+      "source": "D-21",
+      "mitigation_ref": "raw-derived-protocol.md",
+      "mitigation_status": "mitigated_by_preservation_contract",
+      "residual_risk": "future tooling must enforce",
+      "blocker_status": "not_blocking_if_eval_approved",
+      "owning_gate": "EVAL-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-12",
+      "description": "post-hoc statistical test selection",
+      "source": "EM-04",
+      "mitigation_ref": "UR-EVAL-STATISTICAL-BRANCH-001",
+      "mitigation_status": "blocked_until_exact_branch_approved",
+      "residual_risk": "branch selection unresolved",
+      "blocker_status": "BLOCKER",
+      "owning_gate": "EVAL-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-13",
+      "description": "post-hoc run exclusion",
+      "source": "evidence ledger",
+      "mitigation_ref": "evidence-ledger-contract-00.failure_preservation_policy",
+      "mitigation_status": "mitigated_by_status_and_exclusion_contract",
+      "residual_risk": "future runs must preserve failed evidence",
+      "blocker_status": "not_blocking_if_eval_approved",
+      "owning_gate": "EVAL-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-14",
+      "description": "unsafe active topology",
+      "source": "SV-06",
+      "mitigation_ref": "UR-SAFETY-ARP-EXCEPTION-001",
+      "mitigation_status": "blocked_without_exception_approval",
+      "residual_risk": "active topology not default",
+      "blocker_status": "BLOCKER_if_exception_needed",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-15",
+      "description": "uncontrolled network actions",
+      "source": "SV-01/SV-04",
+      "mitigation_ref": "UR-SAFETY-ENFORCEMENT-IMPLEMENTATION-001",
+      "mitigation_status": "blocked_until_runtime_controls",
+      "residual_risk": "runtime actuator not implemented",
+      "blocker_status": "BLOCKER_for_live_action",
+      "owning_gate": "SAFETY-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-16",
+      "description": "deception/adaptation scope creep",
+      "source": "D-26/D-36",
+      "mitigation_ref": "RQ3-GATE-00",
+      "mitigation_status": "blocked_by_pending_RQ3_decision",
+      "residual_risk": "future work must honor disposition",
+      "blocker_status": "BLOCKER",
+      "owning_gate": "RQ3-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-17",
+      "description": "RQ3 forced survival",
+      "source": "D-27",
+      "mitigation_ref": "rq3-disposition-00",
+      "mitigation_status": "mitigated_by_deferred_proposal_pending_approval",
+      "residual_risk": "Task 3 must decide explicitly",
+      "blocker_status": "BLOCKER_until_RQ3_decision",
+      "owning_gate": "RQ3-GATE-00"
+    },
+    {
+      "threat_id": "T-HIGH-18",
+      "description": "engineering Ship conflated with research approval",
+      "source": "MF-05",
+      "mitigation_ref": "status_separation_rule",
+      "mitigation_status": "mitigated_by_schema_and_validator",
+      "residual_risk": "human packet must preserve wording",
+      "blocker_status": "not_blocking",
+      "owning_gate": "all"
+    }
+  ],
+  "task3_decision_checkpoint": {
+    "decision_option": "request-revisions",
+    "decision_timestamp": "2026-08-15T01:20:04+05:30",
+    "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+    "reviewer_signal": "Human verification for Plan 00-06 Task 2: TASK 2 APPROVED; Task 3 decision request-revisions.",
+    "reviewed_packet_commit": "c88736b40f7e013bff6cffc41fdb1bfc04dc9cf1",
+    "rationale": "The Task 2 approval packet is source-complete and auditable, but multiple core Phase 0 gates contain nonzero blockers. Under the Plan 00-06 approval rule, an approval option is valid only when every underlying approved core gate has zero blockers. This is a targeted revision request, not rejection of the research program.",
+    "gate_blocker_counts": {
+      "LIT-GATE-00": 0,
+      "EXP-GATE-00": 10,
+      "FINALTEST-GATE-00": 7,
+      "EVAL-GATE-00": 11,
+      "SAFETY-GATE-00": 6,
+      "RQ3-GATE-00": 6
+    },
+    "reviewed_hash_snapshot": [
+      {
+        "path": "research/gates/gate-register.json",
+        "sha256": "d0db66985fda16e2e14b4a6205ec840a650aedc6f2f6e2a50d780f619e594460",
+        "snapshot_relation": "reviewed Task 2 packet before Task 3 decision recording"
+      },
+      {
+        "path": "research/gates/phase0-approval.md",
+        "sha256": "0e60d7815ff1692b5c63ea094031ecfa3e54cd57d814660ccdbb5cea6831c84c",
+        "snapshot_relation": "reviewed Task 2 packet before Task 3 decision recording"
+      },
+      {
+        "path": "research/gates/source-coverage-audit.md",
+        "sha256": "7172201b7bbcf315f2b70d1f2f84ce1f3c0ebd2f6f3cca26459efa1e554c3a26",
+        "snapshot_relation": "reviewed Task 2 source audit"
+      },
+      {
+        "path": "research/gates/literature-lock.json",
+        "sha256": "a9272c852e62c24ad5410db149940e4c44dace7feae2842570bcc8e79f1d2e25",
+        "snapshot_relation": "governed source gate"
+      },
+      {
+        "path": "research/gates/experiment-contract-readiness.json",
+        "sha256": "ade3af3f00371888d7cab6fc16e955080f1b15842a85efb97eb0e4322c97833f",
+        "snapshot_relation": "governed source gate"
+      },
+      {
+        "path": "research/gates/evaluation-readiness.json",
+        "sha256": "f7a978c5e16c8b302984decc9400306b75ea70cf70b8e1afd50e8a5d173f88ee",
+        "snapshot_relation": "governed source gate"
+      },
+      {
+        "path": "research/gates/safety-rq3-readiness.json",
+        "sha256": "ede2e37c33ef178c3a11b7e356d2d230954e0ca998eea5c092037cc67eecb791",
+        "snapshot_relation": "governed source gate"
+      },
+      {
+        "path": "research/adaptation/rq3-disposition.json",
+        "sha256": "7657dfc8c83a4c7a540d74689eb84874e0164ed7a1f97f811f97ef475aedf0f5",
+        "snapshot_relation": "governed RQ3 proposal source"
+      }
+    ],
+    "revision_principle": "A later revision must classify each blocker as TRUE_PHASE0_FREEZE_BLOCKER, PROCEDURE_FREEZE_SUFFICIENT_LATER_IMPLEMENTATION_SELECTION, ACCEPTABLE_RESIDUAL_UNCERTAINTY, or DEFERRED_WITH_SCOPE_REMOVAL. Task 3 records the request only and does not silently reclassify blockers.",
+    "revision_issues": [
+      {
+        "issue_id": "REV-00-06-01",
+        "title": "Experiment-contract blocker classification",
+        "requested_action": "Review every EXP-GATE blocker and determine, with evidence, whether it is a true Phase 0 blocker, procedure-freeze sufficient, residual uncertainty, or RQ3-deferred/out-of-active-scope. Do not invent final values or downgrade severity merely to make approval possible.",
+        "blocker_refs": [
+          "BLK-EXP-DATASET-MANIFESTS-001",
+          "BLK-EXP-FINAL-SPLITS-001",
+          "BLK-EXP-FEATURE-EQUIVALENCE-001",
+          "BLK-EXP-RQ3-HOLDOUT-001",
+          "BLK-EXP-PREPROCESSING-001",
+          "BLK-EXP-MODEL-SELECTION-001",
+          "BLK-EXP-THRESHOLD-001",
+          "BLK-EXP-RELIABILITY-001",
+          "BLK-EXP-POLICY-COST-001",
+          "BLK-EXP-RQ3-ADAPTATION-001"
+        ]
+      },
+      {
+        "issue_id": "REV-00-06-02",
+        "title": "Final-test contract readiness",
+        "requested_action": "Determine which final-test boundary decisions must be frozen before final-test access and which may be governed by predeclared selection procedures. Final-test leakage protection must not be weakened.",
+        "blocker_refs": [
+          "BLK-EXP-FINAL-SPLITS-001",
+          "UR-EVAL-SPLIT-ASSIGNMENTS-001",
+          "BLK-EXP-PREPROCESSING-001",
+          "BLK-EXP-MODEL-SELECTION-001",
+          "BLK-EXP-THRESHOLD-001",
+          "BLK-EXP-POLICY-COST-001",
+          "UR-EVAL-STATISTICAL-BRANCH-001"
+        ]
+      },
+      {
+        "issue_id": "REV-00-06-03",
+        "title": "Evaluation/statistics freeze",
+        "requested_action": "Review evaluation blockers and determine what must be selected now to prevent post-hoc analysis versus what may remain conditional on predeclared assumption checks. Do not invent a statistical test merely to clear the gate.",
+        "blocker_refs": [
+          "UR-EVAL-PRIMARY-METRIC-001",
+          "UR-EVAL-CI-LEVEL-METHOD-001",
+          "UR-EVAL-STATISTICAL-BRANCH-001",
+          "UR-EVAL-MULTIPLICITY-CORRECTION-001",
+          "UR-EVAL-RESPONSE-UTILITY-001",
+          "UR-EVAL-LOAD-POINTS-001",
+          "UR-EVAL-RQ3-CONDITIONAL-001",
+          "UR-EVAL-ADAPTATION-MECHANISM-001",
+          "UR-EVAL-DATASET-MANIFESTS-001",
+          "UR-EVAL-SPLIT-ASSIGNMENTS-001",
+          "UR-EVAL-FEATURE-EQUIVALENCE-001"
+        ]
+      },
+      {
+        "issue_id": "REV-00-06-04",
+        "title": "Safety gate blocker classification",
+        "requested_action": "Review safety blockers and determine which are Phase 0 scientific/safety approval blockers versus later implementation details already bounded by the safety contract. Classify against the actual contracts.",
+        "blocker_refs": [
+          "UR-SAFETY-TOPOLOGY-APPROVAL-001",
+          "UR-SAFETY-EXACT-TOPOLOGY-VALUES-001",
+          "UR-SAFETY-ENFORCEMENT-IMPLEMENTATION-001",
+          "UR-SAFETY-ARP-EXCEPTION-001",
+          "UR-SAFETY-DECEPTION-ISOLATION-001",
+          "UR-SAFETY-ACTION-AUTHORIZATION-001"
+        ]
+      },
+      {
+        "issue_id": "REV-00-06-05",
+        "title": "RQ3 deferral effect on blockers",
+        "requested_action": "Review whether approval of the proposed RQ3 deferral would legitimately remove active Phase 0 dependencies for RQ3 holdout, adaptation component, benign degradation, and confirmed-malicious approval because the adaptation experiment would no longer be part of the active research contract.",
+        "blocker_refs": [
+          "UR-RQ3-DISPOSITION-APPROVAL-001",
+          "UR-RQ3-HOLDOUT-001",
+          "UR-RQ3-ADAPTATION-COMPONENT-001",
+          "UR-RQ3-BENIGN-DEGRADATION-001",
+          "UR-RQ3-CONFIRMATION-APPROVAL-001",
+          "UR-RQ3-REOPEN-001"
+        ]
+      }
+    ],
+    "downstream_effect": {
+      "phase0_status": "not_approved",
+      "gates": "all remain pending",
+      "open_questions": "remain unresolved in 00-RESEARCH.md",
+      "unlocks": [],
+      "blocked": [
+        "Phase 0 completion",
+        "Phase 1 start",
+        "final-test access",
+        "hypothesis support",
+        "publication-grade experiment claims",
+        "live network action",
+        "deception implementation",
+        "adaptation implementation"
+      ]
+    }
+  },
+  "r1_revision_status": {
+    "revision_id": "R1-NBAIOT-ACQUISITION-MAPPING-001",
+    "dataset_id": "DS-NBAIOT-UCI-2018",
+    "manifest_id": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+    "dataset_manifest_status": "satisfied-for-this-dataset-only",
+    "final_split_status": "unresolved",
+    "live_feature_equivalence_status": "not_established",
+    "global_gates_remain_pending": true
+  },
+  "blocker_count_summary": {
+    "after_r1_nbaiot_revision": {
+      "LIT-GATE-00": 0,
+      "EXP-GATE-00": 10,
+      "FINALTEST-GATE-00": 7,
+      "EVAL-GATE-00": 11,
+      "SAFETY-GATE-00": 6,
+      "RQ3-GATE-00": 6,
+      "note": "Counts unchanged because R1 records dataset-specific N-BaIoT satisfaction but does not clear global blockers or any gate."
+    }
+  }
+}

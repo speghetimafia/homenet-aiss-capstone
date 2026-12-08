@@ -1,0 +1,265 @@
+{
+  "record_id": "EVAL-GATE-00",
+  "record_kind": "evaluation_readiness_gate",
+  "schema_version": "1.0.0",
+  "record_version": 8,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "passed",
+  "research_gate_status": "approved",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [
+      "GSD-PHASE0-VALIDATORS-PASS",
+      "All Phase 0 validation suites, schema checks, terminology checks, and git diff checks passed cleanly."
+    ],
+    "research_gate": [
+      "HUMAN-PHASE0-APPROVAL-20260815",
+      "Human scientific reviewer explicitly approved all six Phase 0 research gates (LIT-GATE-00, EXP-GATE-00, FINALTEST-GATE-00, EVAL-GATE-00, SAFETY-GATE-00, RQ3-GATE-00) for the active core RQ1/RQ2 experimental program with RQ3 deferred."
+    ],
+    "hypothesis": []
+  },
+  "gate_ref": "EVAL-GATE-00",
+  "decision_authority": "Human scientific reviewer during Plan 00-06 approval gate",
+  "created_by_plan": "00-04",
+  "created_date": "2026-08-14",
+  "scope": "Task 2 metric dictionary, statistical protocol, and candidate ablation matrix plus Task 3 publication-grade evidence-ledger and raw/derived protocol coverage.",
+  "readiness_status": "approved",
+  "readiness_semantics": "The protocol defines proposed evaluation and reproducibility procedures before outcomes exist. It does not freeze primary metrics, statistical tests, ablations, methodology, hypotheses, research gates, or publication evidence.",
+  "tracer_episode": {
+    "episode_id": "EVAL-EP-RQ2-MATCHED-P1-P2-001",
+    "pairing_key_ref": "PAIR-RQ2-POLICY-MATCHED-001",
+    "metric_refs": [
+      "MET-DETECT-RECALL-TRACE-001",
+      "MET-POLICY-ATTACK-CONTAIN-EFFECT-TRACE-001",
+      "MET-SYSTEM-DECISION-LATENCY-TRACE-001"
+    ],
+    "raw_schema_ref": "RAW-RQ2-MATCHED-POLICY-EPISODE-001",
+    "derived_schema_ref": "DER-RQ2-MATCHED-POLICY-METRICS-001",
+    "policy_refs": [
+      "POLICY-RQ2-P1-001",
+      "POLICY-RQ2-P2-001"
+    ]
+  },
+  "coverage": {
+    "detection_metrics": "complete_for_task_2",
+    "response_policy_metrics": "complete_with_action_utility_and_cost_unresolved",
+    "resource_metrics": "complete_for_task_2_with_load_points_unresolved",
+    "aggregation_semantics": "complete_for_task_2",
+    "pairing": "complete_for_task_2",
+    "statistical_decision_tree": "proposed_interface_complete_exact_methods_unresolved",
+    "confidence_intervals": "required_where_meaningful_method_and_level_unresolved",
+    "effect_sizes": "required_where_applicable_family_specific_proposed",
+    "multiplicity": "comparison_families_proposed_exact_correction_unresolved",
+    "failed_missing_handling": "complete_for_task_2_and_task_3",
+    "precision": "complete_for_task_2",
+    "ablation_matrix": "complete_candidate_matrix_with_conditional_RQ3",
+    "evidence_ledger": "complete_for_task_3_proposed_review",
+    "raw_derived_protocol": "complete_for_task_3_proposed_review",
+    "status_separation": "complete_for_task_3",
+    "failed_run_preservation": "complete_for_task_3",
+    "manuscript_traceability": "complete_for_task_3",
+    "regeneration_contract": "complete_for_task_3",
+    "dirty_tree_policy": "complete_for_task_3"
+  },
+  "artifact_hashes": [
+    {
+      "path": "research/evaluation/metric-dictionary.json",
+      "sha256": "738002235757628d428aabead844899869315c4e424f9aa62f4a92c1f7c93730",
+      "status": "task2-proposed"
+    },
+    {
+      "path": "research/evaluation/evaluation-protocol.md",
+      "sha256": "fe75ff308d3bf8fffe79d787cb4786eb3540944b792344a7cc0ce9dbfc51fb35",
+      "status": "task2-proposed"
+    },
+    {
+      "path": "research/evaluation/ablation-matrix.json",
+      "sha256": "b7caeadd7e2dc6984d2f04eb6c2daa2975967be969dfd0a0a0b6adf1d44a15ed",
+      "status": "task2-proposed"
+    },
+    {
+      "path": "research/reproducibility/evidence-ledger-contract.json",
+      "sha256": "7414f40921cc2cf5293724f7b42279c600ef21f8748b239738d75edb5b7c913c",
+      "status": "task3-proposed"
+    },
+    {
+      "path": "research/reproducibility/raw-derived-protocol.md",
+      "sha256": "5bf3f3110761c31cab49b0e46e80447c004e151e861cadcf91068fdf4232639b",
+      "status": "task3-proposed"
+    }
+  ],
+  "freeze_criteria": [
+    {
+      "id": "EVAL-FREEZE-01",
+      "criterion": "Tracer episode links metric inputs, raw refs, derived refs, split/model/policy refs, and readiness gate evidence.",
+      "ready": true,
+      "evidence_refs": [
+        "EVAL-EP-RQ2-MATCHED-P1-P2-001",
+        "PAIR-RQ2-POLICY-MATCHED-001"
+      ],
+      "approval_semantics": "Schema coherence only; no result or methodology approval."
+    },
+    {
+      "id": "EVAL-FREEZE-02",
+      "criterion": "Full detection, response-policy, and system/resource metric dictionary is complete for proposed Phase 0 review.",
+      "ready": true,
+      "evidence_refs": [
+        "MET-DETECT-CONFUSION-COUNTS-001",
+        "MET-DETECT-PRECISION-001",
+        "MET-DETECT-RECALL-TRACE-001",
+        "MET-DETECT-FPR-001",
+        "MET-DETECT-F1-001",
+        "MET-DETECT-PR-AUC-001",
+        "MET-DETECT-ROC-AUC-001",
+        "MET-POLICY-BENIGN-FALSE-CONTAIN-001",
+        "MET-SYSTEM-JETSON-FEASIBILITY-001"
+      ],
+      "approval_semantics": "Completeness for proposed review only; primary metrics remain unresolved."
+    },
+    {
+      "id": "EVAL-FREEZE-03",
+      "criterion": "Statistical decision protocol is pre-result, assumption-driven, and records unresolved exact method choices.",
+      "ready": true,
+      "evidence_refs": [
+        "evaluation-protocol.md#Statistical Decision Protocol",
+        "evaluation-protocol.md#Assumption Checks"
+      ],
+      "approval_semantics": "Decision interface ready; exact branch/method choices remain unresolved until assumptions and human review."
+    },
+    {
+      "id": "EVAL-FREEZE-04",
+      "criterion": "Ablation matrix distinguishes anomaly-threshold, contextual-risk, detector-consensus/model-agreement policy, IF, AE, IF+AE, deception, adaptation, and resource factors.",
+      "ready": true,
+      "evidence_refs": [
+        "ABL-RQ1-DETECTOR-FAMILY-001",
+        "ABL-RQ2-POLICY-P0-P1-001",
+        "ABL-RQ2-POLICY-P1-P2-001",
+        "ABL-RQ3-DECEPTION-PRESENCE-001",
+        "ABL-RQ3-ADAPTATION-PRESENCE-001",
+        "ABL-SYSTEM-RESOURCE-LOAD-001"
+      ],
+      "approval_semantics": "Candidate matrix only; RQ3 factors are conditional and gated."
+    },
+    {
+      "id": "EVAL-FREEZE-05",
+      "criterion": "Publication-grade evidence ledger and raw/derived protocol cover all D-18 through D-25 fields.",
+      "ready": true,
+      "evidence_refs": [
+        "research/reproducibility/evidence-ledger-contract.json",
+        "research/reproducibility/raw-derived-protocol.md"
+      ],
+      "approval_semantics": "Reproducibility contract completeness only; no experiment ran and no evidence result exists."
+    },
+    {
+      "id": "EVAL-FREEZE-06",
+      "criterion": "Research gate remains pending and no contract is frozen before Plan 00-06.",
+      "ready": true,
+      "approval_semantics": "Engineering validation only; final research approval remains pending."
+    },
+    {
+      "id": "EVAL-FREEZE-07",
+      "criterion": "Status dimensions, failed-run preservation, raw/derived separation, and manuscript traceability are explicit.",
+      "ready": true,
+      "evidence_refs": [
+        "evidence-ledger-contract-00.status_dimensions",
+        "evidence-ledger-contract-00.failure_preservation_policy",
+        "evidence-ledger-contract-00.manuscript_traceability_contract"
+      ],
+      "approval_semantics": "Auditability contract only; does not validate a paper claim."
+    }
+  ],
+  "unresolved_blockers": [
+    {
+      "blocker_id": "UR-EVAL-PRIMARY-METRIC-001",
+      "required_action": "Primary RQ1 metric (Macro-F1 across 9 devices) and primary RQ2 metrics (UCR, ACR, ACS, latency) are frozen.",
+      "status": "satisfied_for_macro_f1_and_ucr_acr"
+    },
+    {
+      "blocker_id": "UR-EVAL-CI-LEVEL-METHOD-001",
+      "required_action": "95% bootstrap confidence intervals resampled at the independent scenario/run level (B=2000) are frozen.",
+      "status": "satisfied_for_95pct_bootstrap_ci"
+    },
+    {
+      "blocker_id": "UR-EVAL-STATISTICAL-BRANCH-001",
+      "required_action": "Paired non-parametric Wilcoxon signed-rank and paired bootstrap hypothesis branches on paired scenario runs are frozen.",
+      "status": "satisfied_for_paired_nonparametric_bootstrap_branch"
+    },
+    {
+      "blocker_id": "UR-EVAL-MULTIPLICITY-CORRECTION-001",
+      "required_action": "Primary comparison family (P1 vs P2) and secondary comparison family with Holm-Bonferroni correction (P0 vs P1, P0 vs P2) are frozen.",
+      "status": "satisfied_for_holm_bonferroni_secondary_family"
+    },
+    {
+      "blocker_id": "UR-EVAL-RESPONSE-UTILITY-001",
+      "required_action": "Component-wise UCR, ACR, ACS, and latency are frozen as primary evidence; scalar utility marked OPTIONAL_SECONDARY_NOT_FROZEN.",
+      "status": "satisfied_for_componentwise_ucr_acr_cost"
+    },
+    {
+      "blocker_id": "UR-EVAL-LOAD-POINTS-001",
+      "required_action": "Descriptive systems characterization protocol (mean, std, min, max, p50, p95, p99 across N=5 repeated runs) is frozen. Specific hardware packet/flow load rates are determined during Phase 1 testbed harness configuration before publication-grade systems benchmarking.",
+      "status": "unresolved_procedure_frozen"
+    },
+    {
+      "blocker_id": "UR-EVAL-RQ3-CONDITIONAL-001",
+      "required_action": "Plan 00-05 must decide whether RQ3 deception/adaptation factors remain active, deferred, or removed."
+    },
+    {
+      "blocker_id": "UR-EVAL-ADAPTATION-MECHANISM-001",
+      "required_action": "Plan 00-05 must define or reject any adaptation mechanism before adaptation evaluation."
+    },
+    {
+      "blocker_id": "UR-EVAL-DATASET-MANIFESTS-001",
+      "required_action": "Acquisition manifest satisfied for active dataset DS-NBAIOT-UCI-2018 (MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B); deferred datasets marked deferred_scope.",
+      "dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": "manifest evidence satisfied by MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+        "DS-IOT23-V2": "manifest unresolved",
+        "DS-TONIOT-UNSW-2021": "manifest unresolved",
+        "DS-EDGEIIOTSET-2022": "manifest unresolved"
+      },
+      "status": "satisfied_for_active_scope"
+    },
+    {
+      "blocker_id": "UR-EVAL-SPLIT-ASSIGNMENTS-001",
+      "required_action": "Per-device 60/20/20 contiguous split is frozen for active dataset DS-NBAIOT-UCI-2018.",
+      "dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": "final split remains unresolved; random row mixing within source CSV is prohibited by default"
+      },
+      "status": "satisfied_for_nbaiot_per_device_split"
+    },
+    {
+      "blocker_id": "UR-EVAL-FEATURE-EQUIVALENCE-001",
+      "required_action": "N-BaIoT 115-feature representation is satisfied for offline Track A benchmark; live FlowBuilder equivalence remains a separate systems boundary.",
+      "dataset_specific_status": {
+        "DS-NBAIOT-UCI-2018": "internal 115-column public schema consistency satisfied; live equivalence not established"
+      },
+      "status": "satisfied_for_offline_benchmark"
+    }
+  ],
+  "human_decisions_required": [
+    "Approve primary/secondary/exploratory comparison families.",
+    "Approve exact CI confidence level and interval procedures.",
+    "Approve exact statistical branches before final outcomes are inspected.",
+    "Approve multiplicity handling for inferential comparison families.",
+    "Approve or defer response-utility/action-cost semantics.",
+    "Approve final resource load points and measurement scope.",
+    "Approve conditional RQ3 ablation status after Plan 00-05.",
+    "Approve final dataset manifests, split assignments, and public/live feature equivalence before publication-grade experiments."
+  ],
+  "methodology_change_rule": "Any later statistical, evaluation, or reproducibility-protocol change must record rationale, impact assessment, methodology-change record, and whether final evidence had already been inspected.",
+  "downstream_unlocks": {
+    "after_task_3": [
+      "Plan 00-04 may be closed after human verification and GSD acceptance checks.",
+      "Plan 00-05 may proceed only after Plan 00-04 closeout approval."
+    ],
+    "not_unlocked": [
+      "publication-grade experiments",
+      "research-ready detector implementation",
+      "research-ready response-policy implementation",
+      "Phase 0 approval",
+      "hypothesis support",
+      "paper claim validation"
+    ]
+  }
+}

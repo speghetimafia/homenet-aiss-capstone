@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homenet-aiss.local/schemas/phase0/research-contract.schema.json",
+  "title": "HomeNet-AiSS Phase 0 research contract meta-schema",
+  "description": "Methodology-neutral contract shape for Phase 0 records. Validation establishes completeness and traceability only; it does not approve research gates or hypotheses.",
+  "$defs": {
+    "identity": {
+      "required": [
+        "record_id",
+        "record_kind",
+        "schema_version",
+        "record_version",
+        "artifact_status",
+        "decision_evidence",
+        "gate_ref"
+      ]
+    },
+    "statusSeparation": {
+      "claim_status": ["provisional", "frozen", "deferred"],
+      "contract_status": ["unresolved", "proposed", "frozen", "deferred"],
+      "engineering_acceptance_status": ["pending", "passed", "failed"],
+      "research_gate_status": ["pending", "approved", "rejected", "deferred"],
+      "hypothesis_outcome": ["not_evaluated", "supported", "not_supported", "inconclusive"]
+    },
+    "gateReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable record_id of a gate record; never inferred from engineering acceptance."
+    }
+  },
+  "artifact_status": ["NON-FINAL", "FINAL"],
+  "areas": {
+    "foundation": {
+      "files": [
+        {
+          "path": "schemas/phase0/research-contract.schema.json",
+          "fields": ["$defs.identity", "$defs.statusSeparation", "$defs.gateReference"]
+        },
+        {
+          "path": "fixtures/phase0/valid/non-final-contract.json",
+          "fields": ["record_id", "records"]
+        }
+      ]
+    },
+    "literature": {
+      "files": [
+        {
+          "path": "research/literature/literature-matrix.md",
+          "sections": ["Evidence Links", "Gate References"],
+          "required_nonempty_sections": ["Evidence Links", "Gate References"]
+        },
+        {
+          "path": "research/position/research-position.md",
+          "sections": ["Evidence Links", "Gate References", "Status Separation"],
+          "required_nonempty_sections": ["Evidence Links", "Gate References"]
+        }
+      ]
+    },
+    "experiment": {
+      "files": [
+        {
+          "path": "research/contracts/dataset-registry.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "records"]
+        },
+        {
+          "path": "research/contracts/mapping-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "records"]
+        },
+        {
+          "path": "research/contracts/split-leakage-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "records"]
+        },
+        {
+          "path": "research/contracts/feature-public-live-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "records"]
+        },
+        {
+          "path": "research/contracts/model-threshold-policy-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "records"]
+        },
+        {
+          "path": "research/contracts/rq1-resource-benchmark-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status"]
+        },
+        {
+          "path": "research/contracts/rq2-policy-evaluation-contract.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "rq2_specification", "policy_definitions", "detector_signals", "scenario_and_context_protocol", "metrics_and_aggregation", "data_populations", "resampling_and_inference_protocol", "decision_latency_protocol"]
+        },
+        {
+          "path": "research/gates/experiment-contract-readiness.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "research_gate_status", "artifact_hashes", "freeze_criteria", "unresolved_blockers"]
+        }
+      ]
+    },
+    "evaluation": {
+      "files": [
+        {
+          "path": "research/evaluation/evaluation-protocol.md",
+          "sections": ["Evidence Links", "Gate References"],
+          "required_nonempty_sections": ["Evidence Links", "Gate References"]
+        }
+      ]
+    },
+    "safety": {
+      "files": [
+        {
+          "path": "research/safety/safety-validity-contract.md",
+          "sections": ["Evidence Links", "Gate References", "Terminology Boundaries"],
+          "required_nonempty_sections": ["Evidence Links", "Gate References"]
+        }
+      ]
+    },
+    "gates": {
+      "files": [
+        {
+          "path": "research/gates/gate-register.json",
+          "fields": ["record_id", "record_kind", "schema_version", "record_version", "artifact_status", "decision_evidence", "gate_ref", "contract_status", "research_gate_status", "gate_status"]
+        },
+        {
+          "path": "research/gates/phase0-approval.md",
+          "sections": ["Evidence Links", "Gate References", "Status Separation", "Hash Freeze Semantics", "D-16 Change Control"],
+          "required_nonempty_sections": ["Evidence Links", "Gate References", "Status Separation", "Hash Freeze Semantics", "D-16 Change Control"]
+        }
+      ]
+    }
+  }
+}

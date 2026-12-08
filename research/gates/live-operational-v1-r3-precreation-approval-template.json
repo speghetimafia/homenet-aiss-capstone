@@ -1,0 +1,22 @@
+{
+  "schema": "R3_PRE_CREATION_APPROVAL_V1",
+  "status": "BLOCKED_NOT_AUTHORIZED",
+  "experiment_id": null,
+  "commit_sha": null,
+  "namespace_names": [
+    "hn-aiss-source",
+    "hn-aiss-gateway",
+    "hn-aiss-receiver"
+  ],
+  "veth_interfaces": ["ha-s0", "ha-gs", "ha-gr", "ha-r0"],
+  "private_cidrs": ["10.250.42.0/29", "10.250.42.8/29", "10.250.42.16/29"],
+  "allowed_commands": [],
+  "max_duration_seconds": 30,
+  "rollback_procedure": null,
+  "host_baseline_sha256": null,
+  "operator": null,
+  "approved_at_utc": null,
+  "expires_at_utc": null,
+  "approved": false,
+  "notes": "Template only. Fill exact argv tuples and obtain operator approval before any resource creation."
+}

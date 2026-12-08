@@ -1,0 +1,55 @@
+{
+  "audit_id": "M8-RQ4-METHODOLOGY-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "E03",
+  "target_section": "Section 5.3: Systems Operating Envelope Evaluation Methodology (RQ4)",
+  "draft_file": "research/manuscript-evidence/drafts/M8-rq4-methodology.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_contracts": [
+    "research/contracts/rq4-systems-evaluation-contract.json",
+    "research/gates/rq4-extension-readiness.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M8-CLM-01",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "The evaluated systems pipeline (designated Configuration S4) integrates the complete sequential decision path within an isolated worker process...",
+      "evidence_source": "research/contracts/rq4-systems-evaluation-contract.json",
+      "metric_evaluated": "S4 configuration stages and pipeline components",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M8-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "The benchmark evaluates eight pre-registered offered load rates: {1.0, 20.0, 40.0, 50.0, 60.0, 80.0, 100.0, 200.0} records/s... 10.0-second active measurement window following a 100-record warmup phase... queue buffer capacity is fixed at 1,000 records... drop-new-on-overflow rule (DROP_NEW)... 360 valid experimental conditions (8 x 9 x 5 = 360).",
+      "evidence_source": "research/contracts/rq4-systems-evaluation-contract.json",
+      "metric_evaluated": "Synthetic load parameters and experimental condition accounting",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M8-CLM-03",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "To establish reproducible baseline single-core performance, the S4 worker process executes under strict single-thread constraints enforced across all underlying numerical backends: OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1, torch.set_num_threads(1)...",
+      "evidence_source": "research/contracts/rq4-systems-evaluation-contract.json",
+      "metric_evaluated": "Single-thread process isolation controls",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M8-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "The benchmark measures the compute capacity of the integrated preprocessing, inference, and policy core on an x86_64 CPU host. It intentionally excludes physical packet capture, live AfterImage stream-statistic extraction, persistent database logging, and physical network switch actuation.",
+      "evidence_source": "research/contracts/rq4-systems-evaluation-contract.json",
+      "metric_evaluated": "System evaluation boundary specification",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_live_packet_loss_claims": true,
+    "no_line_rate_claims": true,
+    "no_jetson_hardware_claims": true
+  },
+  "overall_audit_summary": "Block M8 passes source-backed scientific audit. Pipeline stages, offered load configurations, thread isolation rules, and system evaluation boundaries align with frozen RQ4 contract artifacts."
+}

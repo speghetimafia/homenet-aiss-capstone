@@ -1,0 +1,208 @@
+{
+  "record_id": "ablation-matrix-00",
+  "record_kind": "ablation_matrix",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EVAL-GATE-00",
+  "scope": "Plan 00-04 Task 2 candidate ablation matrix. It defines distinguishable comparison factors without creating an impossible Cartesian product or declaring outcomes.",
+  "shared_controls": [
+    "SPLIT-IOT23-V2-PROPOSED-001 or approved retained split",
+    "training-only preprocessing fit",
+    "validation-only selection",
+    "final-test evaluation only after freeze",
+    "PAIR-RQ2-POLICY-MATCHED-001 for RQ2 matched policy comparisons",
+    "BASELINE-FAIRNESS-001"
+  ],
+  "factors": [
+    {
+      "factor_id": "ABL-RQ1-DETECTOR-FAMILY-001",
+      "factor_family": "detector_family",
+      "levels": [
+        {
+          "level_id": "IF",
+          "comparator_id": "MODEL-RQ1-IF-001"
+        },
+        {
+          "level_id": "AE",
+          "comparator_id": "MODEL-RQ1-AE-001"
+        },
+        {
+          "level_id": "IF_AE_ENSEMBLE",
+          "comparator_id": "MODEL-RQ1-ENSEMBLE-001",
+          "applicability": "if retained as feasible"
+        }
+      ],
+      "fixed_controls": ["MODELSEL-RQ1-001", "THR-RQ1-RQ2-VALIDATION-001"],
+      "required_data": ["approved training/validation/final-test roles", "approved feature schema"],
+      "required_implementation_stage": "later offline-model phase",
+      "selection_freeze_refs": ["EXP-FREEZE-09", "EXP-FREEZE-10"],
+      "comparison_status": "SECONDARY_UNRESOLVED",
+      "interpretation_limit": "Empirical comparator family only; no detector winner or ensemble advantage is asserted."
+    },
+    {
+      "factor_id": "ABL-RQ2-POLICY-P0-P1-001",
+      "factor_family": "policy_context_contribution",
+      "levels": [
+        {
+          "level_id": "P0_ANOMALY_ONLY",
+          "comparator_id": "POLICY-RQ2-P0-001"
+        },
+        {
+          "level_id": "P1_CONTEXT_A_V_D",
+          "comparator_id": "POLICY-RQ2-P1-001"
+        }
+      ],
+      "fixed_controls": ["ACTION-VOCAB-001", "THR-RQ1-RQ2-VALIDATION-001", "PAIR-RQ2-POLICY-MATCHED-001"],
+      "required_data": ["matched policy evidence", "approved A/V/D provenance"],
+      "required_implementation_stage": "later offline policy evaluation",
+      "selection_freeze_refs": ["EXP-FREEZE-12", "EVAL-FREEZE-02", "EVAL-FREEZE-03"],
+      "comparison_status": "PRIMARY_OR_SECONDARY_UNRESOLVED",
+      "interpretation_limit": "Tests context contribution only if policy parameter selection and action semantics are matched fairly."
+    },
+    {
+      "factor_id": "ABL-RQ2-POLICY-P1-P2-001",
+      "factor_family": "policy_reliability_proxy_contribution",
+      "levels": [
+        {
+          "level_id": "P1_CONTEXT_A_V_D",
+          "comparator_id": "POLICY-RQ2-P1-001"
+        },
+        {
+          "level_id": "P2_CONTEXT_A_V_D_C",
+          "comparator_id": "POLICY-RQ2-P2-001"
+        }
+      ],
+      "fixed_controls": ["ACTION-VOCAB-001", "THR-RQ1-RQ2-VALIDATION-001", "REL-RQ2-MODEL-AGREEMENT-001", "PAIR-RQ2-POLICY-MATCHED-001"],
+      "required_data": ["matched policy evidence", "approved reliability-proxy definition"],
+      "required_implementation_stage": "later offline policy evaluation",
+      "selection_freeze_refs": ["EXP-FREEZE-11", "EXP-FREEZE-12", "EVAL-FREEZE-02", "EVAL-FREEZE-03"],
+      "comparison_status": "PRIMARY_OR_SECONDARY_UNRESOLVED",
+      "interpretation_limit": "Central RQ2 marginal comparison for C; no improvement is assumed."
+    },
+    {
+      "factor_id": "ABL-RQ2-POLICY-P3-COST-001",
+      "factor_family": "cost_aware_policy",
+      "levels": [
+        {
+          "level_id": "P1_OR_P2_CONTEXTUAL",
+          "comparator_id": "POLICY-RQ2-P1-001 or POLICY-RQ2-P2-001"
+        },
+        {
+          "level_id": "P3_COST_AWARE",
+          "comparator_id": "POLICY-RQ2-P3-001"
+        }
+      ],
+      "fixed_controls": ["POLICY-COST-SEVERITY-001", "ACTION-VOCAB-001"],
+      "required_data": ["approved cost/severity construct", "sensitivity-analysis plan"],
+      "required_implementation_stage": "later offline policy evaluation if defensible",
+      "selection_freeze_refs": ["EXP-FREEZE-12", "EVAL-FREEZE-02", "EVAL-FREEZE-03"],
+      "comparison_status": "CONDITIONAL_UNRESOLVED",
+      "interpretation_limit": "P3 remains optional or conceptual until cost/utility semantics are defensible; no numeric cost matrix is invented."
+    },
+    {
+      "factor_id": "ABL-RQ2-CONTEXT-SIGNALS-001",
+      "factor_family": "context_signal",
+      "levels": [
+        {
+          "level_id": "A_ANOMALY",
+          "comparator_id": "THR-RQ1-RQ2-VALIDATION-001"
+        },
+        {
+          "level_id": "V_VULNERABILITY",
+          "comparator_id": "POLICY-RQ2-P1-001"
+        },
+        {
+          "level_id": "D_DEVICE_IMPORTANCE",
+          "comparator_id": "POLICY-RQ2-P1-001"
+        },
+        {
+          "level_id": "C_RELIABILITY_PROXY",
+          "comparator_id": "REL-RQ2-MODEL-AGREEMENT-001"
+        }
+      ],
+      "fixed_controls": ["BASELINE-FAIRNESS-001"],
+      "required_data": ["approved provenance for each context signal"],
+      "required_implementation_stage": "later offline policy evaluation",
+      "selection_freeze_refs": ["EXP-FREEZE-11", "EXP-FREEZE-12"],
+      "comparison_status": "EXPLORATORY_OR_SECONDARY_UNRESOLVED",
+      "interpretation_limit": "Signal ablations must not be interpreted causally without matched comparisons and frozen policy-selection rules."
+    },
+    {
+      "factor_id": "ABL-RQ3-DECEPTION-PRESENCE-001",
+      "factor_family": "deception",
+      "levels": [
+        {
+          "level_id": "DECEPTION_ABSENT",
+          "comparator_id": "baseline_no_deception"
+        },
+        {
+          "level_id": "DECEPTION_PRESENT",
+          "comparator_id": "conditional_plan_00_05_deception_contract"
+        }
+      ],
+      "fixed_controls": ["trusted-benign normality separation"],
+      "required_data": ["Plan 00-05 approved deception evidence provenance if retained"],
+      "required_implementation_stage": "Plan 00-05 or later only if RQ3 survives",
+      "selection_freeze_refs": ["EXP-FREEZE-13"],
+      "comparison_status": "CONDITIONAL_GATED_RQ3",
+      "interpretation_limit": "Not executable from Task 2; deception data must not contaminate benign-normality detector training."
+    },
+    {
+      "factor_id": "ABL-RQ3-ADAPTATION-PRESENCE-001",
+      "factor_family": "adaptation",
+      "levels": [
+        {
+          "level_id": "ADAPTATION_ABSENT",
+          "comparator_id": "frozen_baseline"
+        },
+        {
+          "level_id": "ADAPTATION_PRESENT",
+          "comparator_id": "conditional_plan_00_05_adaptation_contract"
+        }
+      ],
+      "fixed_controls": ["held-out target leakage protections", "failed/negative evidence preservation"],
+      "required_data": ["Plan 00-05 approved RQ3 survival, confirmed-malicious criteria, adaptation component, and held-out protocol"],
+      "required_implementation_stage": "Plan 00-05 or later only if RQ3 survives",
+      "selection_freeze_refs": ["EXP-FREEZE-13"],
+      "comparison_status": "CONDITIONAL_GATED_RQ3",
+      "interpretation_limit": "No adaptation architecture, confirmed-malicious criteria, or improvement claim is selected here."
+    },
+    {
+      "factor_id": "ABL-SYSTEM-RESOURCE-LOAD-001",
+      "factor_family": "resource_load",
+      "levels": [
+        {
+          "level_id": "LOAD_POINT_APPROVED_LOW",
+          "comparator_id": "unresolved_load_contract"
+        },
+        {
+          "level_id": "LOAD_POINT_APPROVED_MEDIUM",
+          "comparator_id": "unresolved_load_contract"
+        },
+        {
+          "level_id": "LOAD_POINT_APPROVED_HIGH",
+          "comparator_id": "unresolved_load_contract"
+        }
+      ],
+      "fixed_controls": ["same hardware/environment", "same input source", "same measurement interval definitions"],
+      "required_data": ["approved load points", "resource monitoring evidence", "Jetson Nano environment record"],
+      "required_implementation_stage": "later system/resource evaluation",
+      "selection_freeze_refs": ["EVAL-FREEZE-02", "EVAL-FREEZE-03"],
+      "comparison_status": "SECONDARY_UNRESOLVED",
+      "interpretation_limit": "Load points are placeholders; actual values remain unresolved and must not be inferred from this matrix."
+    }
+  ],
+  "non_cartesian_rule": "Only execute comparisons whose required data, implementation stage, and freeze refs are satisfied. Do not generate a full Cartesian product across detector, policy, deception, adaptation, and load factors.",
+  "hypothesis_outcome_boundary": "H1, H2, and any RQ3 hypothesis remain not_evaluated."
+}

@@ -1,0 +1,315 @@
+{
+  "record_id": "RQ2-CONTRACT-RECONSTRUCTION-20260817",
+  "record_kind": "authoritative_contract_reconstruction",
+  "schema_version": "1.0.0",
+  "reconstruction_date": "2026-08-17",
+  "status": "RQ2_REPO_RECONSTRUCTION_COMPLETE_PROJECT_SOURCE_CROSSCHECK_CONFIRMED",
+  "core_design_crosscheck": "CONFIRMED",
+  "governed_program_state": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "arm64_portability_status": "COMPLETE",
+    "physical_jetson_status": "DEFERRED_HARDWARE_UNAVAILABLE",
+    "rq2_status": "NOT_STARTED",
+    "rq3_status": "DEFERRED"
+  },
+  "exact_rq2": {
+    "text": "Under a reproducible constrained home-IoT setting, does adding an explicitly non-calibrated detector-reliability/model-agreement signal to contextual response reasoning improve the containment-versus-disruption tradeoff relative to matched anomaly-only, contextual, and cost-aware baselines?",
+    "source": "research/position/research-position.md:31",
+    "provenance_classification": "PROJECT_SOURCE_CROSSCHECK_REQUIRED"
+  },
+  "exact_hypotheses": {
+    "H2": {
+      "text": "Adding a detector-reliability/model-agreement proxy may improve the containment/disruption tradeoff relative to matched contextual or cost-aware baselines without materially degrading attack-response effectiveness.",
+      "directionality": "one-sided directional improvement in containment/disruption tradeoff",
+      "primary_endpoint": "Delta_UCR = UCR_P2 - UCR_P1 < 0 at alpha = 0.05",
+      "safety_co_outcome": "Delta_ACR = ACR_P2 - ACR_P1 reported with 95% BCa CI",
+      "secondary_endpoints": [
+        "Delta_ACS = ACS_P2 - ACS_P1",
+        "Delta_Decision_Latency = Latency_P2 - Latency_P1"
+      ],
+      "source": "research/position/research-position.md:39",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    }
+  },
+  "policies": {
+    "P0": {
+      "record_id": "POLICY-RQ2-P0-001",
+      "name": "P0 anomaly-only response baseline",
+      "inputs": ["A"],
+      "decision_logic": {
+        "A_eq_0": "MONITOR",
+        "A_eq_1": "BLOCK_CONTAIN"
+      },
+      "prohibitions": "No V, D, or C",
+      "source": "research/contracts/model-threshold-policy-contract.json:748",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "P1": {
+      "record_id": "POLICY-RQ2-P1-001",
+      "name": "P1 contextual anomaly plus vulnerability plus device-importance policy",
+      "inputs": ["A", "V", "D"],
+      "contextual_risk_score": "R(V, D) = V + D",
+      "decision_logic": {
+        "A_eq_0": "MONITOR",
+        "A_eq_1_and_R_le_1": "RATE_LIMIT",
+        "A_eq_1_and_R_ge_2": "BLOCK_CONTAIN"
+      },
+      "prohibitions": "No C",
+      "source": "research/contracts/model-threshold-policy-contract.json:801",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "P2": {
+      "record_id": "POLICY-RQ2-P2-001",
+      "name": "P2 contextual plus non-calibrated detector-consensus reliability proxy policy",
+      "inputs": ["A", "V", "D", "C"],
+      "contextual_risk_score": "R(V, D) = V + D",
+      "decision_logic": {
+        "A_eq_0": "MONITOR",
+        "A_eq_1_and_R_le_1_and_C_eq_1": "RATE_LIMIT",
+        "A_eq_1_and_R_le_1_and_C_eq_0": "MONITOR",
+        "A_eq_1_and_R_ge_2_and_C_eq_1": "BLOCK_CONTAIN",
+        "A_eq_1_and_R_ge_2_and_C_eq_0": "RATE_LIMIT"
+      },
+      "causal_contrast_rule": "P2 differs from P1 strictly through C",
+      "source": "research/contracts/model-threshold-policy-contract.json:874",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "P3": {
+      "record_id": "POLICY-RQ2-P3-001",
+      "name": "P3 cost-aware response policy",
+      "status": "OPTIONAL_SECONDARY_NOT_FROZEN",
+      "source": "research/contracts/model-threshold-policy-contract.json:938",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    }
+  },
+  "anomaly_input_A": {
+    "definition": "Primary Isolation Forest binary decision at validation quantile threshold tau_IF,d (q=0.01)",
+    "formula": "A(x) = Decision_IF(x) = 1 if S_IF(x) > tau_IF,d else 0",
+    "score_semantics": "S_IF(x) = -score_samples(x)",
+    "predeclared_sensitivity_ablations": ["Decision_OR", "Decision_AE"],
+    "invariant": "RQ1 outcome does not alter frozen primary input A",
+    "source": "research/contracts/model-threshold-policy-contract.json:794",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "consensus_C": {
+    "definition": "Binary agreement between Isolation Forest and Autoencoder binary decisions",
+    "formula": "C(x) = 1 if Decision_IF(x) == Decision_AE(x) else 0",
+    "code_module": "src/homenet_aiss/evaluation/consensus.py",
+    "allowed_terms": ["detector consensus", "model agreement", "reliability proxy"],
+    "prohibited_terms": ["confidence", "calibrated confidence", "probability", "uncertainty probability"],
+    "source": "research/contracts/model-threshold-policy-contract.json:686",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "ae_seed_policy": {
+    "rq1_seeds": [42, 1337, 2026, 7, 99],
+    "rq2_scenario_policy": "UNRESOLVED_ACROSS_SCENARIOS",
+    "provenance_classification": "UNKNOWN_REQUIRES_GOVERNANCE"
+  },
+  "context_inputs": {
+    "V": {
+      "name": "Vulnerability Context",
+      "domain": "ordinal [0, 3] (0=Low, 1=Medium, 2=High, 3=Critical)",
+      "modes": ["CONTROLLED_EXACT_DEVICE_MODE", "VENDOR_OR_MANUFACTURER_PRIOR_MODE"],
+      "governance_rule": "Heuristics must not be labeled exact CVE/CVSS"
+    },
+    "D": {
+      "name": "Device Asset Importance",
+      "domain": "ordinal [0, 3] (0=Low, 1=Medium, 2=High, 3=Critical)",
+      "rationale": "Device function criticality in home network"
+    },
+    "source": "research/contracts/model-threshold-policy-contract.json:830",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "context_formula": {
+    "formula": "R(V, D) = V + D",
+    "domain": "[0, 6]",
+    "cutoffs": {
+      "low_risk": "R <= 1",
+      "high_risk": "R >= 2"
+    },
+    "source": "research/contracts/model-threshold-policy-contract.json:859",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "actions": {
+    "vocabulary_record": "ACTION-VOCAB-001",
+    "active_actions": {
+      "MONITOR": {"weight": 0, "semantics": "observe without containment"},
+      "RATE_LIMIT": {"weight": 1, "semantics": "rate reduction / intervention (not containment)"},
+      "BLOCK_CONTAIN": {"weight": 2, "semantics": "firewall DROP/REJECT (primary containment)"}
+    },
+    "reserved_actions": {
+      "REDIRECT": {"weight": 3, "status": "RESERVED_NOT_EXERCISED_IN_PRIMARY_RQ2"}
+    },
+    "terminology_boundary": "BLOCK_CONTAIN does not establish VLAN isolation or VLAN quarantine",
+    "source": "research/contracts/model-threshold-policy-contract.json:706",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "evaluation_mode": {
+    "mode": "OFFLINE_MATCHED_EPISODE_EVALUATION",
+    "live_enforcement": false,
+    "source": "research/contracts/model-threshold-policy-contract.json:1054",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "scenario_unit": {
+    "pairing_key": "PAIR-RQ2-POLICY-MATCHED-001",
+    "concept": "matched replayed episode under identical detector outputs, context signals, device, and ground truth",
+    "exact_count_and_window": "UNRESOLVED",
+    "source": "research/evaluation/metric-dictionary.json:106",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "ground_truth": {
+    "labels": ["Benign", "Attack"],
+    "containment_target": "Benign requires MONITOR/no-containment; Attack warrants containment",
+    "source": "research/contracts/model-threshold-policy-contract.json:1000",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "metrics": {
+    "UCR": {
+      "name": "Unnecessary Containment Rate",
+      "formula": "UCR = sum(Benign & BLOCK_CONTAIN) / sum(Benign)",
+      "direction": "lower is better",
+      "zero_denominator": "undefined / NA",
+      "source": "research/contracts/model-threshold-policy-contract.json:1025",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "ACR": {
+      "name": "Attack Containment Rate",
+      "formula": "ACR = sum(Attack & BLOCK_CONTAIN) / sum(Attack)",
+      "direction": "higher is better",
+      "role": "MANDATORY_SAFETY_CO_OUTCOME",
+      "zero_denominator": "undefined / NA",
+      "source": "research/contracts/model-threshold-policy-contract.json:1032",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "ACS": {
+      "name": "Action Severity Score",
+      "formula": "ACS = (1/N) * sum(Weight(Action_i)) with weights [0, 1, 2]",
+      "direction": "descriptive",
+      "source": "research/contracts/model-threshold-policy-contract.json:1039",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "decision_latency": {
+      "name": "Decision Latency",
+      "unit": "ms",
+      "scope": "policy input availability to decision emission; excludes network actuation",
+      "source": "research/evaluation/metric-dictionary.json:1261",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    }
+  },
+  "primary_comparison": {
+    "treatment": "P2",
+    "comparator": "P1",
+    "delta_metric": "Delta_UCR = UCR_P2 - UCR_P1",
+    "alpha": 0.05,
+    "safety_co_outcome": "Delta_ACR = ACR_P2 - ACR_P1",
+    "secondary_comparisons": ["P0 vs P1", "P0 vs P2"],
+    "source": "research/evaluation/metric-dictionary.json:1299",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "statistics": {
+    "bootstrap_ci": {
+      "method": "95% Bias-Corrected and Accelerated (BCa) Bootstrap CI",
+      "replicates": 2000,
+      "resampling_unit": "independent scenario/run",
+      "fallback": "95% Percentile Bootstrap CI if degenerate",
+      "source": "research/evaluation/metric-dictionary.json:1317",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "matched_test": {
+      "method": "Paired Bootstrap Difference Test",
+      "paired_difference": "d_i = UCR_P2,i - UCR_P1,i",
+      "observed_statistic": "T_obs = mean(d)",
+      "null_distribution": "centered differences d_null = d - mean(d)",
+      "p_value_formula": "p = (1 + count(T_b* <= T_obs)) / (B + 1)",
+      "direction": "left-tailed (H1: expected Delta_UCR < 0)",
+      "replicates": 2000,
+      "source": "research/evaluation/metric-dictionary.json:1323",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "special_cases": {
+      "no_usable_paired_runs": "p = NA",
+      "all_differences_zero": "Delta_UCR = 0.0, p = 1.0",
+      "source": "research/evaluation/metric-dictionary.json:1336",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    },
+    "multiplicity_correction": {
+      "primary": "P1 vs P2 untested penalty (alpha = 0.05)",
+      "secondary": "Holm-Bonferroni on P0 vs P1 and P0 vs P2",
+      "source": "research/evaluation/metric-dictionary.json:1349",
+      "provenance_classification": "REPO_AUTHORITATIVE"
+    }
+  },
+  "data_access": {
+    "tuning_partitions": ["BENIGN_TRAIN", "BENIGN_VALIDATION"],
+    "evaluation_partitions": ["BENIGN_FINAL_TEST", "ATTACK_FINAL_TEST"],
+    "leakage_rule": "Strict prohibition of tuning policy parameters on final-test data",
+    "source": "research/contracts/split-leakage-contract.json",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "safety": {
+    "policy_intent_vs_execution": "Distinct",
+    "destructive_action_in_primary_rq2": "PROHIBITED",
+    "rq3_adaptation_status": "DEFERRED",
+    "source": "research/contracts/model-threshold-policy-contract.json:1055",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "rq1_method_dependencies": {
+    "consumed_artifacts": [
+      "115-feature schema",
+      "models/track_a_preprocessor.joblib",
+      "models/track_a_isolation_forest.joblib",
+      "tau_IF,d (q=0.01)",
+      "models/ae_model_seed*.pt",
+      "tau_AE,d (q=0.01)",
+      "Consensus logic C(x)"
+    ],
+    "empirical_result_separation": "RQ1 finding that AE outperformed IF does not change frozen A = Decision_IF",
+    "provenance_classification": "REPO_AUTHORITATIVE"
+  },
+  "implementation_inventory": {
+    "src/homenet_aiss/evaluation/consensus.py": "READY",
+    "src/homenet_aiss/evaluation/metrics.py": "PARTIAL",
+    "src/homenet_aiss/evaluation/thresholding.py": "READY",
+    "src/homenet_aiss/policies/": "NOT_IMPLEMENTED",
+    "src/homenet_aiss/scenarios/": "NOT_IMPLEMENTED",
+    "src/homenet_aiss/evaluation/statistics.py": "NOT_IMPLEMENTED"
+  },
+  "test_inventory": {
+    "tests/test_consensus_ensembles.py": "PASS",
+    "tests/test_thresholding.py": "PASS",
+    "tests/test_contract_parity.py": "PASS",
+    "tests/test_policies.py": "MISSING",
+    "tests/test_rq2_metrics.py": "MISSING",
+    "tests/test_bootstrap_statistics.py": "MISSING"
+  },
+  "conflicts": [],
+  "unknowns": [
+    {
+      "unknown_id": "UNK-RQ2-01",
+      "field": "AE Seed Policy for RQ2 Scenarios",
+      "reason": "Contract defines 5 AE seeds for RQ1; whether RQ2 runs 5 separate streams or uses a single frozen seed is unspecified.",
+      "blocks_implementation": true
+    },
+    {
+      "unknown_id": "UNK-RQ2-02",
+      "field": "Scenario Count & Episode Structure",
+      "reason": "Exact number of scenario episodes and sampling duration for Track B replay is unquantified.",
+      "blocks_implementation": true
+    },
+    {
+      "unknown_id": "UNK-RQ2-03",
+      "field": "Numeric ACR Safety Margin",
+      "reason": "Concept of 'without materially degrading ACR' is governed, but exact numeric delta margin is not frozen.",
+      "blocks_implementation": false
+    }
+  ],
+  "project_source_crosschecks_required": [
+    "Exact RQ2 wording in HomeNet_AiSS_Research_Roadmap_Context.md",
+    "Exact H2 wording in research position dossier",
+    "AE seed selection protocol for RQ2 scenarios",
+    "Scenario unit definition and episode sampling parameters",
+    "Contextual risk values (V and D) device mapping"
+  ],
+  "recommended_next_increment": "ChatGPT-side project source cross-check and resolution of UNK-RQ2-01 through UNK-RQ2-03 before authoring formal RQ2 contract."
+}

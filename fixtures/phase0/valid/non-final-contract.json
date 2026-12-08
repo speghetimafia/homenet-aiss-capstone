@@ -1,0 +1,160 @@
+{
+  "record_id": "phase0-contract-fixture",
+  "record_kind": "contract_collection",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "artifact_status": "NON-FINAL",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "gate-research-lock",
+  "claim_status": "provisional",
+  "contract_status": "unresolved",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "records": [
+    {
+      "record_id": "gate-research-lock",
+      "record_kind": "gate",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": [],
+      "unresolved_value": "Research Lock approval has not been decided."
+    },
+    {
+      "record_id": "record-dataset",
+      "record_kind": "dataset_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["gate-research-lock"],
+      "methodology": { "selection": "unresolved", "value": null }
+    },
+    {
+      "record_id": "record-split",
+      "record_kind": "split_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["record-dataset"],
+      "methodology": { "selection": "unresolved", "value": null }
+    },
+    {
+      "record_id": "record-feature",
+      "record_kind": "feature_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["record-split"],
+      "methodology": { "selection": "unresolved", "value": null }
+    },
+    {
+      "record_id": "record-threshold",
+      "record_kind": "threshold_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["record-feature"],
+      "methodology": { "selection": "unresolved", "final_threshold": null }
+    },
+    {
+      "record_id": "record-model",
+      "record_kind": "model_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["record-feature"],
+      "methodology": { "selection": "unresolved", "value": null }
+    },
+    {
+      "record_id": "record-policy",
+      "record_kind": "policy_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "gate-research-lock",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "references": ["record-threshold", "record-model"],
+      "methodology": { "selection": "unresolved", "value": null }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "audit_id": "M5-DATASET-EXPERIMENTAL-SETUP-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "C01-C03",
+  "target_section": "Section 3: Dataset and Experimental Setup",
+  "draft_file": "research/manuscript-evidence/drafts/M5-dataset-experimental-setup.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_contracts": [
+    "research/contracts/track-a-freeze-manifest.json",
+    "research/contracts/split-leakage-contract.json",
+    "research/contracts/mapping-contract.json",
+    "research/contracts/feature-public-live-contract.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M5-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "The dataset encompasses network traffic captured from nine commercial IoT devices spanning four functional categories... (UCI Machine Learning Repository, DOI: 10.24432/C5RC8J, archive hash SHA-256: 64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b).",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Dataset identifier, DOI, device count, and archive hash",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M5-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "All 115 features are retained in double-precision floating point (float64) matching verified schema hash 5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983.",
+      "evidence_source": "research/contracts/mapping-contract.json",
+      "metric_evaluated": "115 float64 features and schema hash",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M5-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "...each device's benign traffic was partitioned into three contiguous subsets according to its original source recording order: a 60% training partition (333,556 total records), a 20% validation partition (111,183 records), and a 20% benign final test partition (111,193 records)...",
+      "evidence_source": "research/contracts/split-leakage-contract.json",
+      "metric_evaluated": "Per-device 60/20/20 split counts and source-order contiguous specification",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M5-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "All attack traffic---comprising 6,506,674 records spanning 80 attack source files across Mirai and BASHLITE attack vectors... was isolated entirely to the final evaluation test partition.",
+      "evidence_source": "research/contracts/split-leakage-contract.json",
+      "metric_evaluated": "Attack evaluation row count (6,506,674) across 80 strata",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M5-CLM-05",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "Feature-wise medians are computed exclusively on the per-device benign training partition... A standard z-score normalization transformation (StandardScaler) is fitted strictly on the imputed benign training partition for each device.",
+      "evidence_source": "research/contracts/feature-public-live-contract.json",
+      "metric_evaluated": "Training-only imputation and StandardScaler fitting",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_temporal_split_mislabeling": true,
+    "no_robust_scaler_claims": true,
+    "no_shuffled_cross_validation_leakage": true,
+    "no_attack_data_in_training_or_validation": true
+  },
+  "overall_audit_summary": "Block M5 passes source-backed scientific audit. All dataset metrics, split proportions, leakage protocols, and preprocessing rules align with frozen contract artifacts."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "HOMENET_AISS_S8_BRIDGE_QUALIFICATION_RECORD_V1",
+  "experiment_id": "HN-AISS-S8-ACTION-20261204-ecc16223",
+  "git_commit": "48109b79b22865c4a3ea4d277618313cef8b5890",
+  "decision": "PASS_SCOPED_ACTION_LAYER",
+  "detector_triggered_containment": "NOT_VALIDATED",
+  "detector_effectiveness": "NOT_VALIDATED",
+  "production_worker": "INACTIVE_NOT_AUTHORIZED",
+  "canonical_b6_b2": "NO_GO",
+  "evidence_dir": "/home/user/HN-AISS-S8-ACTION-20261204-ecc16223",
+  "evidence_manifest_sha256": "690df3162d13a869b860da875476bf2691be23458eaf70e4aaa9c73fa50b5f85",
+  "scope": {
+    "namespace": "hn-aiss-receiver",
+    "interface": "ha-r0",
+    "source": "10.250.42.10",
+    "destination": "10.250.42.20",
+    "protocol": "ipv4-icmp-echo-request",
+    "effect": "temporary_receiver_namespace_nftables_block"
+  },
+  "observed": {
+    "bridge_apply": "ACTION_VERIFIED",
+    "traffic_during": "0_of_3_replies",
+    "independent_rollback": "ACTION_ROLLED_BACK",
+    "traffic_after": "3_of_3_replies",
+    "worker_journal": "OBJECT_ABSENCE_VERIFIED",
+    "namespace_watchdog": "CLEANED",
+    "host_baseline_equal": true,
+    "genuine_operational_policy": "MONITOR"
+  },
+  "boundary": "This is an independently authorized action-layer qualification. The request reused sealed event/window/model provenance but was not emitted by the genuine policy, which selected MONITOR. No autonomous or production-enforcement claim is permitted."
+}

@@ -1,0 +1,62 @@
+{
+  "record_id": "GATE-ARM64-PORTABILITY-CLOSURE-20260817",
+  "record_kind": "activity_gate_closure",
+  "schema_version": "1.0.0",
+  "closure_date": "2026-08-17",
+  "activity_name": "ARM64_LINUX_USERSPACE_PORTABILITY",
+  "activity_status": "COMPLETE",
+  "pass_a_status": "APPROVED_VALID_WITH_DOCUMENTED_POST_RUN_DERIVED_SUPPLEMENT",
+  "scientific_result": "ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE",
+  "execution_provenance": {
+    "experiment_id": "HN-AISS-PORT-ARM64-20260817-001",
+    "attempt_id": "attempt_001",
+    "formal_execution_commit": "46d11276501a4a113e33543f66b4866d614f7b62",
+    "forensic_audit_commit": "051da1ede8fcf3b47863ddf69d344ee8502bfb47",
+    "formal_image_tag": "homenet-aiss-arm64-pass-a:46d11276501a",
+    "formal_image_id": "sha256:d2d584b60cdd5510efdec7b188c4f76e6c5972cbaa329a252a95ffea4b0d44c7",
+    "target_platform": "linux/arm64",
+    "resolved_architecture": "aarch64"
+  },
+  "evidence_hashes": {
+    "preflight_audit_sha256": "c0801d4ace6f20c4cfc9aaba6fb3218ae5fc915c46605acee44a6150b0e9232b",
+    "raw_arm64_outputs_sha256": "0200dc58352c531c3f594ec08c97f5f0d971d94b5c73516172c5ab2325f03b57",
+    "pass_a_comparison_sha256": "19b30f743c29ba6f910a88c87e6be9be1c30637eff182d57f0a3422b44c4e426",
+    "attempt_manifest_sha256": "5bbd6faea8d6fab0d61bb86076e02d75693d13c5a9db9c8691485a8bf34d5d34",
+    "forensic_audit_sha256": "f43e288eecfa86e956e9d3df97a355800bc95fbf3c3aa6a70a055c6a0bd2b815",
+    "portability_contract_sha256": "c0c143de541a3d59d53cf725e4468cff117108d2c1d6873a55ed32dccea33cda",
+    "portability_fixture_sha256": "76eb57b704b02fdd83ca1a399d6d08fe1211e0549d3b1787d342824ca33f5d48",
+    "x86_reference_outputs_sha256": "48bf4465debab925d255c0bd2c10cdadcfc0e2f15533139537dd78ac58712abb",
+    "track_a_freeze_manifest_sha256": "747f96f1064872c5d6fcae8bab35b2b8e05ddeebcbc1d108a256550130b2c85b"
+  },
+  "execution_lifecycle_deviation": {
+    "event": "POST_RUN_DERIVED_EVIDENCE_SUPPLEMENT",
+    "root_cause": "Missing asdict import caused derived serialization to halt after successful formal inference and raw evidence persistence.",
+    "resolution": "Derived comparison and manifest artifacts were deterministically supplemented inside the container from the preserved raw ARM64 evidence. Forensic audit established 131/131 field parity, 0 mismatches, and raw/preflight immutability."
+  },
+  "pass_b_disposition": {
+    "pass_b_status": "NOT_REQUIRED",
+    "epsilon_freezing": "NO_PORTABILITY_EPSILON_FROZEN",
+    "rationale": "Pass A demonstrated bit-exact agreement across all numeric outputs (max_abs_delta = 0.0) and 100% agreement across all binary decisions on the tested fixture. Tolerance governance is not required."
+  },
+  "claim_boundaries": {
+    "supported_claim": "Frozen HomeNet-AiSS detector components were directly executable without retraining or model conversion under an emulated linux/arm64 userspace environment and produced bit-exact outputs relative to the approved x86 reference on the governed 100-row benign-validation fixture.",
+    "prohibited_claims": {
+      "JETSON_NANO_COMPATIBILITY_PROVEN": false,
+      "JETPACK_COMPATIBILITY_PROVEN": false,
+      "L4T_COMPATIBILITY_PROVEN": false,
+      "CUDA_COMPATIBILITY_PROVEN": false,
+      "JETSON_GPU_EXECUTION_PROVEN": false,
+      "JETSON_PERFORMANCE_CHARACTERIZED": false
+    },
+    "x86_to_jetson_performance_transferability": "UNKNOWN",
+    "physical_jetson_status": "DEFERRED_HARDWARE_UNAVAILABLE",
+    "emulation_runtime_diagnostic": "EMULATION_RUNTIME_DIAGNOSTIC_ONLY"
+  },
+  "research_state": {
+    "rq1_status": "CLOSED",
+    "h1_outcome": "H1_NOT_SUPPORTED",
+    "arm64_portability_status": "COMPLETE",
+    "rq2_status": "NOT_STARTED",
+    "rq3_status": "DEFERRED"
+  }
+}

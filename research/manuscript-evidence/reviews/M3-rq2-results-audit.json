@@ -1,0 +1,101 @@
+{
+  "audit_id": "M3-RQ2-RESULTS-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "F03",
+  "target_section": "Section 6.3: Contextual Policy Evaluation and Containment Trade-offs (RQ2)",
+  "draft_file": "research/manuscript-evidence/drafts/M3-rq2-results.tex",
+  "audited_git_sha": "ed46d3f3a48d96a35f4f04387b30f76f5c3e98b8",
+  "governing_gate": "research/gates/rq2-gate-closure.json",
+  "experiment_id": "HN-AISS-R2-20260817-001",
+  "accepted_attempt": "attempt_005",
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "corrections_incorporated": [
+    {
+      "correction_tag": "RQ2_NO_PRESERVED_CONTAINMENT_CORRECTION",
+      "description": "Removed unauthorized claims of 'preserving attack containment effectiveness'; replaced with objective statement: 'No difference in attack containment rate was observed under the governed evaluation.'",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_LATENCY_ITERATION_COUNT_CORRECTION",
+      "description": "Corrected microbenchmark iteration count to 10,000 warmup invocations followed by 100,000 timed scalar invocations, matching rq2-gate-closure.json.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_OVERHEAD_WORDING_CORRECTION",
+      "description": "Removed subjective label 'Minimal rule evaluation overhead' and replaced with descriptive: 'Measured incremental rule-evaluation cost (+80.09 ns mean difference).'",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_STRUCTURAL_EXPLANATION_CORRECTION",
+      "description": "Replaced unquantified 'frequently' with structural interpretation: 'The reduction is structurally enabled by P2's demotion rule for A=1, C=0 cases; the final-test evaluation established a measurable reduction in unnecessary BLOCK_CONTAIN actions.'",
+      "status": "VERIFIED_AND_CORRECTED"
+    }
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M3-CLM-01",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Across 5 autoencoder seeds, the cross-seed mean difference was Delta_UCR = -0.00321694 +/- 0.00003822 (mean +/- sample SD). Moving block bootstrap (MBB) resampling confirmed that the 95% percentile confidence intervals for every individual seed lie strictly below zero (e.g., Seed 42: [-0.004445, -0.002266] with matched-null permutation p = 0.00049975).",
+      "evidence_source": "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/statistical_summary.json",
+      "metric_evaluated": "Delta_UCR mean, sample SD, MBB CIs, and matched-null permutation p-value",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-02",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Across all 6,506,674 evaluated attack test vectors spanning 80 distinct device-attack source files, the observed attack containment rate was identical between P1 and P2, yielding Delta_ACR = 0.000000 +/- 0.000000 (cluster bootstrap 95% CI: [0.000000, 0.000000]). No difference in attack containment rate was observed under the governed evaluation.",
+      "evidence_source": "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/statistical_summary.json",
+      "metric_evaluated": "Delta_ACR across 80 attack strata",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "We emphasize that this empirical sample observation on the benchmark does not constitute a formal statistical proof of equivalence or universal non-inferiority across unseen attack distributions.",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "Equivalence/non-inferiority claim prohibition",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-04",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Evaluating discrete mitigation severity... demonstrates that P2 reduced mean benign action severity by Delta_ACS_benign = -0.00643387 +/- 0.00007643 relative to P1. On attack traffic, containment actions remained identical (Delta_ACS_attack = 0.000000 +/- 0.000000).",
+      "evidence_source": "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/statistical_summary.json",
+      "metric_evaluated": "Benign and attack Delta_ACS",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-05",
+      "claim_type": "OBSERVED",
+      "sentence_text": "After 10,000 warmup invocations, each policy was evaluated over 100,000 timed scalar invocations. Anomaly-only baseline policy P0 exhibited a mean evaluation latency of 335.92 ns (median 301.0 ns, p99 851.0 ns). Contextual baseline policy P1 required a mean latency of 641.51 ns (median 612.0 ns, p99 1323.0 ns). Contextual consensus-gated policy P2 required a mean latency of 721.60 ns (median 731.0 ns, p99 1533.0 ns).",
+      "evidence_source": "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/policy_latency.json",
+      "metric_evaluated": "Microbenchmark scalar policy latencies over 100k timed iterations",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-06",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Comparing P2 to P1, the incremental decision latency incurred by consensus gating was a mean difference of 80.09036 ns (and a median difference of 119.00 ns).",
+      "evidence_source": "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/policy_latency.json",
+      "metric_evaluated": "Mean difference (80.09 ns) vs median difference (119 ns)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M3-CLM-07",
+      "claim_type": "HYPOTHESIS",
+      "sentence_text": "Governed hypothesis H2 posited that consensus-gated response demotion would reduce unnecessary BLOCK_CONTAIN actions relative to the matched contextual policy. Under the governed controlled offline evaluation, H2 is SUPPORTED.",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "H2 hypothesis resolution under governed offline scope",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_calibrated_confidence_claims": true,
+    "no_equivalence_proof_claims": true,
+    "no_preserved_containment_overclaims": true,
+    "no_end_to_end_network_latency_confusion": true
+  },
+  "overall_audit_summary": "Block M3 passes corrected source-backed scientific audit. Exact microbenchmark counts, structural demotion phrasing, and non-inferiority constraints match frozen governance records."
+}

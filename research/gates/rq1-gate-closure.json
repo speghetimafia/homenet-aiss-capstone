@@ -1,0 +1,74 @@
+{
+  "record_id": "RQ1-GATE-CLOSURE-20260817",
+  "record_kind": "research_gate_closure",
+  "schema_version": "1.0.0",
+  "rq1_status": "CLOSED",
+  "rq1_gate_decision": "APPROVED_INTEGRATED_EVIDENCE_COMPLETE",
+  "closure_date": "2026-08-17",
+  "governed_rq1": "How do retained lightweight anomaly-detector families compare empirically in detection behavior and resource cost under a reproducible home-IoT dataset, feature, split, and constrained-edge contract?",
+  "governed_h1": "The combined anomaly ensemble will produce a better detection / false-positive trade-off than either Isolation Forest or Autoencoder alone.",
+  "h1_outcome": "H1_NOT_SUPPORTED",
+  "h1_resolution_summary": "At primary operating threshold q=0.01, OR did not improve Macro-F1 over AE alone (mean Macro-F1 was 0.000049 lower) and had higher FPR (0.0162 vs 0.0097). AND reduced FPR (0.0023) but severely degraded Macro-F1 (0.2832). The combined path incurred an ~11x latency penalty on the evaluated host without detection benefit over AE alone.",
+  "evidence_sources": {
+    "detection": {
+      "experiment_id": "HN-AISS-R1-20260816-001",
+      "attempt_id": "attempt_002",
+      "execution_commit": "e2657131ff97b7c16a4055fdd36f7d328b0173be",
+      "track_a_freeze_manifest_sha256": "747f96f1064872c5d6fcae8bab35b2b8e05ddeebcbc1d108a256550130b2c85b"
+    },
+    "resource": {
+      "experiment_id": "HN-AISS-R1-RES-X86-20260817-001",
+      "attempt_id": "attempt_001",
+      "execution_commit": "3ea42d2eeb145f184f78de976a7e5b4038907671",
+      "raw_telemetry_csv_sha256": "b802a84bf02c1fbe8b3f8114502c1f3bb972a205bde4031c75c0815815db568f",
+      "resource_benchmark_summary_json_sha256": "8b27bcd3e5fb375de10a4a52278792a2e4e961fbede5d81ab8984cade8ba74a8"
+    },
+    "resource_audit": {
+      "audit_record_id": "AUDIT-RQ1-RES-X86-ATTEMPT-001",
+      "audit_commit": "47ff3b16230496f5defbe038c6c490143e7057a0",
+      "audit_record_file": "research/audits/rq1-resource-attempt-001-evidence-audit.json",
+      "audit_record_sha256": "3c18b7b5e4a33be92e5678a0f60c33ac4d4feab87133fda4a62d1046e594d991"
+    },
+    "integrated_analysis": {
+      "analysis_commit": "66979838d20037cfa6efe6d59acc0fd56a829a23",
+      "finding_file": "research/results/rq1-integrated-finding.md",
+      "characterization_file": "research/results/rq1-resource-characterization.md",
+      "summary_csv": "research/results/rq1-resource-summary.csv",
+      "pareto_csv": "research/results/rq1-detection-resource-pareto.csv"
+    }
+  },
+  "approved_pareto_analysis": {
+    "objective_coordinates": [
+      "Macro-F1 (higher better)",
+      "Macro-FPR (lower better)",
+      "Pipeline Latency (lower better)",
+      "Pipeline Throughput (higher better)"
+    ],
+    "pareto_frontier_non_dominated": [
+      "AE",
+      "IF",
+      "AND"
+    ],
+    "dominated_policies": [
+      "OR"
+    ],
+    "or_strictly_dominated_by_ae": true,
+    "approved_interpretation": "Under the evaluated single-threaded x86_64 CPU environment, standalone AE provided the strongest observed balance of the primary Macro-F1 endpoint and computational cost. IF and AND remain non-dominated due to their lower observed FPR values."
+  },
+  "platform_qualifications": {
+    "resource_measurement_platform": "DEVELOPMENT_HOST_X86_64",
+    "primary_execution_backend": "CPU_ONLY_SINGLE_THREAD",
+    "physical_jetson_resource_benchmark": "DEFERRED_HARDWARE_UNAVAILABLE",
+    "x86_to_jetson_resource_transferability": "UNKNOWN",
+    "no_jetson_specific_performance_claims": true,
+    "arm64_portability_status": "NOT_STARTED",
+    "rq2_status": "NOT_STARTED"
+  },
+  "paper_supported_claims": [
+    "AE substantially exceeded IF in observed primary Macro-F1.",
+    "H1 was not supported.",
+    "OR was strictly dominated by AE under the governed four-coordinate comparison.",
+    "IF and AND retained lower-FPR trade-offs.",
+    "On the evaluated x86_64 CPU-only host, AE had substantially lower latency and higher throughput than IF and the combined path."
+  ]
+}

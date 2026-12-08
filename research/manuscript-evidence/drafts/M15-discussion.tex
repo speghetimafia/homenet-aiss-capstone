@@ -1,0 +1,51 @@
+% =========================================================================
+% Block G01–G03: Discussion (Pass M15 Corrected)
+% Source Evidence: claim-registry.json, table-registry.json#T10, results sections
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Discussion}\label{sec:discussion}
+
+The empirical findings from HomeNet-AiSS provide concrete insights into the operational trade-offs of lightweight anomaly detection, multi-model consensus, and contextual intrusion mitigation on edge gateways. This section analyzes the underlying mechanisms driving our observed results, compares them against literature expectations, and delineates their architectural implications.
+
+\subsection{Why Simple Detector Fusion Did Not Benefit the Primary Operating Point}\label{subsec:disc_fusion_failure}
+
+In the intrusion detection literature, ensemble combinations are frequently hypothesized to improve overall classification accuracy by merging the distinct decision boundaries of diverse model families. However, our empirical evaluation of Research Question 1 yielded a negative result: under the governed primary operating threshold ($q = 0.01$), the logical OR ensemble ($\hat{y}_{\text{OR}} = \hat{y}_{\text{IF}} \lor \hat{y}_{\text{AE}}$) was strictly Pareto-dominated by the standalone Autoencoder across macro-F1, macro-FPR, inference latency, and throughput.
+
+Analyzing individual model predictions clarifies why logical fusion failed to improve detection performance on the N-BaIoT benchmark. At $q = 0.01$, the standalone Autoencoder achieved a macro-TPR of $0.7207$ and a low macro-FPR of $0.0097$ ($\text{Macro-F1} = 0.816423 \pm 0.010233$). In contrast, the standalone Isolation Forest achieved a lower macro-TPR of $0.2028$ with an FPR of $0.0088$ ($\text{Macro-F1} = 0.283235$). When combined via logical OR, the ensemble achieved an identical macro-TPR of $0.7207$ but increased the false positive rate to $0.0162$ ($\text{Macro-F1} = 0.816374 \pm 0.010233$). At the reported macro operating point, OR matched AE's macro TPR but increased macro FPR, so the additional OR-positive decisions did not translate into an improvement in the reported macro F1.
+
+Conversely, the logical AND ensemble ($\hat{y}_{\text{AND}} = \hat{y}_{\text{IF}} \land \hat{y}_{\text{AE}}$) substantially reduced false alarms ($\text{Macro-FPR} = 0.0023$), but at the cost of severely restricting attack recall ($\text{Macro-TPR} = 0.2028$, $\text{Macro-F1} = 0.283247$). These observations demonstrate that while hard logical fusion alters operating points along the precision-recall curve, it does not expand the underlying Pareto frontier beyond the capabilities of the best-performing standalone detector.
+
+\subsection{Ranking Metric Quality Versus Operating-Threshold Behavior}\label{subsec:disc_ranking_vs_threshold}
+
+Our findings underscore a critical methodological insight: high ranking performance across an entire receiver operating characteristic (ROC) curve does not guarantee effective anomaly detection at a fixed, low-false-alarm operating threshold.
+
+When evaluated via threshold-independent ranking metrics, the Isolation Forest demonstrated strong discrimination ability, achieving a mean macro ROC-AUC of $\approx 0.9523$ (device range $\approx 0.8911$--$0.9943$) and PR-AUC exceeding $0.994$ on every governed device class. However, when evaluated at the per-device benign-validation $q = 0.01$ quantile threshold, its empirical detection recall dropped to $\text{TPR} = 0.2028$. The ranking metrics and $q = 0.01$ threshold result demonstrate that strong global ranking does not guarantee high recall at the selected operating threshold.
+
+This result reinforces the necessity of evaluating edge NIDS at explicit, pre-registered operating thresholds rather than relying solely on global ranking area-under-the-curve metrics.
+
+\subsection{When Contextual Consensus Gating Reduces Unnecessary Containment}\label{subsec:disc_consensus_mechanisms}
+
+While multi-detector combination failed as a hard binary classification fusion mechanism in RQ1, incorporating detector agreement as a soft, uncalibrated reliability proxy ($C \in \{0, 1\}$) in RQ2 proved effective for modulating response severity.
+
+Under policy $P_2$, the decision engine demotes $P_1$'s action whenever the primary Isolation Forest flags an anomaly ($A=1$) but the secondary Autoencoder disagrees ($C=0$), demoting the severity tier ($R \ge 2 \to \text{RATE\_LIMIT}$; $R \le 1 \to \text{MONITOR}$). The governed benign population contained such cases, producing the observed negative $\Delta\text{UCR}$ ($\Delta\text{UCR} = -0.00322 \pm 0.00004$) and attenuating benign operational disruption ($\Delta\text{ACS}_{\text{benign}} = -0.00643$). The per-seed resampling analyses consistently supported a nonzero UCR reduction, with each seed exhibiting a matched-null $p \approx 0.00050$ and 95\% bootstrap percentile intervals strictly below zero.
+
+Importantly, no attack-containment-rate difference was observed in the governed tested population ($\Delta\text{ACR} = 0.00000$) across the 80 evaluated attack strata. We emphasize the boundaries of this finding: observed sample equality on the benchmark establishes an empirical observation under tested conditions, but it does not constitute a mathematical proof of universal non-inferiority across unseen attack distributions. Furthermore, detector consensus operates as a discrete heuristic agreement flag, not a calibrated Bayesian confidence estimate.
+
+\subsection{Computational Trade-offs in Edge Deployment}\label{subsec:disc_computational_tradeoffs}
+
+Benchmarking component latencies on an x86\_64 CPU host revealed significant differences between detector families. Standalone Autoencoder inference required a mean per-vector latency of $466.77 \pm 71.82\ \mu\text{s}$, whereas Isolation Forest inference required $14,379.39 \pm 293.06\ \mu\text{s}$.
+
+In this implementation and environment, AE inference was substantially faster than IF inference. The benchmark does not isolate which low-level software or microarchitectural factors account for that difference. When both detectors execute in the integrated decision core, total decision latency is heavily constrained by the slower Isolation Forest path. We caution against generalizing that neural networks are universally faster than tree models; runtime performance depends heavily on tree depth, vector dimensionality, floating-point acceleration, and software implementation backends.
+
+\subsection{Systems Operating Envelope and Saturation Dynamics}\label{subsec:disc_queue_dynamics}
+
+Our systems-envelope evaluation (RQ4) reveals how queue dynamics and buffer saturation behave under synthetic replay stress. At tested loads through 50\,records/s, the single-worker pipeline tracked incoming workloads with near-zero backlog. At 60\,records/s, persistent worker core saturation triggered queue accumulation, bracketing the empirical saturation transition between the tested 50 and 60 records/s load points and establishing a descriptive completion plateau of 57–58 records/s.
+
+Decomposing response times illustrates that per-record service execution remained stable ($16.9$–$17.6\text{ ms}$) across all load points; in contrast, 99th-percentile queue wait time increased sharply from $0.67\text{ ms}$ at 1\,rec/s to $17.34\text{ s}$ at 200\,rec/s. This demonstrates that within the measured S4 boundary, queue wait became the dominant measured delay component under overload.
+
+\subsection{Deployment Boundaries and Continual Adaptation Challenges}\label{subsec:disc_deployment_boundaries}
+
+Finally, translating these empirical findings to production edge gateways requires acknowledging clear engineering and operational boundaries. While mathematical primitive parity for AfterImage stream statistics was verified in software, end-to-end live packet-to-feature extraction and detector inference on physical testbeds remains an active engineering boundary.
+
+Furthermore, while online threshold adaptation and dynamic honeypot deception (RQ3) represent appealing theoretical directions, recent literature \citep{banerjee2026quantifying} demonstrates that continuous online model updating risks catastrophic forgetting and adversarial poisoning in uncurated edge environments. These literature-reported risks motivate caution and remain relevant to the deferred RQ3 design. Formally deferring post-deployment model self-learning under Phase 00 governance preserved baseline detector stability and ensured publication-grade evaluation reproducibility.

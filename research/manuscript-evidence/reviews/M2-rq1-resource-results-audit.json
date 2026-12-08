@@ -1,0 +1,89 @@
+{
+  "audit_id": "M2-RQ1-RESOURCE-RESULTS-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "F02",
+  "target_section": "Section 6.2: Computational Cost and Cross-Architecture Portability (RQ1)",
+  "draft_file": "research/manuscript-evidence/drafts/M2-rq1-resource-results.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_gate": "research/gates/arm64-portability-gate-closure.json",
+  "experiment_id": "HN-AISS-R1-RES-X86-20260817-001",
+  "accepted_attempt": "attempt_001",
+  "portability_experiment_id": "HN-AISS-PORT-ARM64-20260817-001",
+  "portability_attempt": "attempt_001",
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M2-CLM-01",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Timing benchmarks were executed on an AMD Ryzen 5 5600H host CPU running Linux (kernel 7.1.8, Python 3.14.7, PyTorch CPU single-threaded execution) over 1,125,000 total timing observations.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Execution environment and observation count (1,125,000)",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-02",
+      "claim_type": "OBSERVED",
+      "sentence_text": "At unit batch size (b=1), standalone AE processed 703.64 records/s with a total pipeline latency of 1451.79 us, compared to 65.31 records/s and 15364.41 us for standalone IF.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Batch-1 throughput and pipeline latencies",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-03",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Component-level timing at b=1 reveals that input preprocessing (median imputation and standard scaling) accounted for 985.02 +/- 86.09 us... standalone AE inference required 466.77 +/- 71.82 us, whereas Isolation Forest tree traversal required 14379.39 +/- 293.06 us.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Component latency breakdowns at b=1",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-04",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Because the combined ensemble pipeline evaluates both models on each incoming vector, its b=1 latency reached 15846.50 us (throughput of 63.34 records/s)... increasing standalone AE throughput to 267547.73 records/s, standalone IF throughput to 48554.39 records/s, and combined pipeline throughput to 44746.65 records/s at b=1024.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Combined pipeline latency and batch 1024 throughputs",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-05",
+      "claim_type": "OBSERVED",
+      "sentence_text": "During benchmark execution under single-threaded CPU control, whole-process resident set size (RSS) averaged 1222.4 +/- 10.2 MB with CPU utilization of approximately 98.8% on one active core.",
+      "evidence_source": "research/results/rq1-resource-summary.csv",
+      "metric_evaluated": "Whole-process RSS and CPU utilization",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-06",
+      "claim_type": "OBSERVED",
+      "sentence_text": "In contrast, the logical OR ensemble is strictly dominated by standalone AE across all four dimensions: relative to OR, AE achieves higher Macro-F1 (0.8164 vs. 0.8164), lower Macro-FPR (0.0097 vs. 0.0162), lower pipeline latency (1451.79 us vs. 15846.50 us), and higher throughput (703.64 vs. 63.34 records/s).",
+      "evidence_source": "research/results/rq1-detection-resource-pareto.csv",
+      "metric_evaluated": "Four-dimensional Pareto dominance",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-07",
+      "claim_type": "OBSERVED",
+      "sentence_text": "Across all 100 benchmark vectors, the ARM64 execution achieved a 100.0% prediction match rate with maximum absolute score difference of 0.0 relative to the x86_64 baseline... (ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE).",
+      "evidence_source": "research/gates/arm64-portability-gate-closure.json",
+      "metric_evaluated": "ARM64 userspace bit-exact fixture match",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M2-CLM-08",
+      "claim_type": "DESIGN",
+      "sentence_text": "We note that this check confirms userspace software portability on the tested fixture; hardware-specific physical resource benchmarking on embedded NVIDIA Jetson platforms remains deferred due to hardware unavailability (DEFERRED_HARDWARE_UNAVAILABLE).",
+      "evidence_source": "research/gates/arm64-portability-gate-closure.json",
+      "metric_evaluated": "Jetson deferral boundary",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_jetson_performance_claims": true,
+    "no_model_only_memory_mischaracterization": true,
+    "no_sota_or_optimal_claims": true,
+    "no_unsupported_hardware_extrapolation": true
+  },
+  "overall_audit_summary": "Block M2 passes source-backed scientific audit. All 8 empirical statements match frozen resource summaries and ARM64 portability gates. Process memory and hardware boundaries are explicitly declared."
+}

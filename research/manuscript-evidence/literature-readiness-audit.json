@@ -1,0 +1,267 @@
+{
+  "audit_id": "LIT-AUDIT-20260820-002",
+  "record_kind": "manuscript_literature_readiness_audit",
+  "schema_version": "1.0.0",
+  "total_records_in_matrix": 33,
+  "matrix_source": "research/literature/literature-matrix.md",
+  "dossier_source": "research/literature/nearest-work-dossier.md",
+  "bibliography_source": "research/manuscript-evidence/verified-bibliography.bib",
+  "gap_matrix_source": "research/manuscript-evidence/related-work-gap-matrix.md",
+  "classification_categories": [
+    "VERIFIED_PRIMARY_SOURCE",
+    "VERIFIED_METADATA_ONLY",
+    "NEEDS_PRIMARY_VERIFICATION",
+    "MISSING"
+  ],
+  "verified_doi_count": 33,
+  "verified_bibtex_entries_count": 35,
+  "literature_coverage_by_area": [
+    {
+      "area": "IoT Anomaly Detection & Per-Device Normality",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0002",
+          "bibtex_key": "meidan2018nbaiot",
+          "title": "N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders",
+          "authors": "Yair Meidan, Michael Bohadana, Asaf Shabtai, Martin Ochoa, Nir Tippenhauer, J. Guarnizo, Yuval Elovici",
+          "year": 2018,
+          "venue": "IEEE Pervasive Computing",
+          "doi": "10.1109/MPRV.2018.03367731",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Foundational per-device autoencoder normality baseline on N-BaIoT."
+        },
+        {
+          "id": "P-0003",
+          "bibtex_key": "mirsky2018kitsune",
+          "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
+          "authors": "Yisroel Mirsky, Tomer Doitshman, Yuval Elovici, Asaf Shabtai",
+          "year": 2018,
+          "venue": "NDSS Symposium 2018",
+          "doi": "10.14722/ndss.2018.23204",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Ensemble autoencoder baseline and AfterImage reference oracle."
+        }
+      ]
+    },
+    {
+      "area": "Isolation Forest in Constrained IoT",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0004",
+          "bibtex_key": "ortega2025dif",
+          "title": "Discretized-Isolation Forest: Memory- and Compute-Efficient Unsupervised Anomaly Detection for Resource-Constrained Internet of Things Edge Devices",
+          "authors": "Eduardo Ortega, et al.",
+          "year": 2025,
+          "venue": "IEEE Internet of Things Journal",
+          "doi": "10.1109/JIOT.2024.3468950",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Lightweight tree-based anomaly detection baseline and computational comparator."
+        },
+        {
+          "id": "P-0001",
+          "bibtex_key": "liu2008isolation",
+          "title": "Isolation Forest",
+          "authors": "Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou",
+          "year": 2008,
+          "venue": "IEEE ICDM 2008",
+          "doi": "10.1109/ICDM.2008.17",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Original foundational Isolation Forest algorithm reference."
+        }
+      ]
+    },
+    {
+      "area": "Autoencoders & Quantized Architectures",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0005",
+          "bibtex_key": "sharmila2023qae",
+          "title": "Quantized autoencoder (QAE) intrusion detection system for anomaly detection in resource-constrained IoT devices using RT-IoT2022 dataset",
+          "authors": "B. Sharmila, Rohini Nagapadma",
+          "year": 2023,
+          "venue": "Cybersecurity",
+          "doi": "10.1186/s42400-023-00178-5",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Neural anomaly detection on resource-constrained IoT platforms."
+        }
+      ]
+    },
+    {
+      "area": "IoT Intrusion Datasets & Benchmarks",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0002-DS",
+          "bibtex_key": "meidan2018ucidata",
+          "title": "N-BaIoT Dataset",
+          "authors": "Yair Meidan, et al.",
+          "year": 2018,
+          "venue": "UCI Machine Learning Repository",
+          "doi": "10.24432/C5RC8J",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Benchmark dataset source and feature schema provenance."
+        },
+        {
+          "id": "P-0006",
+          "bibtex_key": "garcia2020iot23",
+          "title": "IoT-23: A labeled dataset with malicious and benign IoT network traffic",
+          "authors": "Sebastian Garcia, Agustin Parmisano, Maria Jose Erquiaga",
+          "year": 2020,
+          "venue": "Zenodo / Stratosphere Laboratory",
+          "doi": "10.5281/zenodo.4743746",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Comparative dataset context and general IoT benchmark discussion."
+        },
+        {
+          "id": "P-0007",
+          "bibtex_key": "ferrag2022edgeiiot",
+          "title": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning",
+          "authors": "Mohamed Amine Ferrag, et al.",
+          "year": 2022,
+          "venue": "IEEE Access",
+          "doi": "10.1109/ACCESS.2022.3165809",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Edge/IIoT benchmark context for future work discussion."
+        },
+        {
+          "id": "P-0008",
+          "bibtex_key": "alsaedi2020toniot",
+          "title": "TON_IoT Telemetry Dataset: A New Generation Dataset of IoT and IIoT for Data-Driven Intrusion Detection Systems",
+          "authors": "Abdullah Alsaedi, et al.",
+          "year": 2020,
+          "venue": "IEEE Access",
+          "doi": "10.1109/ACCESS.2020.3022862",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "IoT telemetry and dataset diversity context."
+        }
+      ]
+    },
+    {
+      "area": "Contextual Risk Fusion & Automated Containment",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0012",
+          "bibtex_key": "shamelisendi2018dynamic",
+          "title": "Dynamic Optimal Countermeasure Selection for Intrusion Response System",
+          "authors": "Alireza Shameli-Sendi, et al.",
+          "year": 2018,
+          "venue": "IEEE Transactions on Dependable and Secure Computing",
+          "doi": "10.1109/TDSC.2016.2615622",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Foundational response work and cost-sensitive countermeasure selection."
+        },
+        {
+          "id": "P-0014",
+          "bibtex_key": "kholidy2021autonomous",
+          "title": "Autonomous mitigation of cyber risks in the Cyber-Physical Systems",
+          "authors": "Hisham A. Kholidy",
+          "year": 2021,
+          "venue": "Future Generation Computer Systems",
+          "doi": "10.1016/j.future.2020.09.002",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Asset criticality and risk-aware CPS mitigation."
+        },
+        {
+          "id": "P-0015",
+          "bibtex_key": "almalwi2026safety",
+          "title": "Safety-Aware Reinforcement Learning for Self-Healing Intrusion Detection in 5G-Enabled IoT Networks",
+          "authors": "Wajdan Al Malwi, et al.",
+          "year": 2026,
+          "venue": "Computers, Materials & Continua",
+          "doi": "10.32604/cmc.2026.074274",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Uncertainty-aware and safety-aware response policies."
+        }
+      ]
+    },
+    {
+      "area": "Detector Consensus & Model Agreement Signals",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0021",
+          "bibtex_key": "wang2022icdf",
+          "title": "ICDF: Intrusion collaborative detection framework based on confidence",
+          "authors": "Zhi Wang, et al.",
+          "year": 2022,
+          "venue": "International Journal of Intelligent Systems",
+          "doi": "10.1002/int.22877",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Collaborative ensemble confidence and model agreement signals."
+        }
+      ]
+    },
+    {
+      "area": "Deception, Honeypots & Adaptation (Related/Future Work)",
+      "status": "VERIFIED_READY",
+      "key_papers": [
+        {
+          "id": "P-0023",
+          "bibtex_key": "wushishi2026d3o",
+          "title": "D3O-IIoT: deep reinforcement learning-driven dynamic deception orchestration for industrial IoT security",
+          "authors": "Usman Wushishi, et al.",
+          "year": 2026,
+          "venue": "Scientific Reports",
+          "doi": "10.1038/s41598-025-33426-4",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Adaptive deception orchestration and mitigation."
+        },
+        {
+          "id": "P-0024",
+          "bibtex_key": "guan2023honeyiot",
+          "title": "HoneyIoT: Adaptive High-Interaction Honeypot for IoT Devices Through Reinforcement Learning",
+          "authors": "Chongqi Guan, et al.",
+          "year": 2023,
+          "venue": "ACM WiSec 2023",
+          "doi": "10.1145/3558482.3590195",
+          "verification_status": "VERIFIED_PRIMARY_SOURCE",
+          "role_in_manuscript": "Adaptive high-interaction IoT honeypot."
+        }
+      ]
+    }
+  ],
+  "literature_block_readiness": {
+    "B01": {
+      "block_name": "Problem motivation & IoT threat landscape",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["meidan2018nbaiot", "garcia2020iot23", "ferrag2022edgeiiot", "alsaedi2020toniot", "raza2013svelte"]
+    },
+    "B02": {
+      "block_name": "Lightweight anomaly detection & baseline families",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["liu2008isolation", "meidan2018nbaiot", "mirsky2018kitsune", "ortega2025dif", "sharmila2023qae", "reis2025edge", "bachar2026hybrid"]
+    },
+    "B03": {
+      "block_name": "Contextual & risk-aware intrusion response",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["shamelisendi2018dynamic", "shamelisendi2014arito", "kholidy2021autonomous", "almalwi2026safety", "gelenbe2020iot", "stakhanova2012towards", "nejat2017adaptive", "hamad2024react", "massaro2023towards", "hughes2022modelfree"]
+    },
+    "B04": {
+      "block_name": "Model agreement & ensemble reliability signals",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["wang2022icdf", "mirsky2018kitsune", "bachar2026hybrid"]
+    },
+    "B05": {
+      "block_name": "Deception, IoT honeypots & adaptive defense (Related/Future Work)",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["wushishi2026d3o", "guan2023honeyiot", "chamotra2026sage", "varnaseri2026qcowrie", "guan2025cyberphysical", "prasath2022analysis", "banerjee2026quantifying", "wahab2022intrusion", "vishwakarma2019honeypot", "ntizikira2024honeyblock", "mudgal2025bigdata"]
+    },
+    "B06": {
+      "block_name": "Edge resource constraints & systems evaluation",
+      "status": "EVIDENCE_READY",
+      "verification_level": "VERIFIED_PRIMARY_SOURCE",
+      "retained_citations": ["ortega2025dif", "sharmila2023qae", "reis2025edge", "almalwi2026safety", "mirsky2018kitsune"]
+    }
+  },
+  "unresolved_citation_gaps": [],
+  "next_action": "Related Work blocks B01–B06 are verified and bibliography-locked. Drafting authorized for subsequent sprint."
+}

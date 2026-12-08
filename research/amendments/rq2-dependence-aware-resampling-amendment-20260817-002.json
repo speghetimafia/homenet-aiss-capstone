@@ -1,0 +1,46 @@
+{
+  "amendment_id": "AMEND-RQ2-STAT-20260817-002",
+  "supersedes": "AMEND-RQ2-STAT-20260817-001",
+  "record_kind": "statistical_governance_amendment",
+  "schema_version": "2.0.0",
+  "amendment_date": "2026-08-17",
+  "status": "GOVERNANCE_AMENDMENT_FROZEN_PRE_OUTCOME",
+  "audit_ref": "AUDIT-RQ2-RESAMPLING-20260817-001",
+  "pre_outcome_status": {
+    "rq2_implemented": false,
+    "rq2_executed": false,
+    "final_test_accessed": false
+  },
+  "original_contract_phrase": "95% BCa Bootstrap CI (B=2000 replicates resampled at independent scenario/run level)",
+  "exact_protocol": {
+    "benign_bootstrap": {
+      "method": "Moving Block Bootstrap (MBB)",
+      "block_length_L": 100,
+      "block_length_derivation_source": "research/analysis/rq2-benign-validation-dependence-analysis-20260817.json",
+      "boundary_handling": "non-circular sampling with length truncation to n_d"
+    },
+    "attack_bootstrap": {
+      "method": "Stratified Subtype-Cluster Bootstrap",
+      "cluster_inventory_ref": "research/analysis/rq2-attack-cluster-inventory-20260817.json",
+      "resampling_unit": "subtype file with replacement within device/family stratum",
+      "family_weighting": "50/50 Gafgyt/Mirai for 7 dual-family devices; 100% Gafgyt for Ennio and Samsung",
+      "subtype_weighting": "equal weighting across available subtypes within family"
+    },
+    "replicate_count_B": 2000,
+    "master_rng_seed": 20260817,
+    "macro_aggregation": "unweighted arithmetic mean across 9 devices",
+    "primary_confidence_interval": "95% Percentile Block Bootstrap CI ([q_0.025, q_0.975])",
+    "matched_null_test": {
+      "centering": "row-level paired difference centering per device (d_{i,s}^{null} = d_{i,s} - mean(d_{d,s}))",
+      "resampling": "MBB over null-centered series with L=100",
+      "p_value_formula": "p = (1 + count(T_b^{null,s} <= T_obs^{UCR,s})) / (B + 1)"
+    },
+    "decision_latency": {
+      "unit": "scalar policy-rule invocation",
+      "timer": "time.perf_counter_ns()",
+      "warmup_runs": 10000,
+      "timed_evaluations": 100000,
+      "baseline_timer_overhead_subtracted": true
+    }
+  }
+}

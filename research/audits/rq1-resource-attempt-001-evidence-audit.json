@@ -1,0 +1,50 @@
+{
+  "record_id": "AUDIT-RQ1-RES-X86-ATTEMPT-001",
+  "record_kind": "evidence_integrity_audit",
+  "schema_version": "1.0.0",
+  "experiment_id": "HN-AISS-R1-RES-X86-20260817-001",
+  "attempt_id": "attempt_001",
+  "execution_commit": "3ea42d2eeb145f184f78de976a7e5b4038907671",
+  "audit_date": "2026-08-17",
+  "classification": "RQ1_X86_RESOURCE_ATTEMPT_001_VALID_PUBLICATION_GRADE_EVIDENCE",
+  "immutability": {
+    "raw_telemetry_csv_sha256": "b802a84bf02c1fbe8b3f8114502c1f3bb972a205bde4031c75c0815815db568f",
+    "preflight_audit_json_sha256": "335419fab8c15a21a724dc617a4598a8913ec8c0ec430491a01548be698f9906",
+    "host_fingerprint_json_sha256": "c3e69a9f35e204edd69b430061229e33aec33a9b430f18033f53ef4e2a50bd5c",
+    "resource_benchmark_summary_json_sha256": "8b27bcd3e5fb375de10a4a52278792a2e4e961fbede5d81ab8984cade8ba74a8"
+  },
+  "verification_results": {
+    "row_count": 1125000,
+    "cartesian_coverage": "EXACT_1125000_KEYS",
+    "duplicate_keys": 0,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "timing_fields_finite": true,
+    "timing_negative_count": 0,
+    "timing_identity_exact": true,
+    "throughput_parity_exact": true,
+    "derived_summary_fields_compared": 360,
+    "derived_summary_matches": 360,
+    "derived_summary_mismatches": 0,
+    "five_seeds_independently_represented": [
+      42,
+      1337,
+      2026,
+      7,
+      99
+    ],
+    "final_test_rows_accessed": 0
+  },
+  "system_context_limitations": {
+    "cpu_governor": "powersave",
+    "initial_load_averages": [
+      4.09,
+      3.58,
+      3.25
+    ],
+    "experiment_duration_seconds": 21196.81,
+    "ac_battery_state": "RECORDED_DISCHARGING_FULL",
+    "cpu_frequency": "NOT_RECORDED",
+    "thermal_state": "RECORDED_INITIAL_62C"
+  }
+}

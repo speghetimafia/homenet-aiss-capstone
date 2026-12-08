@@ -1,0 +1,55 @@
+{
+  "audit_id": "M6-RQ1-METHODOLOGY-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "E01",
+  "target_section": "Section 5.1: Anomaly Detector Architectures and Calibration (RQ1)",
+  "draft_file": "research/manuscript-evidence/drafts/M6-rq1-methodology.tex",
+  "audited_git_sha": "4ccdf8337b010802ad1aa28da5b9f5889dabb1f5",
+  "governing_contracts": [
+    "research/contracts/track-a-freeze-manifest.json",
+    "research/contracts/model-threshold-policy-contract.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M6-CLM-01",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "We configure the tree ensemble with 100 base estimators (n_estimators = 100), sub-sampling size set to min(256, N) (max_samples = 'auto'), full feature sampling (max_features = 1.0), without bootstrap replacement (bootstrap = False), and automatic contamination estimation (contamination = 'auto').",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Isolation Forest exact hyperparameters",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M6-CLM-02",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "Among candidate bottleneck architectures (115-64-32-64-115, 115-48-16-48-115, and 115-32-8-32-115), the 115-64-32-64-115 symmetric topology was selected based strictly on achieving the lowest mean benign validation reconstruction MSE across all governed training seeds.",
+      "evidence_source": "research/contracts/model-threshold-policy-contract.json",
+      "metric_evaluated": "Autoencoder architecture selection rule and topology",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M6-CLM-03",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "Models are trained using the Adam optimizer with a learning rate of eta = 1e-3, weight decay regularization of lambda = 1e-5, mini-batch size of 256, and mean squared error (MSE) loss... five independent training realizations initialized with governed pseudo-random seeds: {42, 1337, 2026, 7, 99}.",
+      "evidence_source": "research/contracts/track-a-freeze-manifest.json",
+      "metric_evaluated": "Optimizer hyperparameters, training protocol, and seed list",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M6-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "Binary anomaly decisions are derived by thresholding continuous scores against empirical quantile cutoffs estimated exclusively on benign validation partitions... The primary operating threshold is fixed at q = 0.01... with q = 0.05 evaluated for secondary sensitivity analysis.",
+      "evidence_source": "research/contracts/model-threshold-policy-contract.json",
+      "metric_evaluated": "Quantile threshold calibration rules (q=0.01, q=0.05)",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_calibrated_confidence_claims": true,
+    "no_best_seed_cherry_picking": true,
+    "no_test_data_in_threshold_tuning": true
+  },
+  "overall_audit_summary": "Block M6 passes source-backed scientific audit. Hyperparameters, architecture topologies, loss formulations, training seeds, and thresholding rules match frozen contract specifications."
+}

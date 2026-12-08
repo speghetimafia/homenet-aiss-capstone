@@ -1,0 +1,154 @@
+{
+  "record_id": "terminology-glossary-00",
+  "record_kind": "terminology_glossary",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "RQ3-SAFETY-GATE-00",
+  "rules": [
+    {
+      "terminology_rule_id": "TERM-DETECTOR-AGREEMENT-001",
+      "family": "detector_agreement",
+      "allowed_wording": [
+        "detector consensus",
+        "model agreement",
+        "reliability proxy"
+      ],
+      "caveated_wording": [
+        "confidence-like engineering signal only when clearly labeled non-calibrated and not used as probability"
+      ],
+      "required_caveat": "Detector consensus/model agreement is a reliability proxy and must not be called calibrated confidence unless experimental calibration evidence is recorded.",
+      "prohibited_overclaim": "Do not say calibrated confidence, probability of correctness, or calibrated certainty for raw detector agreement.",
+      "replacement_wording": "Use detector consensus, model agreement, or reliability proxy.",
+      "scope": "IF/AE/ensemble agreement and RQ2 policy C-signal language.",
+      "safe_examples": [
+        "P2 adds a non-calibrated detector-consensus reliability proxy.",
+        "Model agreement is recorded as a reliability proxy, not a probability of correctness."
+      ],
+      "rejected_examples": [
+        "IF/AE agreement gives calibrated confidence.",
+        "A high agreement score proves the detector is correct."
+      ],
+      "validator_example": "Allowed caveat: detector consensus is a reliability proxy and must not be called calibrated confidence without calibration evidence."
+    },
+    {
+      "terminology_rule_id": "TERM-NETWORK-ACTION-001",
+      "family": "network_action",
+      "allowed_wording": [
+        "BLOCK",
+        "CONTAIN",
+        "BLOCK_CONTAIN",
+        "RATE_LIMIT",
+        "REDIRECT",
+        "MONITOR"
+      ],
+      "caveated_wording": [
+        "isolated testbed, when referring to the approved experiment boundary rather than a VLAN mechanism"
+      ],
+      "required_caveat": "BLOCK_CONTAIN must not be called VLAN isolation or VLAN quarantine unless actual VLAN reassignment/quarantine is implemented and validated. The phrase isolated testbed is allowed when it describes the safety boundary.",
+      "prohibited_overclaim": "Do not describe firewall DROP, nftables deny, iptables deny, BLOCK, CONTAIN, or BLOCK_CONTAIN as VLAN isolation or VLAN quarantine without VLAN reassignment evidence.",
+      "replacement_wording": "Use BLOCK_CONTAIN for deny/contain semantics; use VLAN language only after actual VLAN reassignment/quarantine exists and is validated.",
+      "scope": "Policy-action vocabulary, later actuator receipts, and manuscript action descriptions.",
+      "safe_examples": [
+        "Traffic is BLOCK_CONTAINed within the declared scope.",
+        "The experiment runs inside an isolated testbed boundary.",
+        "A firewall DROP is BLOCK/CONTAIN terminology and must not be called VLAN isolation."
+      ],
+      "rejected_examples": [
+        "An iptables DROP puts the device in VLAN quarantine.",
+        "Firewall blocking is VLAN isolation."
+      ],
+      "validator_example": "Allowed caveat: firewall DROP is BLOCK/CONTAIN terminology and must not be called VLAN isolation."
+    },
+    {
+      "terminology_rule_id": "TERM-VULN-CONTEXT-001",
+      "family": "vulnerability_context",
+      "allowed_wording": [
+        "exact device-specific CVE/CVSS only when exact device/software identity and authoritative mapping exist",
+        "vendor/manufacturer prior",
+        "OUI-derived vendor context",
+        "heuristic manufacturer-risk context"
+      ],
+      "caveated_wording": [
+        "OUI-derived vendor context",
+        "manufacturer-risk prior",
+        "vendor heuristic"
+      ],
+      "required_caveat": "OUI/manufacturer context is not exact device-specific CVE/CVSS attribution unless exact device/software identity and authoritative vulnerability mapping are known.",
+      "prohibited_overclaim": "Do not treat OUI/manufacturer heuristic context as exact device CVE/CVSS evidence.",
+      "replacement_wording": "Use OUI-derived vendor context or heuristic manufacturer-risk context.",
+      "scope": "RQ2 vulnerability/context inputs and safety-validity language.",
+      "safe_examples": [
+        "The OUI-derived vendor context is a heuristic manufacturer-risk prior.",
+        "Exact device-specific CVE/CVSS attribution requires exact device/software identity and authoritative mapping."
+      ],
+      "rejected_examples": [
+        "The MAC OUI proves this device has CVE-XXXX.",
+        "Vendor name alone gives exact CVSS severity."
+      ],
+      "validator_example": "Allowed caveat: OUI/manufacturer context is not exact device-specific CVE/CVSS attribution."
+    },
+    {
+      "terminology_rule_id": "TERM-DATA-ZONE-001",
+      "family": "data_zone_separation",
+      "allowed_wording": [
+        "TRUSTED_BENIGN_NORMALITY",
+        "CONFIRMED_MALICIOUS_OR_ADVERSARIAL",
+        "HELD_OUT_EVALUATION",
+        "UNKNOWN_OR_AMBIGUOUS"
+      ],
+      "caveated_wording": [
+        "exception experiment only after explicit approval and contamination analysis"
+      ],
+      "required_caveat": "Confirmed-malicious or adversarial evidence must not enter trusted-benign normality training without a separately approved exception experiment.",
+      "prohibited_overclaim": "Do not represent malicious, deception, honeypot, or confirmed-malicious observations as trusted-benign normality-training data without an approved exception experiment.",
+      "replacement_wording": "Route confirmed malicious evidence to the candidate adaptation barrier, not to trusted benign learning.",
+      "scope": "RQ3 adaptation, deception evidence, and normality-model training records.",
+      "safe_examples": [
+        "Confirmed malicious replay evidence reaches the adaptation barrier only.",
+        "Malicious/deception evidence must not be used as trusted-benign normality data without an explicitly approved exception experiment."
+      ],
+      "rejected_examples": [
+        "Honeypot samples are trusted-benign normality training data.",
+        "All anomalous flows can be merged into benign training."
+      ],
+      "validator_example": "Allowed caveat: malicious/deception evidence must not be used as trusted-benign normality data without an explicitly approved exception experiment."
+    },
+    {
+      "terminology_rule_id": "TERM-ENGINEERING-STATUS-001",
+      "family": "status_separation",
+      "allowed_wording": [
+        "engineering acceptance",
+        "safety gate pending",
+        "research gate pending",
+        "hypothesis not_evaluated"
+      ],
+      "caveated_wording": [
+        "engineering passed, only when explicitly scoped to acceptance criteria"
+      ],
+      "required_caveat": "Engineering acceptance must not imply safety approval, research-gate approval, hypothesis support, scientific validation, publication evidence, or paper claim validation.",
+      "prohibited_overclaim": "Do not use GSD Ship, validator success, or implementation completion as research-gate approval or hypothesis support.",
+      "replacement_wording": "Report engineering acceptance separately from safety gate, research gate, and hypothesis outcome.",
+      "scope": "GSD summaries, gates, and manuscript-process language.",
+      "safe_examples": [
+        "Engineering acceptance means the contract passed acceptance checks only.",
+        "Validator success does not mean research-gate approval or hypothesis support."
+      ],
+      "rejected_examples": [
+        "GSD Ship proves the research gate passed.",
+        "Validator success is publication evidence."
+      ],
+      "validator_example": "Allowed caveat: validator success does not mean research-gate approval or hypothesis support."
+    }
+  ]
+}

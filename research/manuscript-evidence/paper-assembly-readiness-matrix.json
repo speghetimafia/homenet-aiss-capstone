@@ -1,0 +1,413 @@
+{
+  "matrix_id": "PAPER-ASSEMBLY-READINESS-20260820",
+  "record_kind": "manuscript_assembly_readiness_matrix",
+  "schema_version": "1.0.0",
+  "global_status": "MANUSCRIPT_CONTENT_SCIENTIFICALLY_REVIEWED_READY_FOR_OVERLEAF_INTEGRATION",
+  "allowed_states": [
+    "SKELETON",
+    "WAITING_EVIDENCE",
+    "EVIDENCE_READY",
+    "DRAFTED",
+    "SCIENTIFIC_REVIEWED",
+    "OVERLEAF_SYNCED",
+    "FROZEN"
+  ],
+  "total_blocks": 30,
+  "blocks": [
+    {
+      "block_id": "A01",
+      "block_name": "Introduction — problem/motivation",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "section-evidence-packs.md#pack-a",
+        "literature-readiness-audit.json",
+        "research/manuscript-evidence/drafts/M14-introduction.tex",
+        "research/manuscript-evidence/reviews/M14-introduction-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "A02",
+      "block_name": "Introduction — gap/RQs/contributions",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "section-evidence-packs.md#pack-a",
+        "claim-registry.json",
+        "research/manuscript-evidence/drafts/M14-introduction.tex",
+        "research/manuscript-evidence/reviews/M14-introduction-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B01",
+      "block_name": "Related Work — lightweight IoT anomaly detection",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B02",
+      "block_name": "Related Work — Isolation Forest / AE",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B03",
+      "block_name": "Related Work — ensembles/model agreement",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "related-work-gap-matrix.md",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B04",
+      "block_name": "Related Work — contextual response/risk",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "related-work-gap-matrix.md",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B05",
+      "block_name": "Related Work — deception/adaptation",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "related-work-gap-matrix.md",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "B06",
+      "block_name": "Related Work — edge/resource constraints",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "literature-readiness-audit.json",
+        "verified-bibliography.bib",
+        "research/manuscript-evidence/drafts/M13-related-work.tex",
+        "research/manuscript-evidence/reviews/M13-related-work-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "C01",
+      "block_name": "Dataset and traffic source",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/dataset-registry.json",
+        "table-registry.json#T2",
+        "research/manuscript-evidence/drafts/M5-dataset-experimental-setup.tex",
+        "research/manuscript-evidence/reviews/M5-dataset-experimental-setup-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "C02",
+      "block_name": "Data splitting/leakage controls",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/split-leakage-contract.json",
+        "figure-registry.json#F3",
+        "research/manuscript-evidence/drafts/M5-dataset-experimental-setup.tex",
+        "research/manuscript-evidence/reviews/M5-dataset-experimental-setup-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "C03",
+      "block_name": "Preprocessing",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/feature-public-live-contract.json",
+        "table-registry.json#T3",
+        "research/manuscript-evidence/drafts/M5-dataset-experimental-setup.tex",
+        "research/manuscript-evidence/reviews/M5-dataset-experimental-setup-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "D01",
+      "block_name": "System architecture",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "figure-registry.json#F1",
+        "src/homenet_aiss/policies/evaluator.py",
+        "research/manuscript-evidence/drafts/M12-system-design.tex",
+        "research/manuscript-evidence/reviews/M12-system-design-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "D02",
+      "block_name": "Threat/decision model",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/rq2-policy-evaluation-contract.json",
+        "figure-registry.json#F2",
+        "research/manuscript-evidence/drafts/M12-system-design.tex",
+        "research/manuscript-evidence/reviews/M12-system-design-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "E01",
+      "block_name": "RQ1 detector methodology",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/model-threshold-policy-contract.json",
+        "table-registry.json#T4",
+        "research/manuscript-evidence/drafts/M6-rq1-methodology.tex",
+        "research/manuscript-evidence/reviews/M6-rq1-methodology-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "E02",
+      "block_name": "RQ2 response-policy methodology",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/rq2-policy-evaluation-contract.json",
+        "table-registry.json#T5",
+        "research/manuscript-evidence/drafts/M7-rq2-methodology.tex",
+        "research/manuscript-evidence/reviews/M7-rq2-methodology-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "E03",
+      "block_name": "RQ4 systems methodology",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/contracts/rq4-systems-evaluation-contract.json",
+        "research/gates/rq4-extension-readiness.json",
+        "research/manuscript-evidence/drafts/M8-rq4-methodology.tex",
+        "research/manuscript-evidence/reviews/M8-rq4-methodology-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "E04",
+      "block_name": "Reproducibility protocol",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/gates/gate-register.json",
+        "figure-registry.json#F6",
+        "research/manuscript-evidence/drafts/M9-reproducibility.tex",
+        "research/manuscript-evidence/reviews/M9-reproducibility-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "F01",
+      "block_name": "RQ1 detection results",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/gates/rq1-gate-closure.json",
+        "table-registry.json#T6",
+        "figure-registry.json#F4",
+        "research/manuscript-evidence/drafts/M1-rq1-results.tex",
+        "research/manuscript-evidence/reviews/M1-rq1-results-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "F02",
+      "block_name": "RQ1 resource results",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/results/rq1-resource-summary.csv",
+        "table-registry.json#T7",
+        "figure-registry.json#F5",
+        "research/manuscript-evidence/drafts/M2-rq1-resource-results.tex",
+        "research/manuscript-evidence/reviews/M2-rq1-resource-results-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "F03",
+      "block_name": "RQ2 policy results",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/gates/rq2-gate-closure.json",
+        "table-registry.json#T8",
+        "figure-registry.json#F6",
+        "research/manuscript-evidence/drafts/M3-rq2-results.tex",
+        "research/manuscript-evidence/reviews/M3-rq2-results-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "F04",
+      "block_name": "RQ4 system-envelope results",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+        "table-registry.json#T9",
+        "figure-registry.json#F7",
+        "figure-registry.json#F8",
+        "research/manuscript-evidence/drafts/M4-rq4-results.tex",
+        "research/manuscript-evidence/reviews/M4-rq4-results-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "G01",
+      "block_name": "Cross-RQ discussion",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json",
+        "table-registry.json#T10",
+        "research/manuscript-evidence/drafts/M15-discussion.tex",
+        "research/manuscript-evidence/reviews/M15-discussion-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "G02",
+      "block_name": "Negative-result interpretation",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json#CLM-RQ1-B",
+        "claim-registry.json#CLM-RQ1-C",
+        "research/manuscript-evidence/drafts/M15-discussion.tex",
+        "research/manuscript-evidence/reviews/M15-discussion-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "G03",
+      "block_name": "Practical system interpretation",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json#CLM-RQ4-A",
+        "claim-registry.json#CLM-COMPAT-A",
+        "research/manuscript-evidence/drafts/M15-discussion.tex",
+        "research/manuscript-evidence/reviews/M15-discussion-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "H01",
+      "block_name": "Limitations",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "section-evidence-packs.md#pack-n",
+        "table-registry.json#T10",
+        "research/manuscript-evidence/drafts/M10-limitations-threats.tex",
+        "research/manuscript-evidence/reviews/M10-limitations-threats-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "H02",
+      "block_name": "Threats to validity",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "section-evidence-packs.md#pack-n",
+        "research/manuscript-evidence/drafts/M10-limitations-threats.tex",
+        "research/manuscript-evidence/reviews/M10-limitations-threats-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "H03",
+      "block_name": "Deferred work",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json#CLM-DEFER-A",
+        "research/gates/research-scope-completion-decision.json",
+        "research/manuscript-evidence/drafts/M10-limitations-threats.tex",
+        "research/manuscript-evidence/reviews/M10-limitations-threats-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "I01",
+      "block_name": "Conclusion",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json",
+        "section-evidence-packs.md#pack-i",
+        "research/manuscript-evidence/drafts/M16-conclusion.tex",
+        "research/manuscript-evidence/reviews/M16-conclusion-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "I02",
+      "block_name": "Future directions",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "section-evidence-packs.md#pack-p",
+        "research/manuscript-evidence/drafts/M16-conclusion.tex",
+        "research/manuscript-evidence/reviews/M16-conclusion-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    },
+    {
+      "block_id": "J01",
+      "block_name": "Abstract",
+      "status": "SCIENTIFIC_REVIEWED",
+      "governing_evidence": [
+        "claim-registry.json",
+        "research/manuscript-evidence/drafts/M17-abstract.tex",
+        "research/manuscript-evidence/reviews/M17-abstract-audit.json"
+      ],
+      "ready_for_drafting": false,
+      "blocking_issue": "NONE (Drafted and audited; ready for Overleaf sync)"
+    }
+  ]
+}

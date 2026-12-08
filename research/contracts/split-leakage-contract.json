@@ -1,0 +1,642 @@
+{
+  "record_id": "split-leakage-contract-00",
+  "record_kind": "split_leakage_contract",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EXP-GATE-00",
+  "records": [
+    {
+      "record_id": "SPLIT-IOT23-V2-PROPOSED-001",
+      "record_kind": "split_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "split-leakage-contract-00",
+        "DS-IOT23-V2",
+        "MAP-IOT23-V2-001"
+      ],
+      "dataset_id": "DS-IOT23-V2",
+      "mapping_id": "MAP-IOT23-V2-001",
+      "split_status": "proposed",
+      "holdout_unit": {
+        "candidate_units": [
+          "scenario directory",
+          "capture start date",
+          "malware family where verified",
+          "benign device where verified"
+        ],
+        "prohibited_unit": "random row or random flow alone cannot be called a held-out attack variant",
+        "exact_assignment": "unresolved"
+      },
+      "final_test_access_semantics": "evaluation-only after freeze; no tuning or selection may use final-test evidence",
+      "role_assignment_rules": [
+        {
+          "split_role": "training",
+          "allowed_sources": "approved trusted-benign scenarios only for benign-normality models",
+          "selection_permissions": {
+            "fit_preprocessing": true,
+            "select_features": false,
+            "fit_model": true,
+            "select_threshold": false,
+            "select_policy_parameters": false,
+            "final_test_access": false
+          },
+          "status": "proposed"
+        },
+        {
+          "split_role": "validation",
+          "allowed_sources": "approved validation scenarios; may include benign and allowed attack labels for threshold, model, and policy selection",
+          "selection_permissions": {
+            "fit_preprocessing": false,
+            "select_features": true,
+            "fit_model": false,
+            "select_threshold": true,
+            "select_policy_parameters": true,
+            "final_test_access": false
+          },
+          "status": "proposed"
+        },
+        {
+          "split_role": "final_test",
+          "allowed_sources": "approved final-test scenarios only after freeze",
+          "selection_permissions": {
+            "fit_preprocessing": false,
+            "select_features": false,
+            "fit_model": false,
+            "select_threshold": false,
+            "select_policy_parameters": false,
+            "final_test_access": true
+          },
+          "use_restriction": "final-test labels and outcomes are evaluation-only and cannot change preprocessing, features, hyperparameters, thresholds, ensemble weights, policy weights, policy thresholds, or action costs",
+          "status": "unresolved"
+        },
+        {
+          "split_role": "held_out_attack_family_or_variant",
+          "allowed_sources": "only verified scenario, malware-family, or attack-variant units withheld from selection and adaptation",
+          "selection_permissions": {
+            "fit_preprocessing": false,
+            "select_features": false,
+            "fit_model": false,
+            "select_threshold": false,
+            "select_policy_parameters": false,
+            "adaptation_mechanism_selection": false,
+            "final_test_access": true
+          },
+          "status": "unresolved",
+          "gate_ref": "RQ3-SAFETY-GATE-00"
+        }
+      ],
+      "leakage_register": [
+        {
+          "leakage_id": "LEAK-IOT23-DUPLICATE-FLOWS",
+          "vector": "duplicate or near-duplicate flows/windows",
+          "prevention": "group by scenario and flow identity before split; exact duplicate key unresolved until acquired schema inspection",
+          "status": "unresolved"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-SESSIONS",
+          "vector": "session leakage",
+          "prevention": "keep correlated Zeek uid/session records in one split where uid or tuple/time grouping is available",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-DEVICE",
+          "vector": "device leakage",
+          "prevention": "do not use same physical benign device identity in train and final-test unless the approved question explicitly tests within-device generalization",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-SCENARIO",
+          "vector": "attack-scenario leakage",
+          "prevention": "scenario directories are atomic grouping candidates for validation, final test, and held-out variant assignments",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-TEMPORAL",
+          "vector": "future-information or temporal leakage",
+          "prevention": "capture start date and intra-scenario time must not be used to tune after final-test inspection; exact temporal split remains unresolved",
+          "status": "unresolved"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-PREPROCESSING",
+          "vector": "preprocessing leakage",
+          "prevention": "fit scalers, imputers, encoders, and learned transformations on training data only",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-FEATURE-SELECTION",
+          "vector": "feature-selection leakage",
+          "prevention": "feature inclusion decisions may use training/validation evidence only before final-test freeze",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-THRESHOLD",
+          "vector": "threshold-selection leakage",
+          "prevention": "thresholds are selected on validation data only and frozen before final-test evaluation",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-ENSEMBLE-POLICY",
+          "vector": "ensemble-weight and policy-parameter leakage",
+          "prevention": "ensemble weights and policy parameters are selected on validation data only",
+          "status": "proposed"
+        },
+        {
+          "leakage_id": "LEAK-IOT23-ADAPTATION",
+          "vector": "adaptation leakage",
+          "prevention": "held-out adaptation target must not influence adaptation data, mechanism selection, thresholds, features, or policy parameters",
+          "status": "unresolved",
+          "gate_ref": "RQ3-SAFETY-GATE-00"
+        }
+      ],
+      "contamination_record_policy": {
+        "status": "proposed",
+        "rule": "If final-test or held-out labels/features are inspected in a way that can influence decisions, record contamination, invalidate affected selection, and create a replacement holdout where feasible."
+      }
+    },
+    {
+      "record_id": "SPLIT-NBAIOT-UCI-PROPOSED-001",
+      "record_kind": "split_contract",
+      "schema_version": "1.0.0",
+      "record_version": 3,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "split-leakage-contract-00",
+        "DS-NBAIOT-UCI-2018",
+        "MAP-NBAIOT-UCI-001",
+        "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B"
+      ],
+      "dataset_id": "DS-NBAIOT-UCI-2018",
+      "mapping_id": "MAP-NBAIOT-UCI-001",
+      "split_status": "proposed_frozen_partition_procedure",
+      "available_grouping_keys": [
+        "device directory",
+        "attack family from parent archive/directory",
+        "attack subtype from child CSV filename",
+        "parent archive",
+        "complete source CSV file",
+        "row block/order within source CSV with unresolved independence"
+      ],
+      "supported_split_modes": [
+        {
+          "mode": "per_device_benign_normality_training_plus_attack_evaluation",
+          "status": "candidate-not-frozen",
+          "use": "RQ1 detector/resource comparison only",
+          "caveat": "Benign validation/final-test separation remains unresolved."
+        },
+        {
+          "mode": "attack_subtype_or_file_holdout",
+          "status": "candidate-not-frozen",
+          "use": "attack generalization evaluation if selected by later split contract"
+        },
+        {
+          "mode": "held_out_device",
+          "status": "unresolved",
+          "use": "device-generalization stress test if selected"
+        },
+        {
+          "mode": "held_out_botnet_family",
+          "status": "unresolved",
+          "use": "candidate attack-family holdout; not RQ3-confirmed-deception adaptation evidence"
+        }
+      ],
+      "final_test_access_semantics": "evaluation-only after freeze; no tuning or selection may use final-test evidence",
+      "selection_permissions": {
+        "training": {
+          "fit_preprocessing": true,
+          "fit_model": true,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": false
+        },
+        "validation": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": true,
+          "select_threshold": true,
+          "select_policy_parameters": false,
+          "final_test_access": false
+        },
+        "final_test": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": true
+        }
+      },
+      "leakage_controls": [
+        "group device/source files atomically where used as holdout units",
+        "exclude attack classes from trusted-benign normality training",
+        "prohibit random row mixing within the same source CSV across train/validation/final-test by default",
+        "do not declare row blocks independent without additional evidence and an approved rule",
+        "fit preprocessing on training data only",
+        "select thresholds with validation data only",
+        "record contamination if final-test labels influence any decision"
+      ],
+      "status": "proposed_frozen_partition_procedure",
+      "prohibited_split_practices": [
+        {
+          "practice": "random row mixing within the same source CSV across train/validation/final-test",
+          "status": "prohibited-default-invalid",
+          "rationale": "Random row mixing is prohibited because the released stream-derived feature representation does not provide sufficient timestamp/session information to establish independence between rows. Source-order-preserving contiguous partitioning reduces random-mixing leakage/dependence risk but does not guarantee independence across partition boundaries."
+        }
+      ],
+      "benign_train_validation_final_test_issue": {
+        "status": "true_blocker_unresolved",
+        "evidence": "Only one benign CSV per device is present; no explicit timestamp/session identifier is available.",
+        "not_selected_options": [
+          "deterministic contiguous blocks with guard gaps if later dependence analysis supports it",
+          "device-level holdout",
+          "use benign data only for training/validation and rely on another dataset for benign final-test evidence",
+          "narrower N-BaIoT role with attack evaluation only"
+        ],
+        "rule": "Do not silently partition benign rows randomly."
+      },
+      "attack_holdout_design": {
+        "status": "candidate-not-frozen",
+        "more_defensible_than_random_row_mixing": true,
+        "potential_grouping_keys": [
+          "device",
+          "family",
+          "subtype",
+          "source_file"
+        ],
+        "exact_assignment": "unresolved"
+      },
+      "benign_partition_procedure": {
+        "mode": "per_device_deterministic_contiguous",
+        "ratios": {
+          "train": 0.6,
+          "validation": 0.2,
+          "final_test": 0.2
+        },
+        "index_convention": "zero_based_half_open_range [start, end)",
+        "historical_precedent_comparison": "Original UCI N-BaIoT study (Meidan et al. 2018) used 2/3 train and 1/3 test per device. HomeNet-AiSS adopts a deterministic 60% train, 20% validation, and 20% final-test contiguous partition to provide a dedicated, selection-inaccessible validation block for model and threshold selection without touching final-test data.",
+        "per_device_counts": {
+          "Danmini_Doorbell": {
+            "total_rows": 49548,
+            "train_rows": 29728,
+            "val_rows": 9909,
+            "final_test_rows": 9911,
+            "train_range": "[0, 29728)",
+            "val_range": "[29728, 39637)",
+            "final_test_range": "[39637, 49548)"
+          },
+          "Ecobee_Thermostat": {
+            "total_rows": 13113,
+            "train_rows": 7867,
+            "val_rows": 2622,
+            "final_test_rows": 2624,
+            "train_range": "[0, 7867)",
+            "val_range": "[7867, 10489)",
+            "final_test_range": "[10489, 13113)"
+          },
+          "Ennio_Doorbell": {
+            "total_rows": 39100,
+            "train_rows": 23460,
+            "val_rows": 7820,
+            "final_test_rows": 7820,
+            "train_range": "[0, 23460)",
+            "val_range": "[23460, 31280)",
+            "final_test_range": "[31280, 39100)"
+          },
+          "Philips_B120N10_Baby_Monitor": {
+            "total_rows": 175240,
+            "train_rows": 105144,
+            "val_rows": 35048,
+            "final_test_rows": 35048,
+            "train_range": "[0, 105144)",
+            "val_range": "[105144, 140192)",
+            "final_test_range": "[140192, 175240)"
+          },
+          "Provision_PT_737E_Security_Camera": {
+            "total_rows": 62154,
+            "train_rows": 37292,
+            "val_rows": 12430,
+            "final_test_rows": 12432,
+            "train_range": "[0, 37292)",
+            "val_range": "[37292, 49722)",
+            "final_test_range": "[49722, 62154)"
+          },
+          "Provision_PT_838_Security_Camera": {
+            "total_rows": 98514,
+            "train_rows": 59108,
+            "val_rows": 19702,
+            "final_test_rows": 19704,
+            "train_range": "[0, 59108)",
+            "val_range": "[59108, 78810)",
+            "final_test_range": "[78810, 98514)"
+          },
+          "Samsung_SNH_1011_N_Webcam": {
+            "total_rows": 52150,
+            "train_rows": 31290,
+            "val_rows": 10430,
+            "final_test_rows": 10430,
+            "train_range": "[0, 31290)",
+            "val_range": "[31290, 41720)",
+            "final_test_range": "[41720, 52150)"
+          },
+          "SimpleHome_XCS7_1002_WHT_Security_Camera": {
+            "total_rows": 46585,
+            "train_rows": 27951,
+            "val_rows": 9317,
+            "final_test_rows": 9317,
+            "train_range": "[0, 27951)",
+            "val_range": "[27951, 37268)",
+            "final_test_range": "[37268, 46585)"
+          },
+          "SimpleHome_XCS7_1003_WHT_Security_Camera": {
+            "total_rows": 19528,
+            "train_rows": 11716,
+            "val_rows": 3905,
+            "final_test_rows": 3907,
+            "train_range": "[0, 11716)",
+            "val_range": "[11716, 15621)",
+            "final_test_range": "[15621, 19528)"
+          }
+        },
+        "total_benign_rows_summary": {
+          "total_rows": 555932,
+          "train_rows": 333556,
+          "val_rows": 111183,
+          "final_test_rows": 111193
+        },
+        "random_split_rationale": "Random row mixing is prohibited because the released stream-derived feature representation does not provide sufficient timestamp/session information to establish independence between rows. Source-order-preserving contiguous partitioning reduces random-mixing leakage/dependence risk but does not guarantee independence across partition boundaries."
+      },
+      "attack_evaluation_partition": {
+        "role": "ATTACK_FINAL_TEST",
+        "rule": "All 80 attack CSV files across 9 devices are assigned to ATTACK_FINAL_TEST for primary anomaly-detection evaluation. Attack samples are never used for benign-normality training or benign validation.",
+        "grouping_key": "(device, family, subtype, source_file)",
+        "total_attack_files": 80,
+        "total_attack_rows": 6506674
+      },
+      "guard_gap_status": {
+        "status": "GUARD_GAP_UNRESOLVED_NOT_USED",
+        "rationale": "No explicit timestamps or session identifiers are present in the N-BaIoT CSV representation to derive a non-arbitrary row-gap value. Source-order-preserving contiguous partitioning is used to reduce random-mixing leakage risk, but independence across contiguous boundaries cannot be guaranteed."
+      },
+      "preprocessing_fit_scope": {
+        "rule": "Any learned preprocessing transformation (e.g. scaler or imputer) must be fitted on BENIGN_TRAIN only."
+      },
+      "access_rules": {
+        "model_selection_access": "BENIGN_TRAIN and BENIGN_VALIDATION only.",
+        "threshold_selection_access": "BENIGN_VALIDATION only.",
+        "final_test_access": "BENIGN_FINAL_TEST and ATTACK_FINAL_TEST are selection-inaccessible until final evaluation runner execution."
+      },
+      "optional_cross_device_experiment": {
+        "status": "OPTIONAL_SECONDARY_NOT_FROZEN",
+        "rule": "Cross-device / unseen-device transfer is an optional secondary experiment and is not the primary RQ1 protocol."
+      }
+    },
+    {
+      "record_id": "SPLIT-TONIOT-UNSW-PROPOSED-001",
+      "record_kind": "split_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "split-leakage-contract-00",
+        "DS-TONIOT-UNSW-2021",
+        "MAP-TONIOT-UNSW-001"
+      ],
+      "dataset_id": "DS-TONIOT-UNSW-2021",
+      "mapping_id": "MAP-TONIOT-UNSW-001",
+      "split_status": "unresolved",
+      "available_grouping_keys": [
+        "dataset subset",
+        "pcap/log/CSV source",
+        "timestamp",
+        "security event timestamp",
+        "attacking IP address",
+        "IoT/IIoT sensor source where available"
+      ],
+      "supported_split_modes": [
+        {
+          "mode": "source_subset_holdout",
+          "status": "unresolved",
+          "use": "external/cross-dataset or validation source if schema aligns"
+        },
+        {
+          "mode": "temporal_or_event_holdout",
+          "status": "unresolved",
+          "use": "possible leakage control if event timestamps can be mapped deterministically"
+        }
+      ],
+      "final_test_access_semantics": "evaluation-only after freeze; provided Train_Test_datasets are not automatically adopted as final HomeNet-AiSS splits",
+      "selection_permissions": {
+        "training": {
+          "fit_preprocessing": true,
+          "fit_model": true,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": false
+        },
+        "validation": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": true,
+          "select_threshold": true,
+          "select_policy_parameters": true,
+          "final_test_access": false
+        },
+        "final_test": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": true
+        }
+      },
+      "leakage_controls": [
+        "keep event-linked records in one split",
+        "avoid tuning on provided testing files unless they are reclassified as validation before final-test freeze",
+        "document timestamp/IP labeling assumptions before use",
+        "record contamination if final-test outcomes influence feature or policy decisions"
+      ],
+      "status": "unresolved"
+    },
+    {
+      "record_id": "SPLIT-EDGEIIOTSET-PROPOSED-001",
+      "record_kind": "split_contract",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "unresolved",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "split-leakage-contract-00",
+        "DS-EDGEIIOTSET-2022",
+        "MAP-EDGEIIOTSET-001"
+      ],
+      "dataset_id": "DS-EDGEIIOTSET-2022",
+      "mapping_id": "MAP-EDGEIIOTSET-001",
+      "split_status": "unresolved",
+      "available_grouping_keys": [
+        "normal/attack traffic file",
+        "attack category",
+        "attack filename",
+        "testbed layer or source where verified",
+        "timestamp where present"
+      ],
+      "supported_split_modes": [
+        {
+          "mode": "attack_category_holdout",
+          "status": "unresolved",
+          "use": "candidate held-out family/variant only if source files support disjoint grouping"
+        },
+        {
+          "mode": "external_cross_dataset_test",
+          "status": "unresolved",
+          "use": "dataset/benchmark limitation evidence and detector-resource stress test"
+        }
+      ],
+      "final_test_access_semantics": "evaluation-only after freeze; selected ML/DL CSV is not automatically a HomeNet-AiSS final-test split",
+      "selection_permissions": {
+        "training": {
+          "fit_preprocessing": true,
+          "fit_model": true,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": false
+        },
+        "validation": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": true,
+          "select_threshold": true,
+          "select_policy_parameters": true,
+          "final_test_access": false
+        },
+        "final_test": {
+          "fit_preprocessing": false,
+          "fit_model": false,
+          "select_features": false,
+          "select_threshold": false,
+          "select_policy_parameters": false,
+          "final_test_access": true
+        }
+      },
+      "leakage_controls": [
+        "group attack traffic files and category labels before split",
+        "exclude non-network or unavailable live-equivalent features from cross-source comparison",
+        "fit preprocessing on training data only",
+        "record contamination if final-test outcomes affect any selection"
+      ],
+      "status": "unresolved"
+    },
+    {
+      "record_id": "GROUPING-NORMALIZATION-001",
+      "record_kind": "grouping_semantics",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "split-leakage-contract-00"
+      ],
+      "empty_grouping_key": "fail closed for split assignment; exclude or route to unresolved data-quality review",
+      "null_grouping_key": "fail closed for split assignment; do not coerce null to a shared group silently",
+      "one_element_group": "allowed only when the group is explicitly assigned and does not define a held-out family by itself",
+      "text_normalization": "trim surrounding whitespace, normalize Unicode to NFC, preserve original source label, and compare canonical IDs after case-sensitive exact match unless a mapping rule says otherwise",
+      "byte_string_encoding": "decode source metadata as UTF-8 where valid; invalid byte sequences block mapping until reviewed",
+      "canonical_id_equality": "canonical IDs compare as exact ASCII strings after schema validation",
+      "status": "proposed"
+    }
+  ],
+  "unresolved_items": [
+    {
+      "id": "UR-SPLIT-IOT23-ASSIGNMENT-001",
+      "status": "unresolved",
+      "description": "Exact train/validation/final-test scenario assignments are not frozen in Task 1."
+    },
+    {
+      "id": "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+      "status": "unresolved",
+      "description": "A genuine held-out attack variant/family unit must be approved before RQ3 can use IoT-23."
+    },
+    {
+      "id": "UR-SPLIT-NBAIOT-DEVICE-001",
+      "status": "unresolved",
+      "description": "N-BaIoT final benign train/validation/final-test design remains unresolved because only one benign CSV per device is available, no explicit sessions/timestamps are present, and random row mixing is prohibited by default."
+    },
+    {
+      "id": "UR-SPLIT-TONIOT-EVENT-001",
+      "status": "unresolved",
+      "description": "ToN_IoT event/timestamp grouping must be verified before any validation or final-test role is approved."
+    },
+    {
+      "id": "UR-SPLIT-EDGEIIOTSET-GROUP-001",
+      "status": "unresolved",
+      "description": "Edge-IIoTset attack-file/category grouping must be verified from acquired files before final-test or held-out roles are approved."
+    }
+  ]
+}

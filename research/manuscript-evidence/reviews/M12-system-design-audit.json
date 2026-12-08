@@ -1,0 +1,66 @@
+{
+  "audit_id": "M12-SYSTEM-DESIGN-AUDIT-20260820-003",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "D01-D02",
+  "target_section": "Section 4: HomeNet-AiSS System Architecture and Design",
+  "draft_file": "research/manuscript-evidence/drafts/M12-system-design.tex",
+  "audited_git_sha": "26d964ad9dd15730e813b816a6c75f86f7a815bf",
+  "governing_contracts": [
+    "research/contracts/rq2-policy-evaluation-contract.json",
+    "research/contracts/feature-public-live-contract.json",
+    "research/contracts/model-threshold-policy-contract.json",
+    "docs/architecture_fixed.md"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "correction_tags": [
+    "ISOLATION_FOREST_SCORE_CONTRACT_CORRECTION",
+    "AUTOENCODER_SAMPLE_MSE_CONTRACT_CORRECTION",
+    "VALIDATION_DERIVED_QUANTILE_THRESHOLD_WORDING",
+    "AFTERIMAGE_STATISTICAL_PRIMITIVE_ENGINE_WORDING",
+    "F1_TIKZ_FIGURE_INTEGRATION"
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M12-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "The framework architecturally separates into three primary operational and engineering components: (i) the Passive Ingestion and Device Registry Layer, (ii) the Dual Anomaly Detection Pipeline, and (iii) the Contextual Consensus-Gated Decision Engine.",
+      "evidence_source": "docs/architecture_fixed.md",
+      "metric_evaluated": "Architectural subsystem decomposition",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M12-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "The implemented score contract defines anomaly severity as S_IF(x) = -score_samples(x)... S_AE(x) = (1/115) sum (x_j - xhat_j)^2.",
+      "evidence_source": "research/contracts/model-threshold-policy-contract.json",
+      "metric_evaluated": "Exact score API and sample MSE mathematical formulations",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M12-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "Decision thresholds were derived independently for each governed device from benign validation scores at q = 0.01 (primary operating threshold) and q = 0.05 (secondary operating threshold)... validation-derived thresholds provide pre-registered operational cutoffs rather than mathematical guarantees of exact out-of-sample false-positive rates.",
+      "evidence_source": "research/contracts/model-threshold-policy-contract.json",
+      "metric_evaluated": "Validation-derived quantile threshold semantics without probabilistic calibration overclaims",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M12-CLM-04",
+      "claim_type": "IMPLEMENTED",
+      "sentence_text": "The repository implements a clean-room statistical primitive engine following the pinned AfterImage reference semantics across the governed decay factors... The frozen N-BaIoT schema contains 115 columns... but complete live packet-to-115 routing has not yet been validated.",
+      "evidence_source": "research/contracts/feature-public-live-contract.json",
+      "metric_evaluated": "B6-B1 AfterImage statistical primitive engine scope and live routing engineering boundary",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_vlan_isolation_claims": true,
+    "no_calibrated_confidence_claims": true,
+    "no_live_inference_overreach": true,
+    "no_standardized_path_length_claims": true,
+    "no_false_positive_control_guarantees": true
+  },
+  "overall_audit_summary": "Block M12 passes source-backed scientific audit. Exact score equations S_IF and S_AE, validation-derived threshold phrasing, AfterImage primitive engine scope, and F1 TikZ architecture diagram are fully verified."
+}

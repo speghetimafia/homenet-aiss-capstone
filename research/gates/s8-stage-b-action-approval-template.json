@@ -1,0 +1,41 @@
+{
+  "schema": "HOMENET_AISS_S8_STAGE_B_APPROVAL_V1",
+  "status": "TEMPLATE_NOT_AUTHORIZATION",
+  "action_class": "BLOCK_CONTAIN",
+  "action_id": "REPLACE_WITH_UNIQUE_CASE_ID",
+  "owner": "REPLACE_WITH_32_LOWERCASE_HEX_OWNER",
+  "host_inode": null,
+  "receiver_inode": null,
+  "boot_id": "REPLACE_WITH_CURRENT_BOOT_ID",
+  "kernel": "REPLACE_WITH_REVIEWED_KERNEL_RELEASE",
+  "nft_version": "REPLACE_WITH_EXACT_NFT_VERSION",
+  "topology_sha256": "REPLACE_WITH_SEALED_EMPTY_RECEIVER_TOPOLOGY_HASH",
+  "timeout_evidence_sha256": "REPLACE_WITH_INDEPENDENT_KERNEL_TIMEOUT_EVIDENCE_HASH",
+  "emergency_review_sha256": "REPLACE_WITH_EMERGENCY_REVIEW_HASH",
+  "reviewer": "REPLACE_WITH_NAMED_OPERATOR_AND_REVIEWER",
+  "valid_until": null,
+  "ttl": 10,
+  "scope": {
+    "namespace": "hn-aiss-receiver",
+    "interface": "ha-r0",
+    "source": "10.250.42.10",
+    "destination": "10.250.42.20",
+    "protocol": "icmp-echo-request"
+  },
+  "required_preconditions": [
+    "fresh host and namespace snapshots",
+    "empty receiver ruleset",
+    "independent kernel timeout evidence",
+    "supervised watchdog readiness",
+    "operator emergency rollback reviewed",
+    "no production worker or host firewall writer"
+  ],
+  "failure_stop_conditions": [
+    "namespace or interface identity mismatch",
+    "unexpected receiver ruleset object",
+    "watchdog unavailable",
+    "journal or approval digest mismatch",
+    "kernel timeout behavior unknown",
+    "cleanup or traffic restoration unverified"
+  ]
+}

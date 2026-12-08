@@ -1,0 +1,127 @@
+{
+  "register_id": "PROHIBITED-CLAIM-REGISTER-20260820",
+  "record_kind": "manuscript_prohibited_claim_register",
+  "schema_version": "1.0.0",
+  "total_prohibitions": 17,
+  "prohibitions": [
+    {
+      "prohibition_id": "PROHIB-01",
+      "prohibited_term_or_concept": "state-of-the-art / SOTA / optimal",
+      "category": "NOVELTY_OVERSTATEMENT",
+      "rationale": "Comparative evaluation is limited to IF, AE, and IF+AE on N-BaIoT; benchmark does not evaluate against the broader universe of contemporary IDS literature.",
+      "required_alternative_phrasing": "Characterize performance relative to the evaluated baselines under the specified dataset and constraints."
+    },
+    {
+      "prohibition_id": "PROHIB-02",
+      "prohibited_term_or_concept": "prove / proves / proven / guarantees / production-ready / line-rate / real-time guarantee / unbounded scalability",
+      "category": "EPISTEMOLOGICAL_OVERSTATEMENT",
+      "rationale": "Empirical evidence from offline benchmarks provides statistical and observational support under specified conditions, not mathematical or operational proof or line-rate guarantees.",
+      "required_alternative_phrasing": "Use 'establish empirically', 'show', 'demonstrate', or 'observe'."
+    },
+    {
+      "prohibition_id": "PROHIB-03",
+      "prohibited_term_or_concept": "Agentic AI as principal novelty / self-healing autonomous defense",
+      "category": "NOVELTY_OVERSTATEMENT",
+      "rationale": "The system novelty lies in the empirical evaluation of contextual detector-consensus response policies, not in ungrounded autonomous agent intelligence claims.",
+      "required_alternative_phrasing": "Frame as a contextual, detector-consensus-gated response policy evaluation on constrained edge architecture."
+    },
+    {
+      "prohibition_id": "PROHIB-04",
+      "prohibited_term_or_concept": "calibrated confidence / probability / uncertainty probability (for consensus C)",
+      "category": "CONSTRUCT_VALIDITY_VIOLATION",
+      "rationale": "The consensus variable C in {0, 1} is an uncalibrated discrete model-agreement reliability signal, not a validated probability distribution.",
+      "required_alternative_phrasing": "Use only 'detector consensus', 'model agreement', or 'reliability proxy'."
+    },
+    {
+      "prohibition_id": "PROHIB-05",
+      "prohibited_term_or_concept": "manufacturer / OUI heuristic = exact CVE / CVSS scoring",
+      "category": "CONTEXT_MODEL_OVERSTATEMENT",
+      "rationale": "Vulnerability context V is an experimental binary state, not an automated live NVD/CVSS vulnerability scanner output.",
+      "required_alternative_phrasing": "Explicitly define V and D as governed experimental scenario inputs."
+    },
+    {
+      "prohibition_id": "PROHIB-06",
+      "prohibited_term_or_concept": "DROP / BLOCK = VLAN isolation / dynamic network quarantine",
+      "category": "ARCHITECTURE_OVERSTATEMENT",
+      "rationale": "The evaluated policy abstraction implements host/firewall packet filtering semantics (BLOCK_CONTAIN); physical/switch VLAN reconfiguration is deferred to v2.",
+      "required_alternative_phrasing": "Refer to the action strictly as host/firewall packet filtering (BLOCK_CONTAIN)."
+    },
+    {
+      "prohibition_id": "PROHIB-07",
+      "prohibited_term_or_concept": "x86 benchmark = Jetson benchmark / physical edge hardware validation",
+      "category": "HARDWARE_EVALUATION_OVERSTATEMENT",
+      "rationale": "Physical Jetson Nano benchmarking was formally DEFERRED_HARDWARE_UNAVAILABLE. Portability was verified via emulated ARM64 Linux userspace execution on a test fixture.",
+      "required_alternative_phrasing": "Clarify that resource benchmarks reflect x86_64 CPU execution, and ARM64 validation demonstrates userspace bit-exact portability only."
+    },
+    {
+      "prohibition_id": "PROHIB-08",
+      "prohibited_term_or_concept": "ARM64 fixture parity = Jetson performance / CUDA validation",
+      "category": "PORTABILITY_OVERSTATEMENT",
+      "rationale": "Bit-exact fixture match on a 100x115 userspace array tests algorithmic reproducibility, not physical hardware throughput, latency, or GPU acceleration.",
+      "required_alternative_phrasing": "State that bit-exact userspace fixture parity was observed across x86_64 and aarch64 Linux userspace."
+    },
+    {
+      "prohibition_id": "PROHIB-09",
+      "prohibited_term_or_concept": "synthetic input-record DROP_NEW = packet loss / network loss / live-flow loss",
+      "category": "RQ4_METRIC_MISINTERPRETATION",
+      "rationale": "DROP_NEW is queue drop of synthetic input replay records under S4 worker saturation, not physical network interface packet drops.",
+      "required_alternative_phrasing": "Refer strictly to 'synthetic replay input-record DROP_NEW loss'."
+    },
+    {
+      "prohibition_id": "PROHIB-10",
+      "prohibited_term_or_concept": "RQ2 Delta ACR=0 constitutes equivalence / non-inferiority / guaranteed attack preservation",
+      "category": "STATISTICAL_INFERENCE_VIOLATION",
+      "rationale": "Zero observed Delta_ACR across 80 strata does not prove that attack degradation cannot occur in general; no non-inferiority margin was pre-registered.",
+      "required_alternative_phrasing": "Explicitly state: 'No difference in the governed attack BLOCK_CONTAIN-rate metric was observed between P2 and P1 in this controlled evaluation; this observation does not constitute a non-inferiority or equivalence conclusion.'"
+    },
+    {
+      "prohibition_id": "PROHIB-11",
+      "prohibited_term_or_concept": "80 ns is median P2-P1 policy overhead (or 119 ns is mean overhead)",
+      "category": "STATISTICAL_REPORTING_ERROR",
+      "rationale": "On the microbenchmark, the mean latency difference P2-P1 is 80.09 ns and the median latency difference is 119 ns.",
+      "required_alternative_phrasing": "State that P2 had a mean scalar policy-rule latency approximately 80.09 ns higher (and median 119 ns higher) than P1."
+    },
+    {
+      "prohibition_id": "PROHIB-12",
+      "prohibited_term_or_concept": "RQ1 OR is a better detector ensemble at primary q=0.01 / H1 supported",
+      "category": "SCIENTIFIC_FINDING_INVERSION",
+      "rationale": "At primary operating threshold q=0.01, OR achieved Macro-F1 = 0.816374 (vs 0.816423 for standalone AE) with higher FPR (0.0162 vs 0.0097). H1 was NOT_SUPPORTED.",
+      "required_alternative_phrasing": "Explicitly state that OR failed to improve Macro-F1 over AE alone and increased FPR, leaving H1 not supported."
+    },
+    {
+      "prohibition_id": "PROHIB-13",
+      "prohibited_term_or_concept": "RQ4 50 rec/s is maximum capacity",
+      "category": "SYSTEM_CAPACITY_OVERSTATEMENT",
+      "rationale": "50 rec/s is the highest tested offered load before saturation onset; saturation occurred between 50 and 60 rec/s.",
+      "required_alternative_phrasing": "Describe 50–60 records/s as the tested empirical saturation transition bracket."
+    },
+    {
+      "prohibition_id": "PROHIB-14",
+      "prohibited_term_or_concept": "RQ4 57–58 rec/s is guaranteed / asymptotic system capacity",
+      "category": "SYSTEM_CAPACITY_OVERSTATEMENT",
+      "rationale": "57–58 rec/s was the observed descriptive completion plateau under tested overload (80–200 rec/s) on the specific x86 test host.",
+      "required_alternative_phrasing": "Characterize 57–58 rec/s as an observed empirical completion plateau under tested overload conditions."
+    },
+    {
+      "prohibition_id": "PROHIB-15",
+      "prohibited_term_or_concept": "Phase B6-B1 AfterImage primitive parity = full live N-BaIoT 115-vector validation",
+      "category": "ENGINEERING_STATUS_OVERSTATEMENT",
+      "rationale": "B6-B1 verified 1D/2D/3D AfterImage primitive reference parity (432 comparisons) against the upstream Kitsune oracle. The full 115-vector packet adapter and live detector inference remain unvalidated and pending authorization.",
+      "required_alternative_phrasing": "State that clean-room AfterImage primitive math was validated against reference oracle, while end-to-end live 115-feature extraction remains an unresolved engineering limitation."
+    },
+    {
+      "prohibition_id": "PROHIB-16",
+      "prohibited_term_or_concept": "RQ3 online adaptation / dynamic honeypot deception results",
+      "category": "UNTESTED_HYPOTHESIS_CLAIM",
+      "rationale": "RQ3 and online model adaptation were formally DEFERRED under Phase 00 governance; no unvalidated online retraining with honeypot traffic was performed.",
+      "required_alternative_phrasing": "Discuss adaptive self-learning and deception strictly as deferred future work."
+    },
+    {
+      "prohibition_id": "PROHIB-17",
+      "prohibited_term_or_concept": "real-world context prevalence / residential context distribution",
+      "category": "GENERALIZATION_OVERSTATEMENT",
+      "rationale": "The two evaluated context regimes (CTX_LOW and CTX_HIGH weighted 0.5 each) are controlled experimental scenarios, not representative empirical home distributions.",
+      "required_alternative_phrasing": "Acknowledge that context weights represent controlled experimental points and do not reflect observed residential prevalence."
+    }
+  ]
+}

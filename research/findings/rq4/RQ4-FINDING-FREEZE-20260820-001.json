@@ -1,0 +1,51 @@
+{
+  "finding_id": "RQ4-FINDING-FREEZE-20260820-001",
+  "record_version": 1,
+  "frozen_utc": "2026-08-20T00:00:00Z",
+  "rq": "RQ4",
+  "evidence_experiment": "HN-AISS-R4-20260818-001",
+  "accepted_attempt": "attempt_004",
+  "execution_git_sha": "24ee688fe9cabfd01a9c98e27bcd4148b8b3e541",
+  "evidence_commit_sha": "a247d1698fbd84cca533b0c7ac56ba6eb4653109",
+  "analysis_code_git_sha": "e661904a9df5c1ae34edec5e9d4c52f9009288c1",
+  "finding_status": "HUMAN_REVIEWED_AND_FROZEN",
+  "evaluation_type": "DESCRIPTIVE_OPERATING_ENVELOPE_CHARACTERIZATION",
+  "saturation_transition_bracket": "50_TO_60_REC_PER_SEC",
+  "classification_basis": "DIRECT_DESCRIPTIVE_EVIDENCE_ACROSS_TESTED_LOAD_GRID",
+  "predefined_numeric_saturation_threshold": null,
+  "post_hoc_threshold_used_for_hypothesis_test": false,
+  "frozen_rq4_findings": {
+    "A_sustainable_offered_load": "At the tested 50 rec/s load, the integrated x86_64 CPU-only single-worker pipeline approximately tracked offered load (49.95 ± 0.05 rec/s) with zero observed DROP_NEW input-record loss and negligible accepted-work backlog (0.47 ± 0.36 records).",
+    "B_saturation_onset_evidence": "At the tested 60 rec/s load, all governed devices showed evidence of persistent accepted-work backlog (25.4 ± 8.0 records) and post-measurement drain duration (0.44 ± 0.14 s) while completion rate fell below offered load (57.56 ± 0.72 rec/s) and worker CPU reached ~100% capacity.",
+    "C_empirical_bracket": "Therefore the empirical saturation transition is bracketed between the tested 50 and 60 records/s load points across all 9 governed devices.",
+    "D_completion_plateau": "At higher tested loads (80 to 200 rec/s), completion approaches a roughly 57–58 rec/s single-worker plateau (57.2 to 57.8 rec/s) while queue waiting dominates total latency.",
+    "E_drop_new_loss": "Synthetic replay input-record DROP_NEW loss was observed at the tested 200 rec/s load (mean 21.36 ± 0.40% drop across devices; 19,221 total dropped records).",
+    "F_service_vs_queue_latency": "Worker service time remained approximately stable (median 16.9 to 17.6 ms across all conditions) while queue wait expanded under overload (p99 queue wait from 0.67 ms at 1 rec/s to 17.34 s at 200 rec/s).",
+    "G_worker_rss_envelope": "S4 worker-process RSS remained bounded within the observed x86_64 benchmark envelope (mean 578.1 ± 14.5 MB, peak 711.0 ± 5.2 MB)."
+  },
+  "hypothesis_disposition": {
+    "hypothesis": "H5",
+    "disposition": "H5_NOT_FORMALLY_TESTABLE_AGAINST_PREDEFINED_ACCEPTABILITY_THRESHOLD",
+    "reason": "No pre-execution numerical pass/fail operational threshold was frozen in the research contract. Post-hoc threshold selection for hypothesis acceptance is prohibited under research governance."
+  },
+  "prohibited_claim_rules": [
+    "Do NOT claim system capacity is exactly 50 records/s or that 50 records/s is guaranteed.",
+    "Do NOT claim 60 records/s is a statistically proven threshold cutoff.",
+    "Do NOT represent the 1/~17ms ≈ ~58.8 rec/s calculation as an independently measured exact capacity.",
+    "Do NOT refer to DROP_NEW input loss as packet loss, live flow loss, or network loss.",
+    "Do NOT refer to whole-process worker RSS as model memory or isolated detector memory.",
+    "Do NOT extrapolate x86_64 CPU-only benchmarks to physical NVIDIA Jetson Nano hardware."
+  ],
+  "governed_devices_count": 9,
+  "governed_devices": [
+    "Danmini_Doorbell",
+    "Ecobee_Thermostat",
+    "Ennio_Doorbell",
+    "Philips_B120N10_Baby_Monitor",
+    "Provision_PT_737E_Security_Camera",
+    "Provision_PT_838_Security_Camera",
+    "Samsung_SNH_1011_N_Webcam",
+    "SimpleHome_XCS7_1002_WHT_Security_Camera",
+    "SimpleHome_XCS7_1003_WHT_Security_Camera"
+  ]
+}

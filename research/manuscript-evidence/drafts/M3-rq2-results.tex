@@ -1,0 +1,52 @@
+% =========================================================================
+% Block F03: Results — RQ2 Contextual Policy Evaluation (Pass M3 Draft)
+% Source Evidence: research/gates/rq2-gate-closure.json
+% Experiment: HN-AISS-R2-20260817-001 / attempt_005
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\subsection{Contextual Policy Evaluation and Containment Trade-offs (RQ2)}\label{subsec:rq2_results}
+
+Research Question 2 (RQ2) evaluates whether detector-consensus-gated demotion reduces unnecessary containment relative to the matched contextual policy and quantifies the associated changes in attack containment and action severity. We contrast the contextual baseline policy ($P_1$) with the contextual consensus-gated policy ($P_2$) under controlled contextual evaluation regimes ($\text{CTX\_LOW}$ with $V=0, D=0$ and $\text{CTX\_HIGH}$ with $V=1, D=1$, each weighted equally at $0.5$). Table~\ref{tab:rq2_policy} reports the empirical contrast metrics across 5 autoencoder training realizations on the N-BaIoT test set.
+
+\begin{table}[htbp]
+\caption{Empirical contrast between contextual consensus-gated policy ($P_2$) and contextual baseline policy ($P_1$) on unnecessary containment rate ($\Delta\text{UCR}$), attack containment rate ($\Delta\text{ACR}$), action severity score ($\Delta\text{ACS}$), and CPU rule-evaluation latency.}\label{tab:rq2_policy}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{\extracolsep{\fill}}}
+\toprule
+Metric Contrast ($P_2 - P_1$) & Evaluated Stratum & Mean $\pm$ Sample SD & 95\% Resampling Interval & Empirical Finding \\
+\midrule
+Unnecessary Containment ($\Delta\text{UCR}$) & Benign Test ($N=111,193$) & $\mathbf{-0.003217 \pm 0.000038}$ & $[-0.004445, -0.002266]^\dagger$ & Reduction in unnecessary blocking \\
+Attack Containment ($\Delta\text{ACR}$) & Attack Strata (80 files) & $0.000000 \pm 0.000000$ & $[0.000000, 0.000000]^\ddagger$ & No difference observed \\
+Action Severity ($\Delta\text{ACS}_{\text{benign}}$) & Benign Test ($N=111,193$) & $\mathbf{-0.006434 \pm 0.000076}$ & --- & Attenuation of benign disruption \\
+Action Severity ($\Delta\text{ACS}_{\text{attack}}$) & Attack Strata (80 files) & $0.000000 \pm 0.000000$ & --- & Identical attack response level \\
+Incremental Policy Latency & CPU Microbenchmark & $+80.09\text{ ns}$ (mean) & $+119.00\text{ ns}$ (median) & Measured incremental rule-evaluation cost \\
+\bottomrule
+\end{tabular*}
+\vspace{1mm}
+\raggedright\footnotesize $^\dagger$ Moving block bootstrap (MBB; $L=100, B=2,000$) 95\% interval for representative Seed 42 ($p = 0.00049975$ under matched-null permutation); all 5 per-seed intervals lie strictly below zero. $^\ddagger$ Stratified cluster bootstrap across 80 attack source-file strata.
+\end{table}
+
+\subsubsection{Unnecessary Containment Rate Reduction ($\Delta\text{UCR}$)}
+
+Under the governed matched-pair evaluation, the contextual consensus-gated policy $P_2$ achieved a consistent reduction in unnecessary containment relative to $P_1$. Across 5 autoencoder seeds, the cross-seed mean difference was $\Delta\text{UCR} = -0.00321694 \pm 0.00003822$ (mean $\pm$ sample SD). Moving block bootstrap (MBB) resampling confirmed that the 95\% percentile confidence intervals for every individual seed lie strictly below zero (e.g., Seed 42: $[-0.004445, -0.002266]$ with matched-null permutation $p = 0.00049975$).
+
+The reduction is structurally enabled by $P_2$'s demotion rule for $A=1, C=0$ cases; in the governed benign final-test population, such Isolation Forest-positive and model-disagreement cases occurred with sufficient frequency to establish a measurable reduction in unnecessary $\text{BLOCK\_CONTAIN}$ actions.
+
+\subsubsection{Attack Containment Rate Observation ($\Delta\text{ACR}$)}
+
+Across all 6,506,674 evaluated attack test vectors spanning 80 distinct device-attack source files, the observed attack containment rate was identical between $P_1$ and $P_2$, yielding $\Delta\text{ACR} = 0.000000 \pm 0.000000$ (cluster bootstrap 95\% CI: $[0.000000, 0.000000]$). No difference in attack containment rate was observed under the governed evaluation. We emphasize that this empirical sample observation on the benchmark does not constitute a formal statistical proof of equivalence or universal non-inferiority across unseen attack distributions.
+
+\subsubsection{Action Severity Score Analysis ($\Delta\text{ACS}$)}
+
+Evaluating discrete mitigation severity (where $\text{MONITOR} = 0$, $\text{RATE\_LIMIT} = 1$, and $\text{BLOCK\_CONTAIN} = 2$) demonstrates that $P_2$ reduced mean benign action severity by $\Delta\text{ACS}_{\text{benign}} = -0.00643387 \pm 0.00007643$ relative to $P_1$. On attack traffic, containment actions remained identical ($\Delta\text{ACS}_{\text{attack}} = 0.000000 \pm 0.000000$). Combined action severity across benign and attack populations is undefined because benign and attack evaluations are governed by separate partition protocols.
+
+\subsubsection{Policy Decision Latency Microbenchmark}
+
+To measure the execution cost of evaluating consensus rules, we executed CPU microbenchmarks on an x86\_64 CPU host. After 10,000 warmup invocations, each policy was evaluated over 100,000 timed scalar invocations. Anomaly-only baseline policy $P_0$ exhibited a mean evaluation latency of $335.92\text{ ns}$ (median $301.0\text{ ns}$, p99 $851.0\text{ ns}$). Contextual baseline policy $P_1$ required a mean latency of $641.51\text{ ns}$ (median $612.0\text{ ns}$, p99 $1323.0\text{ ns}$). Contextual consensus-gated policy $P_2$ required a mean latency of $721.60\text{ ns}$ (median $731.0\text{ ns}$, p99 $1533.0\text{ ns}$).
+
+Comparing $P_2$ to $P_1$, the incremental decision latency incurred by consensus gating was a mean difference of $80.09036\text{ ns}$ (and a median difference of $119.00\text{ ns}$). We emphasize that these microbenchmarks isolate scalar CPU rule-evaluation execution; they do not reflect upstream feature extraction, model inference, or downstream network packet filtering latencies.
+
+\subsubsection{Resolution of Governing Hypothesis H2}
+
+Governed hypothesis $H_2$ posited that consensus-gated response demotion would reduce unnecessary $\text{BLOCK\_CONTAIN}$ actions relative to the matched contextual policy. Under the governed controlled offline evaluation, $H_2$ is \textbf{SUPPORTED}.

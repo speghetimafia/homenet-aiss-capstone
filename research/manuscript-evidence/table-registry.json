@@ -1,0 +1,426 @@
+{
+  "registry_id": "TABLE-REGISTRY-20260820",
+  "record_kind": "manuscript_table_registry",
+  "schema_version": "1.0.0",
+  "total_tables": 10,
+  "tables": [
+    {
+      "table_id": "T1",
+      "intended_section": "Related Work",
+      "caption": "Comparison of representative lightweight IoT anomaly detection and response systems across detector families, contextual gating, reliability signals, and edge validation boundaries.",
+      "source_artifacts": [
+        "research/literature/literature-matrix.md",
+        "research/literature/nearest-work-dossier.md"
+      ],
+      "fields": [
+        "System / Citation",
+        "Detector Paradigm",
+        "Target Dataset / Devices",
+        "Context / Risk Awareness",
+        "Reliability / Consensus Signal",
+        "Evaluated Platform / Boundary"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Prior works study lightweight anomaly detection (Meidan 2018, Mirsky 2018, Ortega 2025) or contextual risk separately.",
+        "HomeNet-AiSS isolates the specific contribution of an uncalibrated detector-agreement consensus gate within a matched contextual policy on edge-constrained infrastructure."
+      ]
+    },
+    {
+      "table_id": "T2",
+      "intended_section": "Datasets and Traffic Sources",
+      "caption": "N-BaIoT dataset population, device inventory, and partition breakdown across per-device source-order contiguous splits (60% train, 20% validation, 20% final test).",
+      "source_artifacts": [
+        "research/contracts/track-a-freeze-manifest.json",
+        "research/contracts/dataset-registry.json",
+        "research/analysis/rq2-attack-cluster-inventory-20260817.json"
+      ],
+      "population_summary": {
+        "benign_train_rows": 333556,
+        "benign_validation_rows": 111183,
+        "benign_final_test_rows": 111193,
+        "attack_final_test_rows": 6506674,
+        "total_final_evaluation_rows": 6617867,
+        "attack_source_files_count": 80,
+        "devices_count": 9,
+        "features_count": 115
+      },
+      "fields": [
+        "Device Name",
+        "Device Category",
+        "Train Benign Rows (60%)",
+        "Validation Benign Rows (20%)",
+        "Final Test Benign Rows (20%)",
+        "Attack Source Files (Strata)",
+        "Final Test Attack Rows",
+        "Total Evaluated Rows"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Dataset covers 9 commercial IoT devices across 115 continuous stream features.",
+        "80 attack source-file strata evaluated in final test set across 6,506,674 attack rows.",
+        "Governed preprocessing/split protocol prevents use of final-test or attack evidence during fitting and threshold selection."
+      ]
+    },
+    {
+      "table_id": "T3",
+      "intended_section": "Methodology — Data & Preprocessing",
+      "caption": "Frozen data preprocessing contract, feature representation, imputation rules, and split isolation protocol.",
+      "source_artifacts": [
+        "research/contracts/split-leakage-contract.json",
+        "research/contracts/mapping-contract.json",
+        "research/contracts/feature-public-live-contract.json"
+      ],
+      "preprocessing_specifications": {
+        "features_retained": 115,
+        "precision": "float64",
+        "missing_or_inf_handling": "inf coerced to NaN, imputed using train-only medians",
+        "normalization": "StandardScaler fitted strictly on imputed benign training data",
+        "split_structure": "Per-device source-order contiguous (60% train, 20% val, 20% test), no shuffling",
+        "leakage_boundary": "Zero test or attack data used in scaler fitting or threshold estimation"
+      },
+      "fields": [
+        "Pipeline Stage",
+        "Specification",
+        "Fitting Scope",
+        "Out-of-Sample Application",
+        "Leakage Control Rule"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "StandardScaler fitted strictly on training benign partition.",
+        "Split is source-order contiguous without shuffling; all 115 features retained."
+      ]
+    },
+    {
+      "table_id": "T4",
+      "intended_section": "Methodology — Anomaly Detectors",
+      "caption": "Frozen anomaly detector architectures, hyperparameters, scoring functions, and validation-derived decision thresholds (q=0.01).",
+      "source_artifacts": [
+        "research/contracts/track-a-freeze-manifest.json",
+        "research/contracts/model-threshold-policy-contract.json"
+      ],
+      "detector_specifications": {
+        "isolation_forest": {
+          "n_estimators": 100,
+          "max_samples": "auto",
+          "max_features": 1.0,
+          "bootstrap": false,
+          "contamination": "auto",
+          "scoring_function": "S_IF(x) = -score_samples(x)",
+          "threshold_calibration": "per-device validation quantile q=0.01"
+        },
+        "autoencoder": {
+          "architecture": "115-64-32-64-115",
+          "activations": "LeakyReLU(negative_slope=0.1)",
+          "output": "linear",
+          "initialization": "He/Kaiming Uniform",
+          "optimizer": "Adam (lr=1e-3, weight_decay=1e-5)",
+          "loss": "MSE",
+          "batch_size": 256,
+          "max_epochs": 100,
+          "early_stopping_patience": 10,
+          "seeds": [42, 1337, 2026, 7, 99],
+          "scoring_function": "S_AE(x) = MSE(x, x_hat)",
+          "threshold_calibration": "per-device x AE-seed validation quantile q=0.01"
+        }
+      },
+      "fields": [
+        "Detector Family",
+        "Architecture / Hyperparameters",
+        "Scoring Function",
+        "Quantile Calibration Rule",
+        "Threshold Scope"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Isolation Forest uses 100 estimators with max_samples='auto' and per-device q=0.01 threshold.",
+        "Autoencoder uses MLP 115-64-32-64-115 with LeakyReLU and per-device x seed q=0.01 threshold.",
+        "Architecture selected based on mean benign-validation MSE across all 5 seeds."
+      ]
+    },
+    {
+      "table_id": "T5",
+      "intended_section": "Methodology — Response Policies",
+      "caption": "Governed response policy suite rules (P0, P1, P2), controlled context regimes, and analytical action severity weights.",
+      "source_artifacts": [
+        "research/contracts/rq2-policy-evaluation-contract.json"
+      ],
+      "policy_definitions": {
+        "P0": "A=0 -> MONITOR; A=1 -> BLOCK_CONTAIN",
+        "P1": "A=0 -> MONITOR; A=1 and R<=1 -> RATE_LIMIT; A=1 and R>=2 -> BLOCK_CONTAIN",
+        "P2": "A=0 -> MONITOR; A=1 and R<=1 and C=1 -> RATE_LIMIT; A=1 and R<=1 and C=0 -> MONITOR; A=1 and R>=2 and C=1 -> BLOCK_CONTAIN; A=1 and R>=2 and C=0 -> RATE_LIMIT"
+      },
+      "action_severity_weights": {
+        "MONITOR": 0,
+        "RATE_LIMIT": 1,
+        "BLOCK_CONTAIN": 2
+      },
+      "context_regimes": {
+        "CTX_LOW": {"V": 0, "D": 0, "R": 0, "weight": 0.5},
+        "CTX_HIGH": {"V": 1, "D": 1, "R": 2, "weight": 0.5}
+      },
+      "fields": [
+        "Policy ID",
+        "Policy Name",
+        "Inputs",
+        "Decision Logic",
+        "Action Severity Weights",
+        "Context Regimes"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "P0 baseline maps anomaly to block.",
+        "P1 contextual baseline modulates actions by composite risk R = V + D.",
+        "P2 demotes actions exclusively when detector disagreement C = 0 occurs.",
+        "Action severity weights are MONITOR=0, RATE_LIMIT=1, BLOCK_CONTAIN=2."
+      ]
+    },
+    {
+      "table_id": "T6",
+      "intended_section": "Results — RQ1 Detection Trade-offs",
+      "caption": "Macro-averaged anomaly detection performance on N-BaIoT final test set at primary operating threshold q=0.01 and secondary sensitivity threshold q=0.05.",
+      "source_artifacts": [
+        "research/gates/rq1-gate-closure.json",
+        "research/results/rq1-track-a-finding.md",
+        "research/results/rq1-detection-resource-pareto.csv"
+      ],
+      "empirical_values_q01": {
+        "AE": {
+          "macro_f1": "0.816423 +/- 0.010233",
+          "macro_tpr": 0.7207,
+          "macro_fpr": 0.0097,
+          "pareto_status": "Non-dominated (Best Macro-F1)"
+        },
+        "OR": {
+          "macro_f1": "0.816374 +/- 0.010233",
+          "macro_tpr": 0.7207,
+          "macro_fpr": 0.0162,
+          "pareto_status": "Strictly Dominated by AE"
+        },
+        "AND": {
+          "macro_f1": "0.283247 +/- 0.000000",
+          "macro_tpr": 0.2028,
+          "macro_fpr": 0.0023,
+          "pareto_status": "Non-dominated (Lowest FPR)"
+        },
+        "IF": {
+          "macro_f1": "0.283235 +/- 0.000000",
+          "macro_tpr": 0.2028,
+          "macro_fpr": 0.0088,
+          "pareto_status": "Non-dominated (Low FPR)"
+        }
+      },
+      "empirical_values_q05": {
+        "OR": {"macro_f1": "0.931417 +/- 0.010655", "macro_tpr": 0.8990, "macro_fpr": 0.0841},
+        "AE": {"macro_f1": "0.928534 +/- 0.006637", "macro_tpr": 0.8877, "macro_fpr": 0.0487},
+        "IF": {"macro_f1": 0.731297, "macro_tpr": 0.6015, "macro_fpr": 0.0465},
+        "AND": {"macro_f1": "0.728392 +/- 0.006860", "macro_tpr": 0.5902, "macro_fpr": 0.0111}
+      },
+      "fields": [
+        "Detector / Ensemble",
+        "Operating Threshold",
+        "Macro-F1 (Mean +/- SD)",
+        "Macro-TPR",
+        "Macro-FPR",
+        "Pareto Status"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "H1 was not supported; combined OR ensemble did not improve Macro-F1 over AE alone at primary q=0.01.",
+        "AE achieved highest observed Macro-F1 (0.8164 +/- 0.0102) with FPR 0.0097 at q=0.01.",
+        "OR ensemble was strictly dominated by AE under multi-objective evaluation at q=0.01.",
+        "IF and AND retained lower FPR operating points (0.0088 and 0.0023)."
+      ]
+    },
+    {
+      "table_id": "T7",
+      "intended_section": "Results — RQ1 Resource & Portability",
+      "caption": "Single-threaded x86_64 CPU execution cost, throughput across batch sizes, pipeline latency breakdown, and ARM64 userspace fixture portability.",
+      "source_artifacts": [
+        "research/results/rq1-resource-summary.csv",
+        "research/results/rq1-detection-resource-pareto.csv",
+        "research/gates/arm64-portability-gate-closure.json"
+      ],
+      "environment_details": {
+        "host_cpu": "AMD Ryzen 5 5600H",
+        "os_kernel": "Linux 7.1.8-arch1-3",
+        "python_version": "3.14.7",
+        "backend": "PyTorch CPU single-threaded",
+        "total_timing_observations": 1125000,
+        "whole_process_rss_mb": "1222.4 +/- 10.2",
+        "cpu_utilization": "~98.8% of one active core"
+      },
+      "throughput_rows_per_sec": {
+        "batch_1": {"IF": 65.3127, "AE": 703.6431, "Combined": 63.3378},
+        "batch_16": {"IF": 1074.2957, "AE": 10538.0537, "Combined": 1037.1648},
+        "batch_64": {"IF": 4181.7430, "AE": 38924.4613, "Combined": 4024.1637},
+        "batch_256": {"IF": 15247.4672, "AE": 121813.6978, "Combined": 14511.7919},
+        "batch_1024": {"IF": 48554.3894, "AE": 267547.7323, "Combined": 44746.6467}
+      },
+      "batch_1_latencies_us": {
+        "pipeline_if": 15364.41,
+        "pipeline_ae": 1451.79,
+        "pipeline_combined": 15846.50,
+        "component_preprocess": "985.02 +/- 86.09",
+        "component_if_inference": "14379.39 +/- 293.06",
+        "component_ae_inference": "466.77 +/- 71.82"
+      },
+      "arm64_portability": {
+        "fixture_shape": "100 x 115",
+        "prediction_match_rate": "100.0%",
+        "max_score_absolute_diff": 0.0,
+        "pass_status": "ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE"
+      },
+      "fields": [
+        "Detector / Pipeline",
+        "Batch Size",
+        "Throughput (rows/sec)",
+        "Pipeline Latency (us)",
+        "Component Preprocessing (us)",
+        "Component Inference (us)",
+        "Portability Status"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "AE achieves substantially higher single-threaded throughput than IF and combined pipeline on x86.",
+        "Combined pipeline incurs ~11x latency penalty over standalone AE on CPU host.",
+        "Process RSS reflects whole-process Python/NumPy/PyTorch runtime footprint, not isolated detector memory.",
+        "ARM64 userspace execution achieved bit-exact match on tested fixture."
+      ]
+    },
+    {
+      "table_id": "T8",
+      "intended_section": "Results — RQ2 Policy Contrast",
+      "caption": "Response policy performance contrast between P2 and P1: unnecessary containment rate (Delta_UCR), attack containment rate (Delta_ACR), action severity (Delta_ACS), and microbenchmark CPU decision latencies.",
+      "source_artifacts": [
+        "research/gates/rq2-gate-closure.json",
+        "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/statistical_summary.json",
+        "experiments/rq2/HN-AISS-R2-20260817-001/attempt_005/derived/policy_latency.json"
+      ],
+      "statistical_summary": {
+        "delta_ucr": {
+          "cross_seed_mean": -0.0032169365237775817,
+          "cross_seed_sample_sd": 3.8216299409278364e-05,
+          "per_seed_results": {
+            "42": {"delta": -0.00324684, "ci_95": [-0.004445, -0.002266], "p": 0.00049975},
+            "1337": {"delta": -0.00317395, "ci_95": [-0.004345, -0.002214], "p": 0.00049975},
+            "2026": {"delta": -0.00317657, "ci_95": [-0.004326, -0.002244], "p": 0.00049975},
+            "7": {"delta": -0.00323908, "ci_95": [-0.004426, -0.002281], "p": 0.00049975},
+            "99": {"delta": -0.00324824, "ci_95": [-0.004350, -0.002295], "p": 0.00049975}
+          }
+        },
+        "delta_acr": {
+          "cross_seed_mean": 0.0,
+          "cross_seed_sample_sd": 0.0,
+          "per_seed_cluster_bootstrap_ci": [0.0, 0.0]
+        },
+        "benign_delta_acs": {
+          "cross_seed_mean": -0.006433873047555163,
+          "cross_seed_sample_sd": 7.643259881855632e-05
+        },
+        "attack_delta_acs": {
+          "cross_seed_mean": 0.0,
+          "cross_seed_sample_sd": 0.0
+        },
+        "latency_benchmarks": {
+          "p0": {"mean": 335.9192, "median": 301.0, "p99": 851.0},
+          "p1": {"mean": 641.51076, "median": 612.0, "p99": 1323.0},
+          "p2": {"mean": 721.60112, "median": 731.0, "p99": 1533.0},
+          "incremental_p2_over_p1_mean_ns": 80.09036,
+          "incremental_p2_over_p1_median_ns": 119.0
+        }
+      },
+      "fields": [
+        "Metric Contrast",
+        "Population / Stratum",
+        "Observed Mean +/- Sample SD",
+        "95% Bootstrap / MBB CI",
+        "Statistical Interpretation"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Cross-seed mean Delta_UCR is -0.00322 +/- 0.00004, supporting H2 under controlled offline evaluation scope.",
+        "Every AE realization's 95% MBB interval lies wholly below zero with matched-null p = 0.00050.",
+        "Delta_ACR observed as 0.00000 +/- 0.00000 across all 80 attack strata; does not constitute equivalence or non-inferiority proof.",
+        "P2 mean policy evaluation latency was approximately 80.09 ns higher than P1 (with a median difference of 119 ns)."
+      ]
+    },
+    {
+      "table_id": "T9",
+      "intended_section": "Results — RQ4 Systems Operating Envelope",
+      "caption": "Integrated decision-pipeline performance across offered synthetic workloads (1–200 records/s): completion rate, backlog, DROP_NEW loss %, service vs queue latencies, and worker RSS on x86_64 host.",
+      "source_artifacts": [
+        "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+        "research/gates/rq4-extension-readiness.json",
+        "research/results/rq4/analysis/summary_table.json"
+      ],
+      "workload_characteristics": {
+        "evaluated_rates_rec_s": [1, 20, 40, 50, 60, 80, 100, 200],
+        "governed_devices_count": 9,
+        "repetitions": 5,
+        "load_interval_s": 10,
+        "queue_capacity": 1000,
+        "drop_policy": "DROP_NEW",
+        "total_accounting": {
+          "submitted": 247995,
+          "accepted_processed": 228774,
+          "dropped": 19221,
+          "residual": 0
+        },
+        "saturation_transition_bracket": "50 to 60 records/s",
+        "completion_plateau": "~57–58 records/s (at 80–200 rec/s offered load)",
+        "drop_loss_at_200_rec_s": "21.36 +/- 0.40% macro drop",
+        "service_time_median_ms": "16.9 to 17.6 ms",
+        "p99_queue_wait_range": "0.67 ms (at 1 rec/s) to 17.34 s (at 200 rec/s)",
+        "worker_rss_mb": "Mean 578.1 +/- 14.5 MB, Peak 711.0 +/- 5.2 MB"
+      },
+      "fields": [
+        "Offered Load (rec/s)",
+        "Completion Rate (rec/s)",
+        "Backlog Records",
+        "DROP_NEW Loss (%)",
+        "Median Service Time (ms)",
+        "p99 Queue Wait (ms / s)",
+        "Worker RSS Peak (MB)"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Pipeline tracks offered load up to 50 rec/s with zero drop.",
+        "Saturation transition is bracketed between 50 and 60 rec/s.",
+        "Completion reaches descriptive plateau around 57–58 rec/s under overload.",
+        "Queue DROP_NEW appears under severe overload (21.36% drop at 200 rec/s; 19,221 total dropped records).",
+        "Worker RSS remains bounded within 578.1 MB mean / 711.0 MB peak."
+      ]
+    },
+    {
+      "table_id": "T10",
+      "intended_section": "Discussion — Limitations & Research Scope",
+      "caption": "Summary of research questions, governing hypotheses, evidence status, implementation boundaries, and formal deferrals.",
+      "source_artifacts": [
+        "research/gates/gate-register.json",
+        "research/gates/research-scope-completion-decision.json",
+        "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json"
+      ],
+      "governance_scope_matrix": [
+        {"rq": "RQ1", "hypothesis": "H1", "status": "CLOSED", "outcome": "NOT_SUPPORTED", "boundary": "Controlled N-BaIoT benchmark; x86 CPU single-threaded timing; ARM64 fixture bit-exact"},
+        {"rq": "RQ2", "hypothesis": "H2", "status": "CLOSED", "outcome": "SUPPORTED_UNDER_CONTROLLED_OFFLINE_SCOPE", "boundary": "Governed controlled context weights 0.5/0.5; discrete uncalibrated consensus C; 80 attack strata"},
+        {"rq": "RQ3", "hypothesis": "H3/H4", "status": "DEFERRED", "outcome": "DEFERRED_PHASE00", "boundary": "Online adaptation and dynamic honeypot deception deferred to protect baseline integrity"},
+        {"rq": "RQ4", "hypothesis": "H5", "status": "CLOSED_WITH_FROZEN_FINDINGS", "outcome": "H5_NOT_FORMALLY_TESTABLE_DESCRIPTIVE_CHARACTERIZATION", "boundary": "x86_64 single-worker synthetic replay decision-core; excludes packet capture and network actuation"},
+        {"rq": "Hardware", "hypothesis": "N/A", "status": "DEFERRED", "outcome": "DEFERRED_HARDWARE_UNAVAILABLE", "boundary": "Physical NVIDIA Jetson Nano hardware benchmarking deferred; Linux userspace portability verified"},
+        {"rq": "Live 115", "hypothesis": "N/A", "status": "ENGINEERING_COMPATIBILITY_LOCKED", "outcome": "B6B1_REFERENCE_PARITY_ACCEPTED", "boundary": "AfterImage math oracle verified (432 tests); full live 115-vector packet adapter remains open limitation"}
+      ],
+      "fields": [
+        "Investigation Area",
+        "Governing Hypothesis",
+        "Governance Status",
+        "Outcome / Finding",
+        "Evidence Boundary & Explicit Limitation"
+      ],
+      "status": "EVIDENCE_READY",
+      "supported_claims": [
+        "Clear demarcation between closed research questions, descriptive system characterizations, engineering compatibility work, and formal deferrals."
+      ]
+    }
+  ]
+}

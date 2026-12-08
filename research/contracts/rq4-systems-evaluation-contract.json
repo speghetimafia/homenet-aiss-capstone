@@ -1,0 +1,237 @@
+{
+  "contract_id": "CONTRACT-RQ4-SYSTEMS-EVALUATION-20260818-001",
+  "contract_name": "RQ4 Isolated Systems Evaluation and Operating Envelope Contract",
+  "schema_version": "1.0.0",
+  "record_version": 3,
+  "created_date": "2026-08-18",
+  "artifact_status": "FROZEN_FOR_PRIMARY_EXECUTION",
+  "governance_scope": "RQ4_ISOLATED_EXTENSION",
+  "amendment_history": [
+    {
+      "amendment_id": "AMEND-RQ4-PREEXEC-20260818-001",
+      "amendment_kind": "PRE_EXECUTION_REPRODUCIBILITY_AND_GOVERNANCE_CLARIFICATION",
+      "amendment_date": "2026-08-18",
+      "previous_record_version": 2,
+      "previous_contract_sha256": "299168f75ed4905850b8a7eac9dbc39d39b08524ba2fe7790d3a286e2133cecb",
+      "primary_results_existed_before_amendment": false,
+      "summary": "Freezes fixed benchmark context (V=1, D=1, R=2), policy evaluation mode (ALL_P0_P1_P2), explicit immutability guarantees, and clarifies worker-process memory/CPU boundaries."
+    }
+  ],
+  "freeze_metadata": {
+    "freeze_decision_id": "HUMAN-FREEZE-RQ4-PRIMARY-CONTRACT-20260818-001",
+    "freeze_date": "2026-08-18",
+    "pilot_evidence_references": {
+      "attempt_001": "INVALID_FOR_CONTRACT_CALIBRATION; PRESERVED_FOR_DIAGNOSTICS",
+      "attempt_002": "VALID_FOR_SERVICE_CAPACITY_AND_BACKLOG_CALIBRATION; INVALID_FOR_EXACT_QUEUE_CAPACITY_AND_DROP_CALIBRATION; PRESERVED",
+      "attempt_003": "PILOT_CALIBRATION_AND_QUEUE_VALIDATION_SUCCESSFUL"
+    }
+  },
+  "research_question": "What throughput, latency, CPU, worker-process memory, queueing, and input-record loss envelope does the integrated HomeNet-AiSS decision pipeline exhibit under reproducible increasing workload on the verified x86_64 deployment platform?",
+  "methodological_role": "SYSTEMS_CHARACTERIZATION_RESEARCH_QUESTION",
+  "directional_saturation_model": "offered-load tracking -> backlog accumulation -> bounded-queue shedding",
+  "evaluation_type": "DESCRIPTIVE_OPERATING_ENVELOPE_CHARACTERIZATION",
+  "isolation_guarantees": {
+    "rq1_immutable": true,
+    "rq2_immutable": true,
+    "rq3_status": "DEFERRED",
+    "prior_evidence_immutable": true,
+    "manuscript_registries_untouched_at_freeze": true,
+    "no_detector_retraining": true,
+    "no_preprocessor_refit": true,
+    "no_threshold_tuning": true,
+    "no_policy_tuning": true,
+    "no_ae_seed_selection_from_primary_results": true,
+    "no_primary_load_adaptation": true,
+    "no_final_test_access": true,
+    "no_attack_final_test_access": true
+  },
+  "context_contract": {
+    "classification": "FIXED_SYSTEMS_BENCHMARK_CONTEXT",
+    "vulnerability_context_v": 1,
+    "device_importance_d": 1,
+    "composite_risk_r": 2,
+    "formula": "R = V + D",
+    "policy_evaluation_mode": "ALL_P0_P1_P2",
+    "rationale": "Controlled systems benchmark context to measure integrated pipeline latency; does not model population prevalence or alter RQ2 findings."
+  },
+  "platform_specification": {
+    "platform_classification": "PLATFORM_C_X86_ONLY_AVAILABLE",
+    "host_hardware": "AMD Ryzen 5 5600H (6 physical cores, 12 logical threads, x86_64)",
+    "execution_target": "CPU_SINGLE_WORKER",
+    "physical_jetson_status": "DEFERRED_HARDWARE_UNAVAILABLE",
+    "arm64_portability_evidence": "HN-AISS-PORT-ARM64-20260817-001 (separate verification; not merged with RQ4 systems evaluation)",
+    "thread_controls": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch_num_threads": 1,
+      "torch_num_interop_threads": 1
+    },
+    "cpu_affinity": "CPU_AFFINITY_NOT_CONTROLLED"
+  },
+  "system_boundaries": {
+    "PRIMARY_SYSTEM": "S4_FULL_INTEGRATED_CORE_PIPELINE",
+    "primary_memory_boundary": "S4_WORKER_PROCESS_RSS",
+    "primary_cpu_boundary": "S4_WORKER_PROCESS",
+    "load_generator_resource_policy": "LOAD_GENERATOR_RESOURCE_COST_NOT_INCLUDED_IN_PRIMARY_S4_RESOURCE_METRICS",
+    "stages": [
+      "115 frozen traffic features",
+      "train-fitted median imputation",
+      "StandardScaler",
+      "Isolation Forest",
+      "Autoencoder",
+      "model agreement C",
+      "context V/D/R",
+      "P0/P1/P2 evaluation"
+    ],
+    "excluded_from_primary_boundary": [
+      "browser UI",
+      "FastAPI HTTP server overhead",
+      "SQLite persistence",
+      "network packet capture",
+      "firewall actuation",
+      "tc network shaping"
+    ]
+  },
+  "configurations": [
+    {
+      "config_id": "S4",
+      "role": "PRIMARY_EVALUATED_SYSTEM",
+      "description": "Full Integrated Decision Pipeline (Preprocessing + IF + AE + C + Context + P0/P1/P2)"
+    },
+    {
+      "config_id": "S1",
+      "role": "PRIOR_COMPONENT_BASELINE",
+      "description": "Isolation Forest detector component baseline (evaluated in RQ1)"
+    },
+    {
+      "config_id": "S2",
+      "role": "PRIOR_COMPONENT_BASELINE",
+      "description": "Autoencoder detector component baseline (evaluated in RQ1)"
+    },
+    {
+      "config_id": "S3",
+      "role": "PRIOR_COMPONENT_BASELINE",
+      "description": "Dual Detector component baseline (evaluated in RQ1)"
+    },
+    {
+      "config_id": "S5A",
+      "role": "OPTIONAL_SECONDARY_ENGINEERING_BENCHMARK",
+      "description": "Embedded Application Service with SQLite persistence (optional, not required for RQ4)"
+    }
+  ],
+  "device_scope": {
+    "governed_device_count": 9,
+    "devices": [
+      "Danmini_Doorbell",
+      "Ecobee_Thermostat",
+      "Ennio_Doorbell",
+      "Philips_B120N10_Baby_Monitor",
+      "Provision_PT_737E_Security_Camera",
+      "Provision_PT_838_Security_Camera",
+      "Samsung_SNH_1011_N_Webcam",
+      "SimpleHome_XCS7_1002_WHT_Security_Camera",
+      "SimpleHome_XCS7_1003_WHT_Security_Camera"
+    ],
+    "ae_seed": 42
+  },
+  "workload_contract": {
+    "partition": "BENIGN_VALIDATION",
+    "feature_count": 115,
+    "frozen_schema_hash": "5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983",
+    "replay_policy": "DETERMINISTIC_SOURCE_ORDER_WRAP",
+    "prohibited_partitions": ["FINAL_TEST", "ATTACK_FINAL_TEST"],
+    "primary_execution_mode": "PER_RECORD_SINGLE_WORKER",
+    "load_points": [
+      {"load_id": "L0", "target_rate_rec_per_sec": 1.0},
+      {"load_id": "L1", "target_rate_rec_per_sec": 20.0},
+      {"load_id": "L2", "target_rate_rec_per_sec": 40.0},
+      {"load_id": "L3", "target_rate_rec_per_sec": 50.0},
+      {"load_id": "L4", "target_rate_rec_per_sec": 60.0},
+      {"load_id": "L5", "target_rate_rec_per_sec": 80.0},
+      {"load_id": "L6", "target_rate_rec_per_sec": 100.0},
+      {"load_id": "L7", "target_rate_rec_per_sec": 200.0}
+    ],
+    "no_adaptive_load_tuning": true
+  },
+  "execution_contract": {
+    "measurement_duration_seconds": 10.0,
+    "duration_characterization_limitation": "SHORT_DURATION_SYSTEMS_CHARACTERIZATION",
+    "drain_policy": "FULL_ACCEPTED_WORKLOAD_DRAIN",
+    "warmup_decisions_per_condition": 100,
+    "repetitions_per_condition": 5,
+    "total_primary_conditions": 360,
+    "run_schedule_policy": "PRE_GENERATED_BALANCED_PERMUTED_ORDER",
+    "queue_contract": {
+      "queue_capacity": 1000,
+      "implementation": "multiprocessing.Queue(maxsize=1000)",
+      "overflow_policy": "DROP_NEW_ON_QUEUE_FULL",
+      "admission_mechanism": "ATOMIC_PUT_NOWAIT_WITH_QUEUE_FULL_HANDLING"
+    }
+  },
+  "accounting_invariants": {
+    "attempt_id_tracking": true,
+    "disjoint_sets": "accepted_ids INTERSECT dropped_ids == EMPTY",
+    "complete_union": "accepted_ids UNION dropped_ids == {0 .. submitted - 1}",
+    "processed_equality": "processed_ids == accepted_ids",
+    "zero_residual": "residual_queue_final == 0",
+    "no_duplicate_processed_ids": true
+  },
+  "metrics_specification": {
+    "throughput_metrics": [
+      "target_offered_rate",
+      "actual_offered_rate",
+      "measurement_completion_rate",
+      "measurement_drop_rate",
+      "submitted",
+      "accepted",
+      "dropped",
+      "completed_during_measurement",
+      "post_measurement_completions",
+      "outstanding_accepted_work_at_measurement_end",
+      "drain_duration",
+      "residual_queue_final"
+    ],
+    "latency_metrics": [
+      "service_time_p50_ms",
+      "service_time_p95_ms",
+      "service_time_p99_ms",
+      "queue_wait_p50_ms",
+      "queue_wait_p95_ms",
+      "queue_wait_p99_ms",
+      "total_latency_p50_ms",
+      "total_latency_p95_ms",
+      "total_latency_p99_ms",
+      "scheduler_lateness_p99_ms"
+    ],
+    "resource_metrics": [
+      "s4_worker_cpu_percent_mean",
+      "s4_worker_cpu_percent_peak",
+      "s4_worker_rss_pre_load_mb",
+      "s4_worker_rss_post_load_mb",
+      "s4_worker_rss_mean_mb",
+      "s4_worker_rss_peak_mb"
+    ],
+    "power_status": "POWER_METRIC_NOT_AVAILABLE",
+    "loss_definition": "INPUT_RECORD_DROP_RATE_AT_INGRESS_QUEUE"
+  },
+  "statistical_plan": {
+    "analysis_type": "DESCRIPTIVE_SYSTEMS_CHARACTERIZATION",
+    "experimental_unit": "ONE_BENCHMARK_REPETITION_PER_DEVICE_LOAD_PAIR",
+    "within_run_aggregation": "PERCENTILE_DISTRIBUTION_SUMMARIES (p50, p95, p99)",
+    "across_run_aggregation": "MEAN_AND_SAMPLE_SD; MEDIAN_AND_IQR_RANGE",
+    "across_device_analysis": "REPORT_PER_DEVICE_FIRST; EQUAL_DEVICE_MACRO_DESCRIPTIVE_SUMMARIES; NO_IID_POPULATION_GENERALIZATION",
+    "saturation_characterization": "BRACKETED_TRANSITION_RANGE (e.g. 50_TO_60_REC_PER_SEC)"
+  },
+  "prohibited_claims": [
+    "real_time_guarantee",
+    "line_rate_claim",
+    "production_ready_claim",
+    "scalable_unbounded_claim",
+    "jetson_nano_specific_claim",
+    "edge_hardware_ready_claim",
+    "zero_loss_claim",
+    "negligible_overhead_claim",
+    "power_efficiency_claim"
+  ]
+}

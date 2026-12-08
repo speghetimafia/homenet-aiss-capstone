@@ -1,0 +1,154 @@
+{
+  "record_id": "RQ2-GATE-CLOSURE-20260818",
+  "record_kind": "research_gate_closure",
+  "schema_version": "1.0.0",
+  "rq2_status": "CLOSED",
+  "rq2_gate_decision": "APPROVED_INTEGRATED_EVIDENCE_COMPLETE",
+  "closure_date": "2026-08-18",
+  "governed_rq2": "Under a reproducible constrained home-IoT setting, does adding an explicitly non-calibrated detector-reliability/model-agreement signal to a matched contextual response policy reduce unnecessary containment, and what effect does it have on attack containment and action severity?",
+  "governed_h2": "Consensus-gated response demotion will reduce unnecessary BLOCK_CONTAIN actions relative to the matched contextual policy; the magnitude of that reduction and the associated changes in attack containment and action severity will be quantified under the governed controlled-context evaluation.",
+  "h2_outcome": "H2_SUPPORTED",
+  "h2_resolution_scope": "SUPPORTED_UNDER_GOVERNED_CONTROLLED_OFFLINE_EVALUATION",
+  "h2_resolution_summary": "Under the governed controlled offline evaluation across 6,617,867 final test rows (111,193 benign, 6,506,674 attack) across 9 IoT devices and 5 autoencoder seeds under the pre-declared policy rules, consensus-gated response demotion (P2) reduced macro unnecessary containment relative to the matched contextual policy (P1) by Delta_UCR = -0.00322 +/- 0.00004 (cross-seed mean +/- sample SD). Each of the five governed AE realizations yielded the pre-declared matched-null p-value of 1/2001 (approximately 0.00050), with its per-seed MBB interval lying wholly below zero. Governed attack containment rate difference was Delta_ACR = 0.00000 +/- 0.00000 across all 80 attack source-file strata (per-seed cluster bootstrap CIs [0,0]), and benign action severity was reduced by Delta_ACS = -0.00643 +/- 0.00008, while attack action severity was unchanged in this evaluation.",
+  "evidence_sources": {
+    "experiment_id": "HN-AISS-R2-20260817-001",
+    "accepted_attempt_id": "attempt_005",
+    "execution_commit": "a112d8e0a8cb4ac9961bd4f8028f2b2ce4856a54",
+    "corrective_code_commit": "ce8ff928a271339ff91839588aeb1699edbda5a1",
+    "contract_path": "research/contracts/rq2-policy-evaluation-contract.json",
+    "contract_sha256": "6a76ddfbc625d5815be3c7466b5052deb1436a48d6fa3177d4aa4cb78b283c09",
+    "config_path": "research/configs/rq2-final-execution-config.json",
+    "config_sha256": "029831abb8453ba571696f187707eb01c81be06c992a9dd172e4a04ad782de3a",
+    "freeze_id": "RQ2-CONTRACT-FREEZE-20260817-001",
+    "controlling_amendment_id": "AMEND-RQ2-STAT-20260817-002",
+    "manifest_sha256": "3818e7f87c3fe14bed667e49c6337fbcefda4ed1bb934ad4cd3f782b39dd1e0e",
+    "hash_manifest_sha256": "0617384d72a130e9d7e157f664231b1b38dfe55e60e172a96762d625ed02855c",
+    "total_raw_shards": 930,
+    "benign_raw_shards": 45,
+    "attack_raw_shards": 885,
+    "devices_count": 9,
+    "attack_source_files_count": 80,
+    "ae_seeds": [42, 1337, 2026, 7, 99],
+    "dataset_source": "DS-NBAIOT-UCI-2018",
+    "total_source_rows_evaluated": 6617867,
+    "benign_source_rows_evaluated": 111193,
+    "attack_source_rows_evaluated": 6506674,
+    "matched_row_seed_evaluations": 33089335,
+    "policy_action_evaluations": 198536010
+  },
+  "forensic_attempt_lineage": {
+    "attempt_004": {
+      "status": "FAILED",
+      "role": "IMMUTABLE_FORENSIC_EVIDENCE_ONLY",
+      "failure_cause": "POST_STREAMING_LATENCY_SERIALIZATION_API_MISMATCH_ATTRIBUTE_ERROR",
+      "hash_manifest_sha256": "734fcb3bed8d8ad30cd6d5d8ff834e1f4f31e1bd4d7eaa2366908126f0d3904f"
+    }
+  },
+  "empirical_results": {
+    "primary_contrast": "P2_MINUS_P1",
+    "delta_ucr": {
+      "metric_definition": "Macro_UCR(P2) - Macro_UCR(P1)",
+      "cross_seed_mean": -0.0032169365237775817,
+      "cross_seed_sample_sd": 3.8216299409278364e-05,
+      "per_seed_results": {
+        "42": {
+          "delta_ucr_observed": -0.003246841511363627,
+          "mbb_ci_95": [-0.004445397924179079, -0.002266138235212925],
+          "matched_null_p_value": 0.0004997501249375312
+        },
+        "1337": {
+          "delta_ucr_observed": -0.003173952737477267,
+          "mbb_ci_95": [-0.004345261148649172, -0.0022136725296097756],
+          "matched_null_p_value": 0.0004997501249375312
+        },
+        "2026": {
+          "delta_ucr_observed": -0.0031765672628036,
+          "mbb_ci_95": [-0.004325903196849779, -0.0022441661291212806],
+          "matched_null_p_value": 0.0004997501249375312
+        },
+        "7": {
+          "delta_ucr_observed": -0.003239077802203565,
+          "mbb_ci_95": [-0.004425687614665471, -0.002280633877787563],
+          "matched_null_p_value": 0.0004997501249375312
+        },
+        "99": {
+          "delta_ucr_observed": -0.003248243305039849,
+          "mbb_ci_95": [-0.004349558795462238, -0.0022954271645687194],
+          "matched_null_p_value": 0.0004997501249375312
+        }
+      }
+    },
+    "delta_acr": {
+      "metric_definition": "Macro_ACR(P2) - Macro_ACR(P1)",
+      "cross_seed_mean": 0.0,
+      "cross_seed_sample_sd": 0.0,
+      "per_seed_cluster_bootstrap_ci_95": [0.0, 0.0],
+      "non_inferiority_claim_authorized": false,
+      "equivalence_claim_authorized": false
+    },
+    "benign_delta_acs": {
+      "metric_definition": "Benign_ACS(P2) - Benign_ACS(P1)",
+      "cross_seed_mean": -0.006433873047555163,
+      "cross_seed_sample_sd": 7.643259881855632e-05
+    },
+    "attack_delta_acs": {
+      "metric_definition": "Attack_ACS(P2) - Attack_ACS(P1)",
+      "cross_seed_mean": 0.0,
+      "cross_seed_sample_sd": 0.0
+    },
+    "combined_acs": "NOT_DEFINED",
+    "secondary_p0_baselines": {
+      "macro_ucr_p0_mean": 0.008776718121246458,
+      "macro_acr_p0_mean": 0.17016032505097012,
+      "benign_acs_p0_mean": 0.017553436242492917,
+      "attack_acs_p0_mean": 0.34032065010194024
+    }
+  },
+  "policy_latency_cpu": {
+    "scope": "POLICY_RULE_CPU_LATENCY_ONLY",
+    "environment": "Linux x86_64 / Python 3.14.7 / CPU Monotonic Clock",
+    "warmup_iterations": 10000,
+    "timed_iterations": 100000,
+    "baseline_median_ns": 140.0,
+    "p0_adjusted_ns": {
+      "mean": 335.9192,
+      "median": 301.0,
+      "p99": 851.0
+    },
+    "p1_adjusted_ns": {
+      "mean": 641.51076,
+      "median": 612.0,
+      "p99": 1323.0
+    },
+    "p2_adjusted_ns": {
+      "mean": 721.60112,
+      "median": 731.0,
+      "p99": 1533.0
+    }
+  },
+  "governed_methodology_locks": {
+    "threshold_governance": "Per-device validation-derived q=0.01 thresholds for Isolation Forest and per-device x AE-seed validation-derived q=0.01 thresholds for Autoencoder loaded from frozen Track A manifest. Universal threshold float wording rejected.",
+    "consensus_terminology": "Detector consensus / model-agreement reliability signal. Calibrated confidence terminology prohibited.",
+    "moving_block_bootstrap": "Non-circular MBB with L=100, B=2000, linear quantile, master seed 20260817.",
+    "attack_cluster_bootstrap": "Stratified Subtype-Cluster Bootstrap with B=2000, equal subtype weighting within family, 50/50 dual-family weighting (100% single-family), equal-device macro weighting (1/9).",
+    "matched_null_centering": "Device-level mean d_UCR subtracted prior to resampling."
+  },
+  "claim_boundaries_and_limitations": {
+    "no_policy_superiority_claim": true,
+    "no_acr_noninferiority_claim": true,
+    "no_acr_equivalence_claim": true,
+    "no_calibrated_confidence_claim": true,
+    "no_jetson_nano_performance_claim": true,
+    "no_pooled_cross_seed_ci": true,
+    "structural_monotonicity_interpretation": "Delta_UCR reduction is structurally enabled by the consensus-gated demotion rule. The empirical result establishes that consensus-gated demotion occurred on benign IF-positive/model-disagreement traffic under the governed final population, producing a measurable reduction in unnecessary BLOCK_CONTAIN actions relative to P1. No difference in the governed attack BLOCK_CONTAIN-rate metric was observed between P2 and P1 in this controlled evaluation (this observation is not a non-inferiority or equivalence conclusion).",
+    "attack_bootstrap_limitation": "The attack bootstrap quantifies uncertainty induced by governed subtype/source-file composition across 80 governed attack strata. It does not estimate within-subtype between-capture variability."
+  },
+  "paper_supported_claims": [
+    "Under the governed controlled offline evaluation, adding the non-calibrated IF/AE model-agreement gate to the matched contextual policy (P2 vs. P1) reduced benign unnecessary BLOCK_CONTAIN actions relative to P1 across all five autoencoder realizations.",
+    "The cross-seed mean Delta_UCR was -0.00322 +/- 0.00004 (mean +/- sample SD), and each realization's pre-declared moving-block bootstrap interval lay wholly below zero with matched-null p = 0.00050.",
+    "Over the 80 governed attack strata, the attack containment rate difference was measured at Delta_ACR = 0.00000 +/- 0.00000 across all five autoencoder realizations, with per-seed subtype-cluster bootstrap 95% CIs of [0.00000, 0.00000].",
+    "Benign action severity decreased under P2 (Delta_ACS = -0.00643 +/- 0.00008), while attack action severity was unchanged in this evaluation.",
+    "On the evaluated x86_64 CPU-only host, scalar policy-rule evaluation latency for P2 was measured at median 731 ns (p99 1533 ns), representing an ~80 ns incremental rule overhead over P1.",
+    "These findings characterize the pre-declared controlled-context trade-off and do not establish unconstrained real-world operational superiority, non-inferiority/equivalence of attack containment, or general IoT network safety."
+  ]
+}

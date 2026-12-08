@@ -1,0 +1,83 @@
+{
+  "audit_id": "M7-RQ2-METHODOLOGY-AUDIT-20260820-002",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "E02",
+  "target_section": "Section 5.2: Contextual Response Policy Formulation and Evaluation Metrics (RQ2)",
+  "draft_file": "research/manuscript-evidence/drafts/M7-rq2-methodology.tex",
+  "audited_git_sha": "ed46d3f3a48d96a35f4f04387b30f76f5c3e98b8",
+  "governing_contracts": [
+    "research/contracts/rq2-policy-evaluation-contract.json",
+    "research/contracts/rq2-experimental-design-contract.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "corrections_incorporated": [
+    {
+      "correction_tag": "RQ2_MBB_L100_CORRECTION",
+      "description": "Corrected Moving Block Bootstrap block length to L=100 (non-circular, uniform starting-index sampling, length truncation to n_d) matching frozen AMEND-RQ2-STAT-20260817-002 and rq2-policy-evaluation-contract.json.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_BOOTSTRAP_B2000_CORRECTION",
+      "description": "Corrected bootstrap replication count to B=2000 with 95% percentile bootstrap interval [q_0.025, q_0.975] and master RNG seed 20260817.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_UCR_BLOCK_ONLY_DEFINITION_CORRECTION",
+      "description": "Corrected UCR definition to specify unnecessary BLOCK_CONTAIN actions on benign traffic: UCR = 0.5 * I(Action_LOW == BLOCK_CONTAIN) + 0.5 * I(Action_HIGH == BLOCK_CONTAIN). Clarified that RATE_LIMIT is not counted as UCR containment under the frozen metric.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_V_CONTEXT_SEMANTIC_CORRECTION",
+      "description": "Described V and D strictly as controlled binary scenario variables rather than real-time production CVE/CVSS scanner outputs or residential prevalence estimates.",
+      "status": "VERIFIED_AND_CORRECTED"
+    },
+    {
+      "correction_tag": "RQ2_POLICY_NAME_CORRECTION",
+      "description": "Standardized policy names to governed identifiers: P0 (anomaly-only baseline), P1 (contextual baseline), and P2 (contextual consensus-gated policy).",
+      "status": "VERIFIED_AND_CORRECTED"
+    }
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M7-CLM-01",
+      "claim_type": "DESIGN",
+      "sentence_text": "At each decision epoch, the response engine evaluates a state tuple (A, V, D, C)... C = I(y_hat_IF = y_hat_AE)... C serves as an uncalibrated heuristic reliability proxy; it does not represent a calibrated Bayesian posterior confidence estimate.",
+      "evidence_source": "research/contracts/rq2-policy-evaluation-contract.json",
+      "metric_evaluated": "State variable formulations and uncalibrated consensus constraint",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M7-CLM-02",
+      "claim_type": "DESIGN",
+      "sentence_text": "We evaluate response policies under two controlled contextual stress regimes: CTX_LOW (V=0, D=0, R=0) and CTX_HIGH (V=1, D=1, R=2)... weighted equally at 0.5.",
+      "evidence_source": "research/contracts/rq2-policy-evaluation-contract.json",
+      "metric_evaluated": "Context regimes and equal weighting",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M7-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "We define three response policies mapping (A, R, C) to discrete mitigation actions in {MONITOR, RATE_LIMIT, BLOCK_CONTAIN}...",
+      "evidence_source": "research/contracts/rq2-policy-evaluation-contract.json",
+      "metric_evaluated": "Piecewise logic for P0, P1, P2 and action severity weights",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M7-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "Statistical significance is evaluated using a non-circular Moving Block Bootstrap (MBB; block length L=100, B=2,000 bootstrap replications, master RNG seed 20260817, 95% percentile CI [q_0.025, q_0.975])... paired with row-level paired difference centering for matched-null testing... Evaluated using a cluster bootstrap across the 80 attack source-file strata.",
+      "evidence_source": "research/contracts/rq2-policy-evaluation-contract.json",
+      "metric_evaluated": "Statistical resampling protocols (MBB L=100, B=2000, and cluster bootstrap)",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_calibrated_confidence_claims": true,
+    "no_vlan_isolation_mislabeling": true,
+    "no_residential_prevalence_claims": true,
+    "no_cve_knowledge_implication": true
+  },
+  "overall_audit_summary": "Block M7 passes corrected source-backed scientific audit. Exact resampling parameters (L=100, B=2000), UCR formula, scenario variable semantics, and policy names match frozen contract rq2-policy-evaluation-contract.json."
+}

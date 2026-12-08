@@ -1,0 +1,344 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Documents/homenet-aiss-live-gated
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 269 items / 22 errors
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_arm64_portability.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_arm64_portability.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_arm64_portability.py:11: in <module>
+    from homenet_aiss.portability.arm64_validator import (
+src/homenet_aiss/portability/__init__.py:3: in <module>
+    from homenet_aiss.portability.arm64_validator import (
+src/homenet_aiss/portability/arm64_validator.py:19: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+__________________ ERROR collecting tests/test_autoencoder.py __________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_autoencoder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_autoencoder.py:5: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+__________ ERROR collecting tests/test_b6b2_downstream_boundaries.py ___________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_b6b2_downstream_boundaries.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_b6b2_downstream_boundaries.py:6: in <module>
+    from homenet_aiss.evaluation.live_inference_gate import FrozenInferenceGate
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_calibration_runner.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_calibration_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_calibration_runner.py:7: in <module>
+    from homenet_aiss.ledger.calibration_runner import TrackACalibrationRunner
+src/homenet_aiss/ledger/__init__.py:4: in <module>
+    from homenet_aiss.ledger.experiment_runner import TrackAExperimentRunner
+src/homenet_aiss/ledger/experiment_runner.py:19: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/__init__.py:5: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/autoencoder.py:8: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_demo_fixture_loader.py ______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_demo_fixture_loader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_demo_fixture_loader.py:13: in <module>
+    from homenet_aiss.service.decision_service import DecisionService
+src/homenet_aiss/service/decision_service.py:17: in <module>
+    from homenet_aiss.demo.artifact_resolver import (
+src/homenet_aiss/demo/artifact_resolver.py:18: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_________________ ERROR collecting tests/test_demo_runtime.py __________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_demo_runtime.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_demo_runtime.py:12: in <module>
+    from homenet_aiss.demo.artifact_resolver import (
+src/homenet_aiss/demo/artifact_resolver.py:18: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________ ERROR collecting tests/test_final_evaluation_runner.py ____________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_final_evaluation_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_final_evaluation_runner.py:18: in <module>
+    from homenet_aiss.ledger.final_evaluation_runner import TrackAFinalEvaluationRunner
+src/homenet_aiss/ledger/__init__.py:4: in <module>
+    from homenet_aiss.ledger.experiment_runner import TrackAExperimentRunner
+src/homenet_aiss/ledger/experiment_runner.py:19: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/__init__.py:5: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/autoencoder.py:8: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_resource_benchmark.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_resource_benchmark.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_resource_benchmark.py:10: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/__init__.py:3: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/resource_profiler.py:15: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_____________ ERROR collecting tests/test_rq2_detector_adapter.py ______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_detector_adapter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_detector_adapter.py:23: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+__________ ERROR collecting tests/test_rq2_end_to_end_verification.py __________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_end_to_end_verification.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_end_to_end_verification.py:26: in <module>
+    from homenet_aiss.benchmarking.policy_latency import (
+src/homenet_aiss/benchmarking/__init__.py:3: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/resource_profiler.py:15: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_rq2_evidence_ledger.py ______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_evidence_ledger.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_evidence_ledger.py:24: in <module>
+    from homenet_aiss.evaluation.detector_adapter import DetectorSignals, GOVERNED_AE_SEEDS, GOVERNED_DEVICES
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_________ ERROR collecting tests/test_rq2_formal_latency_regression.py _________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_formal_latency_regression.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_formal_latency_regression.py:25: in <module>
+    from homenet_aiss.benchmarking.policy_latency import PolicyLatencyBenchmarkRunner
+src/homenet_aiss/benchmarking/__init__.py:3: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/resource_profiler.py:15: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_rq2_policy_latency.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_policy_latency.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_policy_latency.py:22: in <module>
+    from homenet_aiss.benchmarking.policy_latency import (
+src/homenet_aiss/benchmarking/__init__.py:3: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/resource_profiler.py:15: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_rq2_policy_metrics.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_policy_metrics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_policy_metrics.py:22: in <module>
+    from homenet_aiss.evaluation.detector_adapter import DetectorSignals, GOVERNED_AE_SEEDS, GOVERNED_DEVICES
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+________________ ERROR collecting tests/test_rq2_resampling.py _________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_resampling.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_resampling.py:26: in <module>
+    from homenet_aiss.evaluation.detector_adapter import GOVERNED_AE_SEEDS, GOVERNED_DEVICES
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_______________ ERROR collecting tests/test_rq2_row_evaluator.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_row_evaluator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_row_evaluator.py:19: in <module>
+    from homenet_aiss.evaluation.detector_adapter import DetectorSignals
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_rq2_runner_dev_mode.py ______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_runner_dev_mode.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_runner_dev_mode.py:26: in <module>
+    from homenet_aiss.evaluation.detector_adapter import GOVERNED_AE_SEEDS, GOVERNED_DEVICES
+src/homenet_aiss/evaluation/__init__.py:6: in <module>
+    from homenet_aiss.evaluation.detector_adapter import (
+src/homenet_aiss/evaluation/detector_adapter.py:26: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+____________ ERROR collecting tests/test_rq2_runner_formal_mode.py _____________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq2_runner_formal_mode.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq2_runner_formal_mode.py:14: in <module>
+    from homenet_aiss.ledger.rq2_evidence_ledger import GOVERNED_CONTRACT_SHA256
+src/homenet_aiss/ledger/__init__.py:4: in <module>
+    from homenet_aiss.ledger.experiment_runner import TrackAExperimentRunner
+src/homenet_aiss/ledger/experiment_runner.py:19: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/__init__.py:5: in <module>
+    from homenet_aiss.models.autoencoder import TrackAAutoencoder
+src/homenet_aiss/models/autoencoder.py:8: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_______________ ERROR collecting tests/test_rq4_pilot_runner.py ________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq4_pilot_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq4_pilot_runner.py:20: in <module>
+    from homenet_aiss.demo.artifact_resolver import ArtifactResolver
+src/homenet_aiss/demo/artifact_resolver.py:18: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting tests/test_rq4_primary_runner.py _______________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_rq4_primary_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rq4_primary_runner.py:21: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import DevelopmentHostFingerprint
+src/homenet_aiss/benchmarking/__init__.py:3: in <module>
+    from homenet_aiss.benchmarking.resource_profiler import HostType, JetsonTargetProbe, ResourceProfiler
+src/homenet_aiss/benchmarking/resource_profiler.py:15: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+________________ ERROR collecting tests/test_service_and_api.py ________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_service_and_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_service_and_api.py:14: in <module>
+    from homenet_aiss.demo.artifact_resolver import ArtifactResolver
+src/homenet_aiss/demo/artifact_resolver.py:18: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+__________________ ERROR collecting tests/test_web_console.py __________________
+ImportError while importing test module '/home/user/Documents/homenet-aiss-live-gated/tests/test_web_console.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.local/share/uv/python/cpython-3.14.3-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_web_console.py:11: in <module>
+    from homenet_aiss.service.decision_service import DecisionService
+src/homenet_aiss/service/decision_service.py:17: in <module>
+    from homenet_aiss.demo.artifact_resolver import (
+src/homenet_aiss/demo/artifact_resolver.py:18: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+=========================== short test summary info ============================
+ERROR tests/test_arm64_portability.py
+ERROR tests/test_autoencoder.py
+ERROR tests/test_b6b2_downstream_boundaries.py
+ERROR tests/test_calibration_runner.py
+ERROR tests/test_demo_fixture_loader.py
+ERROR tests/test_demo_runtime.py
+ERROR tests/test_final_evaluation_runner.py
+ERROR tests/test_resource_benchmark.py
+ERROR tests/test_rq2_detector_adapter.py
+ERROR tests/test_rq2_end_to_end_verification.py
+ERROR tests/test_rq2_evidence_ledger.py
+ERROR tests/test_rq2_formal_latency_regression.py
+ERROR tests/test_rq2_policy_latency.py
+ERROR tests/test_rq2_policy_metrics.py
+ERROR tests/test_rq2_resampling.py
+ERROR tests/test_rq2_row_evaluator.py
+ERROR tests/test_rq2_runner_dev_mode.py
+ERROR tests/test_rq2_runner_formal_mode.py
+ERROR tests/test_rq4_pilot_runner.py
+ERROR tests/test_rq4_primary_runner.py
+ERROR tests/test_service_and_api.py
+ERROR tests/test_web_console.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 22 errors during collection !!!!!!!!!!!!!!!!!!!
+======================== 1 warning, 22 errors in 3.76s =========================

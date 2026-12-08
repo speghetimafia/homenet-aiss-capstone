@@ -1,0 +1,655 @@
+{
+  "record_id": "mapping-contract-00",
+  "record_kind": "mapping_contract",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "EXP-GATE-00",
+  "id_conventions": {
+    "mapping": "MAP-DATASET-SCOPE-NNN",
+    "device": "DEV-DATASET-SLUG",
+    "device_class": "CLASS-SLUG",
+    "attack_family": "AF-SLUG",
+    "attack_variant": "AV-SLUG",
+    "label_rule": "LBL-DATASET-SLUG-NNN"
+  },
+  "records": [
+    {
+      "record_id": "MAP-IOT23-V2-001",
+      "record_kind": "dataset_mapping",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "mapping-contract-00",
+        "DS-IOT23-V2"
+      ],
+      "dataset_id": "DS-IOT23-V2",
+      "source_label_locations": [
+        "scenario README.md",
+        "scenario labels.config",
+        "scenario zeek-conn.log.labeled"
+      ],
+      "device_mappings": [
+        {
+          "mapping_id": "DEV-IOT23-RASPBERRY-PI",
+          "source_device": "Raspberry Pi",
+          "canonical_device": "iot23-malware-execution-raspberry-pi",
+          "device_class": "CLASS-IOT-GENERIC-LINUX-SBC",
+          "status": "proposed",
+          "rationale": "Official v2 summary lists malware captures as Raspberry Pi; do not infer consumer product model beyond that."
+        },
+        {
+          "mapping_id": "DEV-IOT23-PHILIPS-HUE-BRIDGE",
+          "source_device": "Philips Hue Bridge",
+          "canonical_device": "iot23-benign-philips-hue-bridge",
+          "device_class": "CLASS-IOT-SMART-LIGHTING-BRIDGE",
+          "status": "proposed"
+        },
+        {
+          "mapping_id": "DEV-IOT23-AMAZON-ECHO-DOT",
+          "source_device": "Amazon Echo Dot",
+          "canonical_device": "iot23-benign-amazon-echo-dot",
+          "device_class": "CLASS-IOT-VOICE-ASSISTANT",
+          "status": "proposed"
+        },
+        {
+          "mapping_id": "DEV-IOT23-SOMFY-LOCK-GATEWAY",
+          "source_device": "Somfy Smart Door Lock And Gateway",
+          "canonical_device": "iot23-benign-somfy-lock-gateway",
+          "device_class": "CLASS-IOT-SMART-LOCK-GATEWAY",
+          "status": "proposed"
+        }
+      ],
+      "attack_mappings": [
+        {
+          "mapping_id": "AV-IOT23-MIRAI-FAMILY",
+          "source_scenario_examples": [
+            "CTU-IoT-Malware-Capture-7-1",
+            "CTU-IoT-Malware-Capture-34-1",
+            "CTU-IoT-Malware-Capture-35-1",
+            "CTU-IoT-Malware-Capture-43-1",
+            "CTU-IoT-Malware-Capture-44-1",
+            "CTU-IoT-Malware-Capture-48-1",
+            "CTU-IoT-Malware-Capture-49-1",
+            "CTU-IoT-Malware-Capture-52-1"
+          ],
+          "source_malware_name": "Mirai or Linux.Mirai according to official v2 summary rows",
+          "canonical_attack_family": "AF-BOTNET",
+          "canonical_attack_variant": "AV-BOTNET-MIRAI-IOT23-SCENARIO",
+          "status": "proposed",
+          "held_out_unit_candidate": "malware family or scenario group, not random row split"
+        },
+        {
+          "mapping_id": "AV-IOT23-DDOS-LABEL",
+          "source_label": "DDoS",
+          "canonical_attack_family": "AF-DOS-DDOS",
+          "canonical_attack_variant": "AV-DDOS-IOT23-LABEL",
+          "status": "proposed"
+        },
+        {
+          "mapping_id": "AV-IOT23-C2-HEARTBEAT-LABEL",
+          "source_label": "C&C-HeartBeat",
+          "canonical_attack_family": "AF-COMMAND-AND-CONTROL",
+          "canonical_attack_variant": "AV-C2-HEARTBEAT-IOT23-LABEL",
+          "status": "proposed"
+        }
+      ],
+      "label_rules": [
+        {
+          "rule_id": "LBL-IOT23-BENIGN-001",
+          "source_label": "Benign",
+          "canonical_binary_label": "benign",
+          "trusted_benign_allowed": true,
+          "status": "proposed",
+          "caveat": "Trusted-benign use is allowed only after split and scenario approval; malicious or deception-derived observations are not trusted-benign normality data unless an explicitly approved exception experiment exists."
+        },
+        {
+          "rule_id": "LBL-IOT23-ATTACK-001",
+          "source_label_pattern": "Attack or source labels describing malicious activity",
+          "canonical_binary_label": "malicious",
+          "trusted_benign_allowed": false,
+          "status": "proposed"
+        },
+        {
+          "rule_id": "LBL-IOT23-UNKNOWN-001",
+          "source_label": "unknown or missing",
+          "canonical_binary_label": "unknown",
+          "handling": "exclude from training and final metrics until reviewed; may be counted in data-quality diagnostics",
+          "status": "proposed"
+        },
+        {
+          "rule_id": "LBL-IOT23-AMBIGUOUS-001",
+          "source_label": "ambiguous or conflicting",
+          "canonical_binary_label": "ambiguous",
+          "handling": "exclude from final evaluation unless a documented adjudication rule is approved",
+          "status": "proposed"
+        }
+      ],
+      "tracer_path": {
+        "source_scenario": "CTU-IoT-Malware-Capture-7-1",
+        "source_device": "Raspberry Pi",
+        "source_label": "DDoS",
+        "canonical_device": "iot23-malware-execution-raspberry-pi",
+        "canonical_device_class": "CLASS-IOT-GENERIC-LINUX-SBC",
+        "canonical_attack_family": "AF-DOS-DDOS",
+        "canonical_attack_variant": "AV-DDOS-IOT23-LABEL",
+        "canonical_binary_label": "malicious",
+        "status": "proposed"
+      },
+      "vulnerability_context_precision": {
+        "controlled_exact_device_mode": "unresolved; requires known device/software identity and approved CVE/CVSS source",
+        "unknown_device_vendor_prior_mode": "proposed for sensitivity/context experiments only; vendor or OUI-style priors are not exact device-specific CVE/CVSS attribution",
+        "status": "unresolved"
+      }
+    },
+    {
+      "record_id": "MAP-NBAIOT-UCI-001",
+      "record_kind": "dataset_mapping",
+      "schema_version": "1.0.0",
+      "record_version": 2,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "mapping-contract-00",
+        "DS-NBAIOT-UCI-2018"
+      ],
+      "dataset_id": "DS-NBAIOT-UCI-2018",
+      "source_label_locations": [
+        "device directory",
+        "benign_traffic.csv filename",
+        "parent attack archive/directory",
+        "child attack CSV filename"
+      ],
+      "device_mappings": [
+        {
+          "mapping_id": "DEV-NBAIOT-DANMINI-DOORBELL",
+          "source_device": "Danmini_Doorbell",
+          "canonical_device": "Danmini_Doorbell",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-DOORBELL",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-ECOBEE-THERMOSTAT",
+          "source_device": "Ecobee_Thermostat",
+          "canonical_device": "Ecobee_Thermostat",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-THERMOSTAT",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-ENNIO-DOORBELL",
+          "source_device": "Ennio_Doorbell",
+          "canonical_device": "Ennio_Doorbell",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-DOORBELL",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-PHILIPS-B120N10-BABY-MONITOR",
+          "source_device": "Philips_B120N10_Baby_Monitor",
+          "canonical_device": "Philips_B120N10_Baby_Monitor",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-BABY-MONITOR",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-PROVISION-PT-737E-SECURITY-CAMERA",
+          "source_device": "Provision_PT_737E_Security_Camera",
+          "canonical_device": "Provision_PT_737E_Security_Camera",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-SECURITY-CAMERA",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-PROVISION-PT-838-SECURITY-CAMERA",
+          "source_device": "Provision_PT_838_Security_Camera",
+          "canonical_device": "Provision_PT_838_Security_Camera",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-SECURITY-CAMERA",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-SAMSUNG-SNH-1011-N-WEBCAM",
+          "source_device": "Samsung_SNH_1011_N_Webcam",
+          "canonical_device": "Samsung_SNH_1011_N_Webcam",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-WEBCAM",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-SIMPLEHOME-XCS7-1002-WHT-SECURITY-CAMERA",
+          "source_device": "SimpleHome_XCS7_1002_WHT_Security_Camera",
+          "canonical_device": "SimpleHome_XCS7_1002_WHT_Security_Camera",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-SECURITY-CAMERA",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "DEV-NBAIOT-SIMPLEHOME-XCS7-1003-WHT-SECURITY-CAMERA",
+          "source_device": "SimpleHome_XCS7_1003_WHT_Security_Camera",
+          "canonical_device": "SimpleHome_XCS7_1003_WHT_Security_Camera",
+          "source_identity_rule": "derived exactly from acquired UCI device directory name",
+          "device_class": "CLASS-IOT-SECURITY-CAMERA",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        }
+      ],
+      "attack_mappings": [
+        {
+          "mapping_id": "AV-NBAIOT-GAFGYT-COMBO",
+          "source_family": "gafgyt",
+          "source_subtype": "combo",
+          "source_path_rule": "*/gafgyt_attacks/combo.csv",
+          "canonical_attack_family": "AF-BOTNET-BASHLITE-GAFGYT",
+          "canonical_attack_variant": "AV-NBAIOT-GAFGYT-COMBO",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-GAFGYT-JUNK",
+          "source_family": "gafgyt",
+          "source_subtype": "junk",
+          "source_path_rule": "*/gafgyt_attacks/junk.csv",
+          "canonical_attack_family": "AF-BOTNET-BASHLITE-GAFGYT",
+          "canonical_attack_variant": "AV-NBAIOT-GAFGYT-JUNK",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-GAFGYT-SCAN",
+          "source_family": "gafgyt",
+          "source_subtype": "scan",
+          "source_path_rule": "*/gafgyt_attacks/scan.csv",
+          "canonical_attack_family": "AF-BOTNET-BASHLITE-GAFGYT",
+          "canonical_attack_variant": "AV-NBAIOT-GAFGYT-SCAN",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-GAFGYT-TCP",
+          "source_family": "gafgyt",
+          "source_subtype": "tcp",
+          "source_path_rule": "*/gafgyt_attacks/tcp.csv",
+          "canonical_attack_family": "AF-BOTNET-BASHLITE-GAFGYT",
+          "canonical_attack_variant": "AV-NBAIOT-GAFGYT-TCP",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-GAFGYT-UDP",
+          "source_family": "gafgyt",
+          "source_subtype": "udp",
+          "source_path_rule": "*/gafgyt_attacks/udp.csv",
+          "canonical_attack_family": "AF-BOTNET-BASHLITE-GAFGYT",
+          "canonical_attack_variant": "AV-NBAIOT-GAFGYT-UDP",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-MIRAI-ACK",
+          "source_family": "mirai",
+          "source_subtype": "ack",
+          "source_path_rule": "*/mirai_attacks/ack.csv",
+          "canonical_attack_family": "AF-BOTNET-MIRAI",
+          "canonical_attack_variant": "AV-NBAIOT-MIRAI-ACK",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-MIRAI-SCAN",
+          "source_family": "mirai",
+          "source_subtype": "scan",
+          "source_path_rule": "*/mirai_attacks/scan.csv",
+          "canonical_attack_family": "AF-BOTNET-MIRAI",
+          "canonical_attack_variant": "AV-NBAIOT-MIRAI-SCAN",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-MIRAI-SYN",
+          "source_family": "mirai",
+          "source_subtype": "syn",
+          "source_path_rule": "*/mirai_attacks/syn.csv",
+          "canonical_attack_family": "AF-BOTNET-MIRAI",
+          "canonical_attack_variant": "AV-NBAIOT-MIRAI-SYN",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-MIRAI-UDP",
+          "source_family": "mirai",
+          "source_subtype": "udp",
+          "source_path_rule": "*/mirai_attacks/udp.csv",
+          "canonical_attack_family": "AF-BOTNET-MIRAI",
+          "canonical_attack_variant": "AV-NBAIOT-MIRAI-UDP",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        },
+        {
+          "mapping_id": "AV-NBAIOT-MIRAI-UDPPLAIN",
+          "source_family": "mirai",
+          "source_subtype": "udpplain",
+          "source_path_rule": "*/mirai_attacks/udpplain.csv",
+          "canonical_attack_family": "AF-BOTNET-MIRAI",
+          "canonical_attack_variant": "AV-NBAIOT-MIRAI-UDPPLAIN",
+          "status": "satisfied-for-acquired-provenance-mapping"
+        }
+      ],
+      "label_rules": [
+        {
+          "rule_id": "LBL-NBAIOT-BENIGN-001",
+          "source_path_pattern": "*/benign_traffic.csv",
+          "source_label_derivation": "device directory plus benign_traffic.csv filename",
+          "canonical_binary_label": "benign",
+          "trusted_benign_allowed": true,
+          "status": "satisfied-for-path-derived-mapping",
+          "caveat": "Trusted-benign use is restricted to approved benign training groups; final split remains unresolved."
+        },
+        {
+          "rule_id": "LBL-NBAIOT-GAFGYT-001",
+          "source_path_pattern": "*/gafgyt_attacks/{combo,junk,scan,tcp,udp}.csv",
+          "source_label_derivation": "parent archive/directory and child filename",
+          "canonical_binary_label": "malicious",
+          "trusted_benign_allowed": false,
+          "status": "satisfied-for-path-derived-mapping"
+        },
+        {
+          "rule_id": "LBL-NBAIOT-MIRAI-001",
+          "source_path_pattern": "*/mirai_attacks/{ack,scan,syn,udp,udpplain}.csv",
+          "source_label_derivation": "parent archive/directory and child filename",
+          "canonical_binary_label": "malicious",
+          "trusted_benign_allowed": false,
+          "status": "satisfied-for-path-derived-mapping"
+        },
+        {
+          "rule_id": "LBL-NBAIOT-UNKNOWN-001",
+          "source_label": "unknown or nonconforming path/filename",
+          "canonical_binary_label": "unknown",
+          "handling": "exclude from training and final metrics until reviewed",
+          "status": "proposed"
+        }
+      ],
+      "vulnerability_context_precision": {
+        "controlled_exact_device_mode": "unresolved; requires exact device model and software identity beyond UCI high-level device evidence",
+        "vendor_prior_mode": "not approved for exact device vulnerability claims",
+        "status": "unresolved"
+      },
+      "manifest_ref": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+      "attack_availability": {
+        "all_devices_with_gafgyt_subtypes": [
+          "Danmini_Doorbell",
+          "Ecobee_Thermostat",
+          "Ennio_Doorbell",
+          "Philips_B120N10_Baby_Monitor",
+          "Provision_PT_737E_Security_Camera",
+          "Provision_PT_838_Security_Camera",
+          "Samsung_SNH_1011_N_Webcam",
+          "SimpleHome_XCS7_1002_WHT_Security_Camera",
+          "SimpleHome_XCS7_1003_WHT_Security_Camera"
+        ],
+        "gafgyt_subtypes": [
+          "combo",
+          "junk",
+          "scan",
+          "tcp",
+          "udp"
+        ],
+        "devices_with_mirai_subtypes": [
+          "Danmini_Doorbell",
+          "Ecobee_Thermostat",
+          "Philips_B120N10_Baby_Monitor",
+          "Provision_PT_737E_Security_Camera",
+          "Provision_PT_838_Security_Camera",
+          "SimpleHome_XCS7_1002_WHT_Security_Camera",
+          "SimpleHome_XCS7_1003_WHT_Security_Camera"
+        ],
+        "mirai_subtypes": [
+          "ack",
+          "scan",
+          "syn",
+          "udp",
+          "udpplain"
+        ],
+        "devices_without_mirai_data_in_acquired_bundle": [
+          "Ennio_Doorbell",
+          "Samsung_SNH_1011_N_Webcam"
+        ],
+        "missing_mirai_rule": "Do not infer missing Mirai examples for Ennio_Doorbell or Samsung_SNH_1011_N_Webcam."
+      },
+      "label_semantics": {
+        "label_source": "immutable source path/archive/file identity from approved A1B manifest",
+        "csv_label_column_present": false,
+        "csv_timestamp_session_device_columns_present": false,
+        "path_metadata_not_model_prediction": true,
+        "row_content_ground_truth_inference_allowed": false
+      }
+    },
+    {
+      "record_id": "MAP-TONIOT-UNSW-001",
+      "record_kind": "dataset_mapping",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "mapping-contract-00",
+        "DS-TONIOT-UNSW-2021"
+      ],
+      "dataset_id": "DS-TONIOT-UNSW-2021",
+      "source_label_locations": [
+        "processed CSV label/type fields",
+        "Description_stats_datasets",
+        "SecurityEvents_GroundTruth_datasets"
+      ],
+      "device_mappings": [
+        {
+          "mapping_id": "DEV-TONIOT-IOT-SENSOR-UNRESOLVED",
+          "source_device": "IoT/IIoT sensors including weather and Modbus sensors according to UNSW",
+          "canonical_device": "toniot-iot-iiot-sensor",
+          "device_class": "CLASS-IOT-IIOT-SENSOR",
+          "status": "unresolved",
+          "rationale": "Exact per-device IDs and device classes require acquired description files."
+        }
+      ],
+      "attack_mappings": [
+        {
+          "mapping_id": "AV-TONIOT-DOS-DDOS",
+          "source_label": "DoS or DDoS where present in source type labels",
+          "canonical_attack_family": "AF-DOS-DDOS",
+          "canonical_attack_variant": "AV-TONIOT-DOS-DDOS-SOURCE",
+          "status": "unresolved"
+        },
+        {
+          "mapping_id": "AV-TONIOT-RANSOMWARE",
+          "source_label": "ransomware where present in source type labels",
+          "canonical_attack_family": "AF-MALWARE",
+          "canonical_attack_variant": "AV-TONIOT-RANSOMWARE-SOURCE",
+          "status": "unresolved"
+        }
+      ],
+      "label_rules": [
+        {
+          "rule_id": "LBL-TONIOT-NORMAL-001",
+          "source_label": "normal",
+          "canonical_binary_label": "benign",
+          "trusted_benign_allowed": true,
+          "status": "unresolved",
+          "caveat": "Exact source spelling and dataset subset must be verified before use."
+        },
+        {
+          "rule_id": "LBL-TONIOT-ATTACK-001",
+          "source_label_pattern": "attack type or security event tag",
+          "canonical_binary_label": "malicious",
+          "trusted_benign_allowed": false,
+          "status": "unresolved"
+        },
+        {
+          "rule_id": "LBL-TONIOT-AMBIGUOUS-001",
+          "source_label": "timestamp/IP event mismatch or unknown type",
+          "canonical_binary_label": "ambiguous",
+          "handling": "exclude from final metrics until adjudication rule is approved",
+          "status": "proposed"
+        }
+      ],
+      "vulnerability_context_precision": {
+        "controlled_exact_device_mode": "possible only if source device/software identity is verified from dataset descriptions",
+        "vendor_prior_mode": "may be used only as a documented prior, not exact device-specific CVE/CVSS attribution",
+        "status": "unresolved"
+      }
+    },
+    {
+      "record_id": "MAP-EDGEIIOTSET-001",
+      "record_kind": "dataset_mapping",
+      "schema_version": "1.0.0",
+      "record_version": 1,
+      "artifact_status": "NON-FINAL",
+      "claim_status": "provisional",
+      "contract_status": "proposed",
+      "engineering_acceptance_status": "pending",
+      "research_gate_status": "pending",
+      "hypothesis_outcome": "not_evaluated",
+      "decision_evidence": {
+        "engineering_acceptance": [],
+        "research_gate": [],
+        "hypothesis": []
+      },
+      "gate_ref": "EXP-GATE-00",
+      "references": [
+        "mapping-contract-00",
+        "DS-EDGEIIOTSET-2022"
+      ],
+      "dataset_id": "DS-EDGEIIOTSET-2022",
+      "source_label_locations": [
+        "selected ML/DL dataset CSV",
+        "attack traffic filenames",
+        "primary paper feature and attack tables"
+      ],
+      "device_mappings": [
+        {
+          "mapping_id": "DEV-EDGEIIOTSET-IOT-IIOT-PERCEPTION",
+          "source_device": "IoT and IIoT perception-layer devices and sensors",
+          "canonical_device": "edgeiiotset-iot-iiot-testbed-device",
+          "device_class": "CLASS-IOT-IIOT-TESTBED-DEVICE",
+          "status": "unresolved",
+          "rationale": "Exact per-device names require authoritative package/table inspection."
+        }
+      ],
+      "attack_mappings": [
+        {
+          "mapping_id": "AV-EDGEIIOTSET-DOS-DDOS",
+          "source_label": "DoS/DDoS threat category and attacks",
+          "canonical_attack_family": "AF-DOS-DDOS",
+          "canonical_attack_variant": "AV-EDGEIIOTSET-DOS-DDOS-SOURCE",
+          "status": "unresolved"
+        },
+        {
+          "mapping_id": "AV-EDGEIIOTSET-INFO-GATHERING",
+          "source_label": "Information gathering",
+          "canonical_attack_family": "AF-RECONNAISSANCE",
+          "canonical_attack_variant": "AV-EDGEIIOTSET-INFO-GATHERING-SOURCE",
+          "status": "unresolved"
+        },
+        {
+          "mapping_id": "AV-EDGEIIOTSET-MITM",
+          "source_label": "Man in the middle",
+          "canonical_attack_family": "AF-MAN-IN-THE-MIDDLE",
+          "canonical_attack_variant": "AV-EDGEIIOTSET-MITM-SOURCE",
+          "status": "unresolved"
+        }
+      ],
+      "label_rules": [
+        {
+          "rule_id": "LBL-EDGEIIOTSET-NORMAL-001",
+          "source_label": "Normal traffic",
+          "canonical_binary_label": "benign",
+          "trusted_benign_allowed": true,
+          "status": "unresolved"
+        },
+        {
+          "rule_id": "LBL-EDGEIIOTSET-ATTACK-001",
+          "source_label_pattern": "attack traffic class",
+          "canonical_binary_label": "malicious",
+          "trusted_benign_allowed": false,
+          "status": "unresolved"
+        },
+        {
+          "rule_id": "LBL-EDGEIIOTSET-EXCLUDED-001",
+          "source_label": "non-network-only or source field unavailable in HomeNet-AiSS live flow schema",
+          "canonical_binary_label": "excluded",
+          "handling": "exclude from detector comparison when source cannot map to approved feature schema",
+          "status": "proposed"
+        }
+      ],
+      "vulnerability_context_precision": {
+        "controlled_exact_device_mode": "unresolved; requires source device/software identity and vulnerability evidence",
+        "vendor_prior_mode": "not exact CVE/CVSS attribution",
+        "status": "unresolved"
+      }
+    }
+  ],
+  "unresolved_items": [
+    {
+      "id": "UR-MAP-IOT23-LABEL-VOCAB-001",
+      "status": "unresolved",
+      "description": "Exact v2 label vocabulary and rare labels must be enumerated from acquired files before freeze."
+    },
+    {
+      "id": "UR-MAP-IOT23-RQ3-VARIANT-001",
+      "status": "unresolved",
+      "description": "Whether IoT-23 supports a leakage-safe RQ3 held-out variant/family protocol remains pending Plan 00-05."
+    },
+    {
+      "id": "UR-MAP-TONIOT-LABELS-001",
+      "status": "unresolved",
+      "description": "ToN_IoT exact label/type values and event-to-record mapping must be verified from source files."
+    },
+    {
+      "id": "UR-MAP-EDGEIIOTSET-LABELS-001",
+      "status": "unresolved",
+      "description": "Edge-IIoTset exact 14 attack labels and selected dataset class fields must be verified from authoritative files."
+    }
+  ],
+  "resolved_items": [
+    {
+      "id": "UR-MAP-NBAIOT-DEVICE-LIST-001",
+      "status": "satisfied",
+      "description": "N-BaIoT exact device names and per-device source label spellings must be verified from acquired files.",
+      "resolution": "A1/A1B manifests verify exact device directories, Gafgyt subtypes, Mirai subtypes, and Mirai absence for Ennio_Doorbell and Samsung_SNH_1011_N_Webcam.",
+      "resolved_by_manifest": "MANIFEST-DS-NBAIOT-UCI-2018-20260815-A1B",
+      "resolved_date": "2026-08-15"
+    }
+  ]
+}

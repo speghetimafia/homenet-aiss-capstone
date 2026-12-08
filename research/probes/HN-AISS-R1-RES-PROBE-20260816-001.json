@@ -1,0 +1,93 @@
+{
+  "probe_id": "HN-AISS-R1-RES-PROBE-20260816-001",
+  "probe_type": "READ_ONLY_TARGET_RUNTIME_PROBE",
+  "timestamp": "2026-08-16T17:07:38+05:30",
+  "governed_target_required": "NVIDIA Jetson Nano Developer Kit 4GB",
+  "target_board_identity_classification": "TARGET_HARDWARE_MISMATCH",
+  "hardware": {
+    "device_tree_model": "NOT_FOUND",
+    "device_tree_compatible": "NOT_FOUND",
+    "device_tree_serial": "NOT_FOUND",
+    "architecture": "x86_64",
+    "kernel": "Linux 7.1.8-arch1-3 #1 SMP PREEMPT_DYNAMIC Tue, 11 Aug 2026 09:16:08 +0000 x86_64",
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cpu_cores": 12,
+    "total_ram": "14Gi",
+    "available_ram": "4.8Gi",
+    "swap": "7.5Gi",
+    "free_storage": "21Gi"
+  },
+  "os_and_l4t": {
+    "l4t_release": "NOT_FOUND",
+    "jetpack_status": "UNRESOLVED_FROM_TARGET_PROBE",
+    "os_name": "Archcraft",
+    "os_id": "archcraft",
+    "os_version": "rolling"
+  },
+  "python_runtime": {
+    "executable": "/usr/bin/python3",
+    "version": "3.14.7 (main, Aug 10 2026, 07:46:56) [GCC 16.1.1 20260728]",
+    "platform": "Linux-7.1.8-arch1-3-x86_64-with-glibc2.44",
+    "machine": "x86_64"
+  },
+  "packages_system_python": {
+    "numpy": "UNAVAILABLE",
+    "scipy": "UNAVAILABLE",
+    "pandas": "UNAVAILABLE",
+    "sklearn": "UNAVAILABLE",
+    "joblib": "UNAVAILABLE",
+    "torch": "UNAVAILABLE"
+  },
+  "cuda_gpu_runtime": {
+    "cuda_toolkit": "Cuda compilation tools release 13.3, V13.3.73",
+    "cuda_runtime": "libcuda.so / libcudart.so present in ldconfig",
+    "cudnn": "libcudnn.so.9 present in /usr/lib",
+    "tensorrt": "UNKNOWN",
+    "torch_cuda": "UNAVAILABLE (torch not installed in system python)"
+  },
+  "telemetry_tools": {
+    "tegrastats": "NOT_FOUND",
+    "nvpmodel": "NOT_FOUND",
+    "jetson_clocks": "NOT_FOUND"
+  },
+  "repository": {
+    "commit": "2b335e9370ce6d2a825bed56dfcdffd0ead439d9",
+    "branch": "main",
+    "clean": true
+  },
+  "workload_bundle": {
+    "status": "PRESENT_ON_LOCAL_FILESYSTEM",
+    "path": "data/workloads/rq1-resource-workload-v1.tar.gz",
+    "size_bytes": 49653321
+  },
+  "frozen_artifacts": {
+    "status": "PRESENT_ON_LOCAL_FILESYSTEM",
+    "path": "experiments/track_a/HN-AISS-P1B-20260816-001/attempt_001",
+    "verified_count": 63
+  },
+  "compatibility_status": {
+    "target_board_identity": "TARGET_HARDWARE_MISMATCH",
+    "python_runtime": "OBSERVED (Python 3.14.7 x86_64)",
+    "sklearn_runtime": "UNAVAILABLE (System Python)",
+    "pytorch_runtime": "UNAVAILABLE (System Python)",
+    "cuda_for_torch": "UNAVAILABLE",
+    "frozen_if_artifact_compatibility": "NOT_TESTED",
+    "frozen_ae_artifact_compatibility": "NOT_TESTED",
+    "frozen_preprocessor_compatibility": "NOT_TESTED"
+  },
+  "changes_made": {
+    "packages_changed": false,
+    "os_changed": false,
+    "jetpack_changed": false,
+    "cuda_changed": false,
+    "python_changed": false,
+    "power_mode_changed": false,
+    "clocks_changed": false,
+    "network_changed": false,
+    "repository_changed": false,
+    "workload_changed": false,
+    "model_artifacts_changed": false,
+    "benchmark_executed": false,
+    "final_test_rows_accessed": 0
+  }
+}

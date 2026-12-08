@@ -1,0 +1,98 @@
+{
+  "start_utc": "2026-08-18T12:23:48.621832+00:00",
+  "fingerprint": {
+    "fingerprint_schema_version": "1.2.0",
+    "fingerprint_status": "OBSERVED_AND_FROZEN",
+    "capture_timestamp": "2026-08-18T17:53:48+0530",
+    "exact_required": {
+      "architecture": "x86_64",
+      "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+      "physical_cores": 6,
+      "logical_threads": 12,
+      "kernel_release": "7.1.8-arch1-3",
+      "os_name": "Linux",
+      "python_full_version": "3.14.7",
+      "python_executable_invoked": "/home/user/Documents/homenet-aiss/.venv/bin/python",
+      "python_binary_realpath": "/usr/bin/python3.14",
+      "python_prefix": "/home/user/Documents/homenet-aiss/.venv",
+      "virtualenv_active": true,
+      "numpy_version": "2.5.2",
+      "scipy_version": "1.18.0",
+      "pandas_version": "3.0.5",
+      "sklearn_version": "1.9.0",
+      "joblib_version": "1.5.3",
+      "torch_version": "2.13.0+cu130",
+      "torch_cuda_available": true,
+      "torch_intraop_threads": 1,
+      "torch_interop_threads": 1,
+      "effective_thread_pool_limit": 1,
+      "primary_execution_backend": "CPU_ONLY_SINGLE_THREAD"
+    },
+    "recorded_context": {
+      "hostname": "lab-host",
+      "os_version": "#1 SMP PREEMPT_DYNAMIC Tue, 11 Aug 2026 09:16:08 +0000",
+      "python_base_prefix": "/usr",
+      "total_ram_bytes": 16055025664,
+      "swap_total_bytes": 8027369472,
+      "cpu_scaling_governor": null,
+      "blas_backend_info": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 12,
+          "prefix": "libscipy_openblas",
+          "filepath": "/home/user/Documents/homenet-aiss/.venv/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-61654e39.so",
+          "version": "0.3.34.0.0",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "/home/user/Documents/homenet-aiss/.venv/lib/python3.14/site-packages/torch/lib/libgomp.so.1",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 12,
+          "prefix": "libscipy_openblas",
+          "filepath": "/home/user/Documents/homenet-aiss/.venv/lib/python3.14/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 12,
+          "prefix": "libgomp",
+          "filepath": "/home/user/Documents/homenet-aiss/.venv/lib/python3.14/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "version": null
+        }
+      ],
+      "torch_cuda_version": "13.0",
+      "thread_env_vars": [
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "VECLIB_MAXIMUM_THREADS=1",
+        "NUMEXPR_NUM_THREADS=1"
+      ]
+    }
+  },
+  "thread_environment": {
+    "omp_num_threads": "1",
+    "openblas_num_threads": "1",
+    "mkl_num_threads": "1",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "cpu_count_logical": 12,
+    "cpu_count_physical": 6,
+    "cpu_affinity_state": "CPU_AFFINITY_NOT_CONTROLLED"
+  },
+  "execution_runner_git_sha": "67b87ec9cd396e17d95cebb33a8daeb74c857688",
+  "end_utc": "2026-08-18T13:53:06.348913+00:00"
+}

@@ -1,0 +1,63 @@
+% =========================================================================
+% Block B01–B06: Related Work (Pass M13 Draft)
+% Source Evidence: verified-bibliography.bib, related-work-gap-matrix.md, literature-readiness-audit.json
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Related Work}\label{sec:related_work}
+
+The design of HomeNet-AiSS intersects several active domains in network security and embedded systems: (i) lightweight unsupervised anomaly detection for IoT devices, (ii) tree-based and neural normality modeling, (iii) multi-model fusion and reliability signaling, (iv) contextual and risk-aware automated response, (v) cyber deception and continual learning, and (vi) edge systems evaluation. Table~\ref{tab:related_work_comparison} provides a comparative synthesis of representative prior works across these dimensions.
+
+\begin{table}[htbp]
+\caption{Comparative analysis of representative prior works across detection paradigms, contextual inputs, response policies, consensus signaling, and edge evaluation.}\label{tab:related_work_comparison}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{\extracolsep{\fill}}}
+\toprule
+System / Reference & Anomaly Detector & Contextual Signals & Response Policy & Reliability / Consensus & Edge Evaluation \\
+\midrule
+N-BaIoT \citep{meidan2018nbaiot} & Deep Autoencoders & None & Detection only & None & Offline runtime \\
+Kitsune \citep{mirsky2018kitsune} & Autoencoder Ensemble & None & Detection only & Ensemble error & Raspberry Pi \\
+D-IF \citep{ortega2025dif} & Discretized IF & None & Detection only & None & Cortex-M MCU \\
+QAE \citep{sharmila2023qae} & Quantized AE & None & Detection only & None & Raspberry Pi \\
+Edge AI \citep{reis2025edge} & Hybrid IF + LSTM-AE & Sensor context & Alerting only & Hybrid score & Jetson Nano \\
+Hybrid IF-AE \citep{bachar2026hybrid} & AE + IF Stacking & None & Detection only & Feature fusion & Scalability analysis \\
+Dynamic IRS \citep{shamelisendi2018dynamic} & Incident alerts & Service graph, cost & Optimal selection & None & Enterprise server \\
+Safety RL \citep{almalwi2026safety} & DNN Threat Detector & Safety bounds & CMDP Shield & Uncertainty bounds & Sub-ms latency \\
+REACT \citep{hamad2024react} & IDS alerts & Vehicle state, cost & LP/SAW selection & None & Automotive ECU \\
+ICDF \citep{wang2022icdf} & Multi-model Ensemble & None & Rejection / deferral & Confidence interval & Distributed nodes \\
+D3O-IIoT \citep{wushishi2026d3o} & Dueling DQN & Risk state, telemetry & Deception \& isolation & None & Edge simulation \\
+\midrule
+\textbf{HomeNet-AiSS} & \textbf{IF + AE (Per-device)} & \textbf{Vulnerability ($V$), Criticality ($D$)} & \textbf{Consensus-Gated ($P_2$)} & \textbf{Discrete Agreement ($C$)} & \textbf{x86 Single-Worker Envelope} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Lightweight IoT Anomaly Detection}\label{subsec:rw_iot_anomaly}
+
+Early intrusion detection systems for constrained networks, such as SVELTE \citep{raza2013svelte}, focused on routing and topology inconsistency detection in 6LoWPAN networks. With the expansion of smart-home ecosystems and consumer IoT devices, researchers shifted toward behavioral network anomaly detection. Meidan et al. \citep{meidan2018nbaiot} established the feasibility of deploying per-device deep autoencoders on the N-BaIoT benchmark, demonstrating high detection accuracy against Mirai and BASHLITE botnet traffic. Mirsky et al. \citep{mirsky2018kitsune} introduced Kitsune, an ensemble of lightweight autoencoders (KitNET) operating on online stream statistics extracted via the AfterImage algorithm, demonstrating real-time anomaly scoring on resource-constrained hardware. However, as noted in comprehensive surveys on IoT evaluation methodologies \citep{arnaboldi2021review}, detection-oriented studies typically treat alert generation as the terminal pipeline stage without evaluating closed-loop mitigation trade-offs.
+
+\subsection{Isolation Forest and Autoencoder-Based Detection}\label{subsec:rw_detectors}
+
+Unsupervised anomaly detection in IoT settings has prominently leveraged two complementary algorithmic families: tree-based Isolation Forests \citep{liu2008isolation} and neural Autoencoders. To address memory and computational constraints on edge devices, Ortega et al. \citep{ortega2025dif} developed Discretized-Isolation Forest (D-IF), demonstrating that integer quantization and tree pruning substantially reduce compute overhead on embedded microcontrollers. In the neural domain, Sharmila and Nagapadma \citep{sharmila2023qae} evaluated 8-bit quantized autoencoders (QAE) on the RT-IoT2022 dataset, achieving significant model compression with minimal loss in reconstruction fidelity. Recent works have also explored hybrid configurations: Reis and Ser\^odio \citep{reis2025edge} combined Isolation Forests and LSTM Autoencoders for smart-home edge monitoring, while Bachar et al. \citep{bachar2026hybrid} combined autoencoder bottleneck feature extraction with Isolation Forest isolation trees. While these studies illustrate the algorithmic diversity of edge detectors, they do not evaluate multi-objective Pareto trade-offs encompassing latency, memory, and threshold-level false-positive containment.
+
+\subsection{Detector Fusion and Model Agreement}\label{subsec:rw_fusion_agreement}
+
+Ensemble techniques are widely deployed to improve classification robustness. In intrusion detection, classical ensemble approaches combine probabilistic outputs through voting, stacking, or weighted averaging \citep{bachar2026hybrid}. Beyond pure accuracy optimization, collaborative detection frameworks such as ICDF \citep{wang2022icdf} utilize confidence intervals and multi-model agreement to withhold classification decisions on ambiguous samples.
+
+In HomeNet-AiSS, we establish an explicit conceptual distinction between \emph{ensemble detector fusion} (e.g., combining binary outputs via logical OR/AND to generate a single alarm) and \emph{model agreement used as an uncalibrated policy reliability signal}. The reviewed literature establishes that while probabilistic ensemble calibration requires strong distributional assumptions often violated in non-stationary IoT streams, discrete model agreement ($C \in \{0, 1\}$) can be evaluated with sub-microsecond scalar rule latency and integrated directly into response policy logic.
+
+\subsection{Context-Aware and Risk-Aware Intrusion Response}\label{subsec:rw_contextual_response}
+
+Automated Intrusion Response Systems (IRS) have evolved from static rule-based tables to cost-sensitive and risk-aware optimization frameworks. Foundational models by Stakhanova et al. \citep{stakhanova2012towards}, Shameli-Sendi et al. \citep{shamelisendi2014arito, shamelisendi2018dynamic}, and Nejat and Kabiri \citep{nejat2017adaptive} formulated countermeasure selection as an optimization problem balancing attack damage cost against operational disruption cost. In cyber-physical and vehicle systems, Kholidy \citep{kholidy2021autonomous} and Hamad et al. \citep{hamad2024react} introduced asset-criticality-aware and operational-state-aware mitigation engines. In telecommunications and SDN-based IoT, Gelenbe et al. \citep{gelenbe2020iot} and Al Malwi et al. \citep{almalwi2026safety} developed closed-loop mitigation and safety-aware reinforcement learning shields to prevent disruptive containment. Furthermore, Massaro et al. \citep{massaro2023towards} highlighted the role of contextual vulnerability exposure in IoT risk scoring.
+
+The reviewed literature provides extensive theoretical foundations for risk-aware response; however, existing systems typically require complex linear programming solvers, complete dependency graphs, or calibrated uncertainty estimates. HomeNet-AiSS addresses the narrower, practical question of whether a lightweight, uncalibrated inter-model agreement signal can gate response severity in constrained residential routers under controlled contextual regimes.
+
+\subsection{Cyber Deception and Continual Learning}\label{subsec:rw_deception_adaptation}
+
+Dynamic cyber deception, including adaptive honeypots and Moving Target Defense (MTD), represents a promising avenue for engaging adversaries and collecting attack telemetry in IoT environments. Guan et al. \citep{guan2023honeyiot, guan2025cyberphysical}, Chamotra and Barbhuiya \citep{chamotra2026sage}, and Var Naseri et al. \citep{varnaseri2026qcowrie} demonstrated reinforcement-learning-driven honeypots that dynamically adapt interaction behaviors to prolong attacker engagement. In industrial IoT, Wushishi et al. \citep{wushishi2026d3o} formulated dueling deep Q-networks to orchestrate dynamic deception actions alongside node isolation.
+
+Simultaneously, continual learning frameworks for IoT intrusion detection \citep{prasath2022analysis, wahab2022intrusion} attempt to mitigate concept drift. However, recent empirical evaluations by Banerjee et al. \citep{banerjee2026quantifying} demonstrate that continual learning on constrained IoT devices faces severe catastrophic forgetting risks and stability-plasticity trade-offs. In HomeNet-AiSS, online self-learning, threshold adaptation, and dynamic honeypot deception were formally classified as deferred scope (Phase 00 governance) to prevent non-stationary evaluation confounding and preserve baseline detector reproducibility.
+
+\subsection{Resource-Constrained and Edge Security Evaluation}\label{subsec:rw_edge_evaluation}
+
+Evaluating intrusion response engines on constrained edge platforms requires measuring systems-level properties beyond theoretical algorithmic complexity. Prior works have profiled CPU utilization and memory footprints on single-board computers such as Raspberry Pi \citep{mirsky2018kitsune, sharmila2023qae} and NVIDIA Jetson modules \citep{reis2025edge}. However, the reviewed literature provides limited empirical characterizations of queue dynamics, buffer saturation thresholds, and record-drop dynamics under sustained synthetic load spikes. HomeNet-AiSS addresses this gap by formally establishing the single-worker systems operating envelope across offered loads ranging from 1 to 200 records/s on a verified x86\_64 host platform.

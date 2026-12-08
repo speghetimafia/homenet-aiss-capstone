@@ -1,0 +1,26 @@
+% =========================================================================
+% Block I01–I02: Conclusion and Future Directions (Pass M16 Draft)
+% Source Evidence: claim-registry.json, section-evidence-packs.md (Packs I & P)
+% Governance Status: SCIENTIFIC_REVIEWED (Repository-Side Audit Complete)
+% =========================================================================
+
+\section{Conclusion and Future Directions}\label{sec:conclusion}
+
+This paper presented an empirical, edge-oriented evaluation of HomeNet-AiSS, investigating lightweight per-device anomaly detection, multi-detector consensus gating, and contextual intrusion mitigation for residential IoT networks. Through a strictly governed, leakage-controlled evaluation across nine commercial IoT device classes from the N-BaIoT benchmark and a single-worker systems characterization on an x86\_64 host, we established several concrete empirical findings.
+
+First, evaluating detector families at a pre-registered operating quantile threshold ($q = 0.01$) revealed that simple logical OR ensemble fusion between Isolation Forests and Autoencoders was strictly Pareto-dominated by standalone Autoencoders. Standalone Autoencoders achieved the strongest balance between detection recall and false alarms ($\text{Macro-F1} = 0.816423 \pm 0.010233$, $\text{Macro-FPR} = 0.0097$). Combining detectors via logical OR matched the Autoencoder's detection recall but increased false alarms to $\text{Macro-FPR} = 0.0162$, failing to improve primary Macro-F1.
+
+Second, incorporating discrete inter-model agreement ($C \in \{0, 1\}$) as an uncalibrated reliability proxy within a matched contextual response policy ($P_2$) produced a statistically supported reduction in unnecessary containment on benign traffic ($\Delta\text{UCR} = -0.00322 \pm 0.00004$, per-seed matched-null $p \approx 0.00050$). Under the governed 80 attack strata, no difference in attack containment rate was observed ($\Delta\text{ACR} = 0.00000$), demonstrating that model disagreement can structurally demote response severity on benign false alarms under the evaluated scenario conditions.
+
+Third, benchmarking the decision pipeline under synthetic replay workloads characterized the single-worker systems operating envelope. The empirical saturation transition was bracketed between the tested 50 and 60 records/s load points, reaching a descriptive completion plateau of 57–58 records/s. Decomposing response latency confirmed that per-sample service execution remained stable ($\approx 17\text{ ms}$), whereas queue buffer accumulation under overload became the dominant delay component.
+
+\subsection{Future Directions}\label{subsec:future_directions}
+
+Several operational and architectural avenues remain open for future investigation:
+\begin{enumerate}
+    \item \textbf{End-to-End Live Ingestion and Routing:} Resolving upstream feature extraction ambiguities to validate full packet-to-115-vector transformation and closed-loop detector inference on live gateway traffic.
+    \item \textbf{Physical Embedded Platform Benchmarking:} Deploying the integrated decision pipeline on constrained ARM and NVIDIA Jetson edge platforms to evaluate physical thermal, cache, and hardware-accelerated inference profiles.
+    \item \textbf{Safe Live Actuation and Network Enforcement:} Implementing and stress-testing dynamic firewall filtering rules and socket throttling in real-time gateway kernels.
+    \item \textbf{Controlled Online Adaptation and Deception:} Developing safe, drift-aware model updating protocols that guard against catastrophic forgetting and adversarial poisoning, alongside evaluating dynamic honeypot interactions.
+    \item \textbf{Broader Environmental and Protocol Validation:} Extending contextual consensus evaluation across multi-vendor IoT deployments and diverse communication protocols (e.g., Zigbee, Z-Wave, BLE).
+\end{enumerate}

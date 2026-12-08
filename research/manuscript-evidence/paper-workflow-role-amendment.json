@@ -1,0 +1,37 @@
+{
+  "amendment_id": "PAPER-WORKFLOW-AMENDMENT-20260820-001",
+  "record_kind": "manuscript_workflow_role_amendment",
+  "schema_version": "1.0.0",
+  "decision_date": "2026-08-20",
+  "decision_type": "TOOL_ROLE_REALLOCATION",
+  "human_authorized": true,
+  "previous_drafting_engine": "Claude Free",
+  "previous_review_layer": "ChatGPT",
+  "new_drafting_engine": "Antigravity",
+  "new_audit_layer": "Antigravity Source-Backed Self-Audit",
+  "reason": "Simplify manuscript execution and unify evidence packaging, drafting, verification, and repository artifacts within one controlled workflow while preserving strict scientific governance, frozen research immutability, and Overleaf canonical status.",
+  "governance_guarantees": {
+    "scientific_methodology_changed": false,
+    "research_results_changed": false,
+    "rq_states_changed": false,
+    "claim_strength_rules_changed": false,
+    "block_state_discipline_changed": false,
+    "literature_verification_requirements_changed": false,
+    "abstract_last_rule_binding": true,
+    "overleaf_remains_canonical": true
+  },
+  "amended_workflow_chain": [
+    "REPOSITORY / FROZEN EVIDENCE",
+    "ANTIGRAVITY EVIDENCE PACK",
+    "ANTIGRAVITY MANUSCRIPT BLOCK DRAFT",
+    "ANTIGRAVITY SOURCE-BACKED SCIENTIFIC AUDIT",
+    "ANTIGRAVITY CORRECTION",
+    "LOCAL NON-CANONICAL LATEX STAGING",
+    "OVERLEAF",
+    "FINAL HUMAN / SUPERVISOR REVIEW"
+  ],
+  "retained_historical_artifacts": {
+    "claude_prompts_directory": "research/manuscript-evidence/claude-prompts/",
+    "role": "LEGACY_CONSTRAINED_DRAFTING_SPECIFICATIONS"
+  }
+}

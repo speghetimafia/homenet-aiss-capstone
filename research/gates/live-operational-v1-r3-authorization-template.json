@@ -1,0 +1,46 @@
+{
+  "schema": "R3_LIVE_SOURCE_AUTHORIZATION_V1",
+  "status": "BLOCKED_NOT_AUTHORIZED",
+  "experiment_id": null,
+  "commit_sha": "a99a4d78abf80eb9c750da346819db0dfe5c10e3",
+  "r3_authorized": false,
+  "operator": null,
+  "approved_at_utc": null,
+  "resource_identities": {
+    "host_namespace_inode": null,
+    "source_namespace_inode": null,
+    "receiver_namespace": "hn-aiss-receiver",
+    "receiver_interface": "ha-r0",
+    "source_ipv4": "10.250.42.10",
+    "destination_ipv4": "10.250.42.20"
+  },
+  "capture": {
+    "interface": null,
+    "bpf_filter": "ip and icmp and src host 10.250.42.10 and dst host 10.250.42.20",
+    "max_duration_seconds": 30,
+    "capture_binary": null,
+    "capture_binary_sha256": null,
+    "capture_library": null,
+    "capture_timestamp_origin": "UNKNOWN",
+    "kernel_drop_counter": "UNKNOWN"
+  },
+  "watchdog": {
+    "identity": null,
+    "absolute_expiry_utc": null,
+    "receipt_sha256": null
+  },
+  "action_scope": {
+    "stage_a": "PASSIVE_OBSERVATION_ONLY",
+    "stage_b": "NOT_AUTHORIZED",
+    "ttl_seconds": null,
+    "rollback_procedure": null
+  },
+  "host_baselines": {
+    "namespace_snapshot_sha256": null,
+    "routes_snapshot_sha256": null,
+    "firewall_snapshot_sha256": null
+  },
+  "failure_stop_conditions_reviewed": false,
+  "evidence_directory": null,
+  "notes": "Template only. A completed immutable approval is required before any namespace or capture operation."
+}

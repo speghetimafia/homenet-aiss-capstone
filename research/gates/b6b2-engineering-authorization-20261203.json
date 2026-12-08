@@ -1,0 +1,46 @@
+{
+  "record_id": "B6B2-ENGINEERING-AUTHORIZATION-20261203-001",
+  "record_type": "SCOPED_ENGINEERING_AUTHORIZATION",
+  "status": "AUTHORIZED_ENGINEERING_SCOPE_REVIEW_PENDING",
+  "authorized_by": "Project owner (operator directive supplied in task)",
+  "reviewer": null,
+  "authorization_timestamp_utc": "2026-12-03T21:06:44Z",
+  "authorization_scope": {
+    "baseline_commit": "e779644f2a3c5be043a8b576b34e4f240075793a",
+    "branch": "recovery/live-integration-gated",
+    "allowed": [
+      "Implement a versioned packet-to-115 engineering adapter from B5 PacketMetadata and B6-B1 stream primitives",
+      "Build deterministic fixture/replay vectors and independent rootless tests",
+      "Record unresolved semantic differences and provenance",
+      "Prepare a future S8 authorization package without executing it"
+    ],
+    "excluded": [
+      "Canonical LIVE_SOURCE_QUALIFIED status",
+      "Frozen IF/AE inference or threshold changes",
+      "Live packet capture, sudo/root, namespaces, traffic generation or firewall operations",
+      "S8 worker activation, containment, model training or tuning",
+      "Changes to frozen findings, datasets, manuscript edits or sealed evidence"
+    ]
+  },
+  "protected_artifacts": {
+    "b6a_lock_sha256": "2880a07093fcb2bad143948f2aee35d54e51197b6f4f819f5f107fa953ab4de8",
+    "b6a_matrix_sha256": "441f2fa2ff4631283157c88d483d5bb515368b9c1b9c28da6d75acdfee42197e",
+    "b6b1_contract_sha256": "c770202760a848448593fa7ccb16b989429b700193367783cb2c933ca60b1b64",
+    "reference_commits": {
+      "afterimage": "28a654b5813936380d264c0934136efda672174a",
+      "netstat": "f3cef35c8aff2ca1e6d96bc56fd3901576f73bb0"
+    }
+  },
+  "acceptance": {
+    "required": [
+      "115 ordered names match the governed schema digest",
+      "Malformed, missing, out-of-order and mixed-session inputs fail closed",
+      "Engineering vectors are deterministic and carry explicit unresolved semantics",
+      "Historical B6-B1 absence test remains reproducible with HOMENET_AISS_COMPATIBILITY_PHASE=B6B1",
+      "No live inference or network-action path is reachable from the adapter"
+    ],
+    "failure_action": "Mark B6-B2 semantic qualification NO-GO and do not connect the adapter to frozen models",
+    "rollback": "Remove only the new adapter/tests/docs and retain this authorization and all historical evidence"
+  },
+  "expiry_and_review": "Expires when this branch is superseded or before any live capture/model/S8 operation; named independent reviewer and a new authorization record are required for promotion."
+}

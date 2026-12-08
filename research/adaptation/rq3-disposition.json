@@ -1,0 +1,181 @@
+{
+  "record_id": "rq3-disposition-00",
+  "record_kind": "rq3_disposition",
+  "schema_version": "1.0.0",
+  "record_version": 2,
+  "artifact_status": "NON-FINAL",
+  "claim_status": "provisional",
+  "contract_status": "proposed",
+  "engineering_acceptance_status": "pending",
+  "research_gate_status": "pending",
+  "hypothesis_outcome": "not_evaluated",
+  "decision_evidence": {
+    "engineering_acceptance": [],
+    "research_gate": [],
+    "hypothesis": []
+  },
+  "gate_ref": "RQ3-SAFETY-GATE-00",
+  "rq3_status": "provisional",
+  "adaptation_contract_status": "inactive_deferred_proposed",
+  "proposed_disposition": "deferred",
+  "approval_ref": "RQ3-GATE-00",
+  "task3_scope": "Plan 00-05 Task 3 proposes an evidence-based RQ3 deferral for Plan 00-06 human approval. It does not approve the RQ3 gate, safety gate, hypothesis, implementation, experiment, or paper claim.",
+  "proposal_summary": {
+    "proposal_status": "pending_plan_00_06_human_approval",
+    "proposed_disposition": "deferred",
+    "rationale": "The reviewed literature leaves only a narrow possible RQ3 residue, while the current contracts do not yet provide a leakage-safe held-out adaptation target, selected adaptation component, or capstone-feasible reproducible experiment chain.",
+    "not_a_claim": "This proposed deferral is a methodology-control decision for review, not evidence that H3 is false and not evidence that deception/adaptation is scientifically impossible."
+  },
+  "literature_boundary": {
+    "broad_novelty_retired_for": [
+      "IoT honeypots",
+      "adaptive honeypots",
+      "deception orchestration",
+      "continual IDS",
+      "honeypot data used for ML",
+      "deception plus containment"
+    ],
+    "bounded_possible_residue": "confirmed malicious or deception-derived evidence -> separate adaptation component -> leakage-safe held-out evaluation -> benign-safety check",
+    "novelty_claim_status": "not_claimed",
+    "rq3_survival_status": "not_proposed_to_survive_in_current_phase0_contract"
+  },
+  "evidence_refs": {
+    "research_position_refs": [
+      "RQ3",
+      "H3",
+      "C-SECONDARY-2",
+      "GAP-0005"
+    ],
+    "nearest_work_refs": [
+      "NW-0010",
+      "NW-0011",
+      "NW-0012",
+      "NW-0013",
+      "NW-0014"
+    ],
+    "novelty_threat_refs": [
+      "NT-0018",
+      "NT-0019",
+      "NT-0020",
+      "NT-0021",
+      "NT-0022",
+      "NT-0023",
+      "NT-0024"
+    ],
+    "split_refs": [
+      "SPLIT-IOT23-V2-PROPOSED-001",
+      "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+      "LEAK-IOT23-ADAPTATION",
+      "UR-MAP-IOT23-RQ3-VARIANT-001"
+    ],
+    "evaluation_refs": [
+      "ABL-RQ3-DECEPTION-PRESENCE-001",
+      "ABL-RQ3-ADAPTATION-PRESENCE-001",
+      "UR-EVAL-RQ3-CONDITIONAL-001",
+      "UR-EVAL-ADAPTATION-MECHANISM-001"
+    ],
+    "safety_refs": [
+      "RQ3-SAFETY-GATE-00",
+      "CM-CONTROLLED-REPLAY-001",
+      "MAL-EVID-CTRL-REPLAY-001",
+      "ADAPT-BARRIER-RQ3-001",
+      "DECEPTION_EVIDENCE_PROVIDER_INTERFACE"
+    ]
+  },
+  "survival_predicates_status": [
+    {
+      "predicate_id": "D27-LITERATURE-UNRESOLVED-QUESTION",
+      "status": "partially_satisfied_bounded_residue_only",
+      "note": "Plan 00-02 retired broad novelty around honeypots, adaptive honeypots, continual IDS, honeypot-derived ML, and deception plus containment. It preserved only a narrow possible residue around confirmed adversarial/deception evidence feeding a separate adaptation component with leakage-safe held-out evaluation and benign-safety checks."
+    },
+    {
+      "predicate_id": "D27-LEAKAGE-SAFE-REPRODUCIBLE-DESIGN",
+      "status": "not_satisfied_critical_blocker",
+      "note": "No approved genuine held-out family, variant, scenario, or equivalent protected unit currently supports an RQ3 before/after adaptation evaluation. Random row or flow splits are prohibited for this purpose."
+    },
+    {
+      "predicate_id": "D27-CAPSTONE-SCOPE-FEASIBILITY",
+      "status": "not_satisfied",
+      "note": "A credible RQ3 implementation would require confirmed-malicious provenance, a locked held-out target, adaptation component selection, adaptation baselines, benign false-containment checks, rollback/rejection rules, and additional resource evidence beyond the current capstone-safe Phase 0 path."
+    },
+    {
+      "predicate_id": "D27-REPRODUCIBILITY-FEASIBILITY",
+      "status": "partially_satisfied_but_blocked",
+      "note": "The evidence-ledger structure can preserve provenance, but RQ3 lacks locked dataset/split/adaptation-component/config details needed for a reproducible publication-grade run."
+    },
+    {
+      "predicate_id": "D27-SAFETY-FEASIBILITY",
+      "status": "satisfied_as_contract_pending_approval",
+      "note": "The isolated-testbed, topology, action-semantics, and data-zone contracts define a reviewable safety boundary, but this does not approve runtime testing or resolve RQ3."
+    }
+  ],
+  "deferral_reasons": [
+    {
+      "reason_id": "DEF-RQ3-HOLDOUT-001",
+      "category": "leakage_safe_holdout",
+      "status": "critical_blocker",
+      "evidence_refs": [
+        "UR-SPLIT-IOT23-RQ3-HOLDOUT-001",
+        "LEAK-IOT23-ADAPTATION",
+        "UR-MAP-IOT23-RQ3-VARIANT-001"
+      ],
+      "reason": "The current split and mapping contracts do not yet identify an approved held-out attack family, variant, scenario, device, or equivalent unit that can remain outside training, threshold selection, feature selection, policy tuning, adaptation evidence, and adaptation-mechanism selection."
+    },
+    {
+      "reason_id": "DEF-RQ3-COMPONENT-001",
+      "category": "adaptation_component",
+      "status": "critical_blocker",
+      "evidence_refs": [
+        "UR-EVAL-ADAPTATION-MECHANISM-001",
+        "adaptation-contract-00.candidate_adaptation_component"
+      ],
+      "reason": "Selecting a threshold, secondary attack-memory model, ensemble weighting, response-policy update, continual-learning path, or other adaptation component now would overcommit methodology before the held-out design and comparator requirements are locked."
+    },
+    {
+      "reason_id": "DEF-RQ3-CONFIRMATION-001",
+      "category": "confirmed_malicious_evidence",
+      "status": "blocking_if_reopened",
+      "evidence_refs": [
+        "CM-CONTROLLED-REPLAY-001",
+        "MAL-EVID-CTRL-REPLAY-001"
+      ],
+      "reason": "A deterministic controlled-replay confirmation route exists as a tracer, but a final deception or adversarial evidence source, session schema, label authority, and consuming adaptation run are not approved."
+    },
+    {
+      "reason_id": "DEF-RQ3-SCOPE-001",
+      "category": "capstone_scope",
+      "status": "critical_blocker",
+      "evidence_refs": [
+        "NW-0010",
+        "NW-0011",
+        "NW-0012",
+        "NW-0013",
+        "NW-0014",
+        "UR-EVAL-RQ3-CONDITIONAL-001"
+      ],
+      "reason": "Keeping RQ3 as a research-ready contribution would add a second full experiment chain on top of RQ1/RQ2: deception evidence capture, provenance, adaptation, no-leakage held-out replay, adaptation baselines, benign degradation testing, and edge-resource evidence."
+    }
+  ],
+  "methodology_impact": {
+    "rq3": "remains_provisional_until_plan_00_06",
+    "h3": "not_evaluated",
+    "c_secondary_2": "not_retained_as_phase0_locked_contribution",
+    "phase0_gate": "pending",
+    "rq1_rq2_effect": "unaffected_by_rq3_deferral_proposal"
+  },
+  "implementation_impact": {
+    "deception_implementation": "blocked_as_research_ready_rq3_work",
+    "adaptation_implementation": "blocked",
+    "network_control_implementation": "not_unlocked",
+    "future_reopen_condition": "Plan 00-06 or a later approved methodology change must resolve held-out design, confirmation, adaptation component, baselines, benign-safety criteria, and feasibility before implementation."
+  },
+  "paper_claim_impact": {
+    "allowed": "The manuscript may describe RQ3 as deferred or future work only after Plan 00-06 human approval.",
+    "prohibited": "Do not claim H3 support, RQ3 validation, deception/adaptation contribution, or publication-grade RQ3 evidence from this artifact."
+  },
+  "downstream_effect": {
+    "if_plan_00_06_approves_deferral": "Deception/adaptation research-ready implementation remains blocked; Phase 5 treats the direction as deferred or future work unless a later approved research change reopens it.",
+    "if_plan_00_06_rejects_deferral": "RQ3 must not proceed until the critical blockers are resolved and D-28 through D-36 are completed without leakage or scope overreach.",
+    "current_task3_effect": "No downstream implementation, research gate approval, safety approval, hypothesis support, or paper claim is unlocked."
+  }
+}

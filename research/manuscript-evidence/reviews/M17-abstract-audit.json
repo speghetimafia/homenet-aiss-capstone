@@ -1,0 +1,51 @@
+{
+  "audit_id": "M17-ABSTRACT-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "J01",
+  "target_section": "Abstract",
+  "draft_file": "research/manuscript-evidence/drafts/M17-abstract.tex",
+  "audited_git_sha": "e21a85b53a740072f63afd951ba693643fcd471a",
+  "governing_evidence": [
+    "claim-registry.json",
+    "research/gates/rq1-gate-closure.json",
+    "research/gates/rq2-gate-closure.json",
+    "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "audited_claims": [
+    {
+      "claim_id": "M17-CLM-01",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Evaluating Isolation Forest and Autoencoder models across nine commercial IoT device classes from the N-BaIoT benchmark under a leakage-controlled split protocol demonstrates that simple logical OR ensemble fusion is strictly Pareto-dominated by standalone Autoencoders at the primary operating threshold (q = 0.01, Macro-F1 = 0.816423 +/- 0.010233, Macro-FPR = 0.0097; OR Macro-FPR = 0.0162).",
+      "evidence_source": "research/gates/rq1-gate-closure.json",
+      "metric_evaluated": "RQ1 abstract summary numbers",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M17-CLM-02",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Incorporating inter-model agreement as an uncalibrated policy-gating signal within a matched contextual response policy reduces unnecessary benign blocking (Delta UCR = -0.00322 +/- 0.00004, per-seed matched-null p approx 0.00050), while exhibiting zero difference in measured attack containment across 80 evaluation strata.",
+      "evidence_source": "research/gates/rq2-gate-closure.json",
+      "metric_evaluated": "RQ2 abstract summary numbers",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M17-CLM-03",
+      "claim_type": "SYNTHESIS",
+      "sentence_text": "Systems characterization on an x86_64 host establishes a single-worker saturation transition bracketed between tested 50 and 60 records/s load points.",
+      "evidence_source": "research/findings/rq4/RQ4-FINDING-FREEZE-20260820-001.json",
+      "metric_evaluated": "RQ4 abstract summary numbers",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_proven_or_guaranteed_claims": true,
+    "no_production_ready_assertions": true,
+    "no_uncalibrated_confidence_claims": true,
+    "no_preservation_terms": true,
+    "no_live_inference_overreach": true
+  },
+  "overall_audit_summary": "Block M17 passes source-backed scientific audit. Abstract accurately summarizes the problem, method, primary RQ1/RQ2/RQ4 metrics, and bounded conclusions in 228 words."
+}

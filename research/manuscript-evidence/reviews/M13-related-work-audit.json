@@ -1,0 +1,86 @@
+{
+  "audit_id": "M13-RELATED-WORK-AUDIT-20260820-001",
+  "record_kind": "manuscript_block_scientific_audit",
+  "schema_version": "1.0.0",
+  "audited_block_id": "B01-B06",
+  "target_section": "Section 2: Related Work",
+  "draft_file": "research/manuscript-evidence/drafts/M13-related-work.tex",
+  "audited_git_sha": "6391c8184c2310930eb44940d19ab0caf2081171",
+  "governing_evidence": [
+    "research/manuscript-evidence/verified-bibliography.bib",
+    "research/manuscript-evidence/related-work-gap-matrix.md",
+    "research/manuscript-evidence/literature-readiness-audit.json"
+  ],
+  "audit_date": "2026-08-20",
+  "audit_disposition": "PASS",
+  "verified_citations_checked": [
+    "meidan2018nbaiot",
+    "mirsky2018kitsune",
+    "raza2013svelte",
+    "arnaboldi2021review",
+    "liu2008isolation",
+    "ortega2025dif",
+    "sharmila2023qae",
+    "reis2025edge",
+    "bachar2026hybrid",
+    "wang2022icdf",
+    "stakhanova2012towards",
+    "shamelisendi2014arito",
+    "shamelisendi2018dynamic",
+    "nejat2017adaptive",
+    "kholidy2021autonomous",
+    "hamad2024react",
+    "gelenbe2020iot",
+    "almalwi2026safety",
+    "massaro2023towards",
+    "guan2023honeyiot",
+    "guan2025cyberphysical",
+    "chamotra2026sage",
+    "varnaseri2026qcowrie",
+    "wushishi2026d3o",
+    "prasath2022analysis",
+    "wahab2022intrusion",
+    "banerjee2026quantifying"
+  ],
+  "audited_claims": [
+    {
+      "claim_id": "M13-CLM-01",
+      "claim_type": "LITERATURE",
+      "sentence_text": "Meidan et al. established the feasibility of deploying per-device deep autoencoders on the N-BaIoT benchmark... Mirsky et al. introduced Kitsune, an ensemble of lightweight autoencoders...",
+      "evidence_source": "meidan2018nbaiot, mirsky2018kitsune",
+      "metric_evaluated": "Foundational per-device autoencoder literature attribution",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M13-CLM-02",
+      "claim_type": "LITERATURE",
+      "sentence_text": "Ortega et al. developed Discretized-Isolation Forest (D-IF)... Sharmila and Nagapadma evaluated 8-bit quantized autoencoders (QAE)...",
+      "evidence_source": "ortega2025dif, sharmila2023qae",
+      "metric_evaluated": "Lightweight IF and quantized AE literature attribution",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M13-CLM-03",
+      "claim_type": "DESIGN",
+      "sentence_text": "In HomeNet-AiSS, we establish an explicit conceptual distinction between ensemble detector fusion... and model agreement used as an uncalibrated policy reliability signal.",
+      "evidence_source": "research/manuscript-evidence/related-work-gap-matrix.md",
+      "metric_evaluated": "Ensemble fusion vs consensus gating distinction",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "M13-CLM-04",
+      "claim_type": "DESIGN",
+      "sentence_text": "In HomeNet-AiSS, online self-learning, threshold adaptation, and dynamic honeypot deception were formally classified as deferred scope (Phase 00 governance) to prevent non-stationary evaluation confounding and preserve baseline detector reproducibility.",
+      "evidence_source": "research/gates/research-scope-completion-decision.json",
+      "metric_evaluated": "Deception/adaptation positioning as deferred scope",
+      "status": "PASS"
+    }
+  ],
+  "prohibited_claim_checks": {
+    "no_unverified_citation_keys": true,
+    "no_unsupported_superiority_claims": true,
+    "no_exhaustive_novelty_overclaims": true,
+    "no_calibrated_confidence_assertions": true
+  },
+  "overall_audit_summary": "Block M13 passes source-backed scientific audit. All 27 citations match verified BibTeX entries in verified-bibliography.bib, gap statements follow cautious framing, and deferred scopes are accurately presented."
+}

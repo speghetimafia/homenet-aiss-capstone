@@ -1,0 +1,838 @@
+% =========================================================================
+% HomeNet-AiSS: Complete Self-Contained Manuscript
+% Canonical Transfer Package for Springer Nature Overleaf Project
+% Governance: PAPER-WORKFLOW-AMENDMENT-20260820-001
+% Status: SCIENTIFIC_REVIEWED (Ready for Overleaf Integration)
+% =========================================================================
+
+\documentclass[default,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\raggedbottom
+
+\begin{document}
+
+\title[HomeNet-AiSS Empirical Evaluation]{Context-Aware IoT Intrusion Response via Lightweight Detector Consensus: An Empirical Edge-Oriented Evaluation}
+
+\abstract{
+Deploying automated intrusion response systems on residential edge gateways introduces an acute operational dilemma: aggressive containment of anomalous traffic risks disrupting critical smart-home devices upon false alarms, whereas delayed mitigation permits rapid botnet propagation. This paper presents an empirical evaluation of HomeNet-AiSS, a modular edge security framework that pairs lightweight per-device anomaly detection with contextual response policies and discrete inter-model consensus. Evaluating Isolation Forest and Autoencoder models across nine commercial IoT device classes from the N-BaIoT benchmark under a leakage-controlled split protocol demonstrates that simple logical OR ensemble fusion is strictly Pareto-dominated by standalone Autoencoders at the primary operating threshold ($q = 0.01$, $\text{Macro-F1} = 0.816423 \pm 0.010233$, $\text{Macro-FPR} = 0.0097$; OR $\text{Macro-FPR} = 0.0162$). However, incorporating inter-model agreement as an uncalibrated policy-gating signal within a matched contextual response policy reduces unnecessary benign blocking ($\Delta\text{UCR} = -0.00322 \pm 0.00004$, per-seed matched-null $p \approx 0.00050$), while exhibiting zero difference in measured attack containment across 80 evaluation strata. Systems characterization on an x86\_64 host establishes a single-worker saturation transition bracketed between tested 50 and 60 records/s load points. These findings show that, under the governed controlled-context offline evaluation, detector agreement was more useful as a response-policy gating signal than as hard detector fusion, reducing unnecessary $\text{BLOCK\_CONTAIN}$ actions while the measured attack-containment-rate difference remained zero.
+}
+
+\keywords{IoT Security, Intrusion Detection, Anomaly Detection, Isolation Forest, Autoencoders, Context-Aware Mitigation, Detector Consensus}
+
+\maketitle
+
+
+\section{Introduction}\label{sec:introduction}
+
+The proliferation of consumer Internet of Things (IoT) devices in residential environments has introduced acute cybersecurity challenges. Commodity smart-home devices---ranging from IP security cameras and smart doorbells to environmental sensors and connected appliances---frequently suffer from firmware vulnerabilities, weak authentication defaults, and infrequent patch lifecycles. Consequently, compromised smart-home networks have become primary staging grounds for large-scale botnets, such as Mirai and BASHLITE/Gafgyt, which execute distributed denial-of-service (DDoS) campaigns, network reconnaissance, and local credential brute-forcing \citep{meidan2018nbaiot}.
+
+\subsection{The False-Alarm Containment Dilemma on Edge Gateways}\label{subsec:intro_dilemma}
+
+Deploying intrusion detection and response systems directly on residential edge gateways presents a fundamental operational dilemma. Edge routers operate under stringent CPU, memory, and thermal constraints, rendering heavyweight deep learning models or enterprise-grade security information and event management (SIEM) pipelines computationally infeasible \citep{ortega2025dif, sharmila2023qae}. While lightweight unsupervised anomaly detectors---such as Isolation Forests \citep{liu2008isolation} and shallow Autoencoders \citep{meidan2018nbaiot}---can execute within edge resource budgets, they inevitably generate false-positive alarms on non-stationary or bursty benign traffic.
+
+In traditional Network Intrusion Detection Systems (NIDS), detection is treated as an isolated classification task, and automated mitigations, when enabled, typically enforce coarse binary blocking (e.g., dropping all traffic from an alerting IP address). In residential environments, however, false-positive containment carries a severe operational penalty: immediately severing network access to critical IoT devices (such as smart door locks, baby monitors, or surveillance cameras) degrades system availability and disrupts user workflows. Conversely, failing to contain active malware allows rapid lateral infection across the local subnet.
+
+\subsection{Research Objectives and Governed Scope}\label{subsec:intro_objectives}
+
+To investigate whether lightweight multi-model consensus can mitigate this trade-off, this paper presents an empirical evaluation of \textbf{HomeNet-AiSS} (Automated IoT Security System for Home Networks). HomeNet-AiSS investigates whether combining complementary anomaly detectors with environmental context and discrete inter-model agreement can reduce unnecessary containment disruption on benign traffic, while quantifying the associated change in attack containment and action severity.
+
+We formulate and evaluate four concrete research questions under strict repository governance:
+\begin{enumerate}
+    \item \textbf{RQ1 (Detection vs. Resource Trade-offs):} \emph{How do retained lightweight anomaly-detector families (Isolation Forest, Autoencoder, and logical ensemble fusion) compare empirically in detection performance and computational cost under a reproducible home-IoT dataset and leakage-controlled split contract?}
+    \textbf{Outcome:} Closed ($H_1$ Not Supported; standalone Autoencoders strictly dominate logical OR ensembles at the primary operating threshold).
+    \item \textbf{RQ2 (Contextual Response and Consensus Gating):} \emph{Under a reproducible constrained home-IoT setting, does adding an explicitly uncalibrated detector-consensus signal to a matched contextual response policy reduce unnecessary containment, and what effect does it have on attack containment and action severity?}
+    \textbf{Outcome:} Closed ($H_2$ Supported under controlled offline evaluation scope; $\Delta\text{UCR} = -0.00322 \pm 0.00004$, per-seed matched-null $p \approx 0.00050$, with no difference in attack containment rate observed in the governed evaluation across 80 strata).
+    \item \textbf{RQ3 (Online Self-Learning and Dynamic Deception):} \emph{Can closed-loop feedback from dynamic honeypot interactions safely update anomaly thresholds and detector models post-deployment?}
+    \textbf{Outcome:} Formally Deferred (\texttt{DEFERRED\_PHASE00}; deferred to protect baseline stability and prevent non-stationary evaluation confounding).
+    \item \textbf{RQ4 (Systems Operating Envelope):} \emph{What throughput, latency, worker memory footprint, queue backlog, and input-record drop loss envelope does the integrated single-worker decision pipeline exhibit under controlled synthetic offered workloads on a verified x86\_64 host?}
+    \textbf{Outcome:} Closed with Frozen Findings ($H_5$ descriptive characterization; empirical saturation transition bracketed between tested 50 and 60 records/s load points, descriptive completion plateau of 57–58 records/s).
+\end{enumerate}
+
+To maintain scientific integrity, we explicitly declare experimental boundaries: physical NVIDIA Jetson embedded benchmarking is deferred due to hardware unavailability (\texttt{DEFERRED\_HARDWARE\_UNAVAILABLE}), and systems evaluations characterize the single-worker decision core queue replay envelope on a tested x86\_64 host rather than live kernel packet filtering.
+
+\subsection{Summary of Contributions}\label{subsec:intro_contributions}
+
+The primary contributions of this work are:
+\begin{enumerate}
+    \item \textbf{Leakage-Controlled Empirical Benchmark Comparison:} We present a rigorous, reproducible evaluation of per-device Isolation Forest and Autoencoder models across 9 commercial IoT device classes from the N-BaIoT benchmark, governed by a strict source-order contiguous split protocol ($333,556$ train, $111,183$ validation, $111,193$ benign test, and $6,506,674$ attack test records across 80 strata).
+    \item \textbf{Formulation and Evaluation of Consensus-Gated Response Policies:} We formulate a matched contextual response framework ($P_0, P_1, P_2$) that incorporates discrete inter-model agreement ($C \in \{0, 1\}$) as an uncalibrated reliability proxy, showing a reduction in unnecessary $\text{BLOCK\_CONTAIN}$ actions under the governed controlled contexts (supported by per-seed matched-null testing and moving block bootstrap intervals), while the measured attack-containment-rate difference was zero in the evaluated benchmark.
+    \item \textbf{Reporting and Analysis of a Negative Detector-Fusion Result:} We report and analyze the observed negative logical-fusion result where logical OR combination between Isolation Forests and Autoencoders is strictly Pareto-dominated by standalone Autoencoders at the primary operating threshold ($q=0.01$), examining why multi-detector agreement functions as a policy demotion gate despite failing as an accuracy booster.
+    \item \textbf{Systems Operating Envelope Characterization:} We benchmark the single-worker decision core across 360 valid experimental conditions (8 offered loads $\times$ 9 devices $\times$ 5 repetitions), establishing the observed systems envelope and backlog behavior across the tested 50–60 records/s transition bracket on a verified x86\_64 host platform.
+\end{enumerate}
+
+\section{Related Work}\label{sec:related_work}
+
+The design of HomeNet-AiSS intersects several active domains in network security and embedded systems: (i) lightweight unsupervised anomaly detection for IoT devices, (ii) tree-based and neural normality modeling, (iii) multi-model fusion and reliability signaling, (iv) contextual and risk-aware automated response, (v) cyber deception and continual learning, and (vi) edge systems evaluation. Table~\ref{tab:related_work_comparison} provides a comparative synthesis of representative prior works across these dimensions.
+
+\begin{table}[htbp]
+\caption{Comparative analysis of representative prior works across detection paradigms, contextual inputs, response policies, consensus signaling, and edge evaluation.}\label{tab:related_work_comparison}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{\extracolsep{\fill}}}
+\toprule
+System / Reference & Anomaly Detector & Contextual Signals & Response Policy & Reliability / Consensus & Edge Evaluation \\
+\midrule
+N-BaIoT \citep{meidan2018nbaiot} & Deep Autoencoders & None & Detection only & None & Offline runtime \\
+Kitsune \citep{mirsky2018kitsune} & Autoencoder Ensemble & None & Detection only & Ensemble error & Raspberry Pi \\
+D-IF \citep{ortega2025dif} & Discretized IF & None & Detection only & None & Cortex-M MCU \\
+QAE \citep{sharmila2023qae} & Quantized AE & None & Detection only & None & Raspberry Pi \\
+Edge AI \citep{reis2025edge} & Hybrid IF + LSTM-AE & Sensor context & Alerting only & Hybrid score & Jetson Nano \\
+Hybrid IF-AE \citep{bachar2026hybrid} & AE + IF Stacking & None & Detection only & Feature fusion & Scalability analysis \\
+Dynamic IRS \citep{shamelisendi2018dynamic} & Incident alerts & Service graph, cost & Optimal selection & None & Enterprise server \\
+Safety RL \citep{almalwi2026safety} & DNN Threat Detector & Safety bounds & CMDP Shield & Uncertainty bounds & Sub-ms latency \\
+REACT \citep{hamad2024react} & IDS alerts & Vehicle state, cost & LP/SAW selection & None & Automotive ECU \\
+ICDF \citep{wang2022icdf} & Multi-model Ensemble & None & Rejection / deferral & Confidence interval & Distributed nodes \\
+D3O-IIoT \citep{wushishi2026d3o} & Dueling DQN & Risk state, telemetry & Deception \& isolation & None & Edge simulation \\
+\midrule
+\textbf{HomeNet-AiSS} & \textbf{IF + AE (Per-device)} & \textbf{Vulnerability ($V$), Criticality ($D$)} & \textbf{Consensus-Gated ($P_2$)} & \textbf{Discrete Agreement ($C$)} & \textbf{x86 Single-Worker Envelope} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Lightweight IoT Anomaly Detection}\label{subsec:rw_iot_anomaly}
+
+Early intrusion detection systems for constrained networks, such as SVELTE \citep{raza2013svelte}, focused on routing and topology inconsistency detection in 6LoWPAN networks. With the expansion of smart-home ecosystems and consumer IoT devices, researchers shifted toward behavioral network anomaly detection. Meidan et al. \citep{meidan2018nbaiot} established the feasibility of deploying per-device deep autoencoders on the N-BaIoT benchmark, demonstrating high detection accuracy against Mirai and BASHLITE botnet traffic. Mirsky et al. \citep{mirsky2018kitsune} introduced Kitsune, an ensemble of lightweight autoencoders (KitNET) operating on online stream statistics extracted via the AfterImage algorithm, demonstrating real-time anomaly scoring on resource-constrained hardware. However, as noted in comprehensive surveys on IoT evaluation methodologies \citep{arnaboldi2021review}, detection-oriented studies typically treat alert generation as the terminal pipeline stage without evaluating closed-loop mitigation trade-offs.
+
+\subsection{Isolation Forest and Autoencoder-Based Detection}\label{subsec:rw_detectors}
+
+Unsupervised anomaly detection in IoT settings has prominently leveraged two complementary algorithmic families: tree-based Isolation Forests \citep{liu2008isolation} and neural Autoencoders. To address memory and computational constraints on edge devices, Ortega et al. \citep{ortega2025dif} developed Discretized-Isolation Forest (D-IF), demonstrating that integer quantization and tree pruning substantially reduce compute overhead on embedded microcontrollers. In the neural domain, Sharmila and Nagapadma \citep{sharmila2023qae} evaluated 8-bit quantized autoencoders (QAE) on the RT-IoT2022 dataset, achieving significant model compression with minimal loss in reconstruction fidelity. Recent works have also explored hybrid configurations: Reis and Ser\^odio \citep{reis2025edge} combined Isolation Forests and LSTM Autoencoders for smart-home edge monitoring, while Bachar et al. \citep{bachar2026hybrid} combined autoencoder bottleneck feature extraction with Isolation Forest isolation trees. While these studies illustrate the algorithmic diversity of edge detectors, they do not evaluate multi-objective Pareto trade-offs encompassing latency, memory, and threshold-level false-positive containment.
+
+\subsection{Detector Fusion and Model Agreement}\label{subsec:rw_fusion_agreement}
+
+Ensemble techniques are widely deployed to improve classification robustness. In intrusion detection, classical ensemble approaches combine probabilistic outputs through voting, stacking, or weighted averaging \citep{bachar2026hybrid}. Beyond pure accuracy optimization, collaborative detection frameworks such as ICDF \citep{wang2022icdf} utilize confidence intervals and multi-model agreement to withhold classification decisions on ambiguous samples.
+
+In HomeNet-AiSS, we establish an explicit conceptual distinction between \emph{ensemble detector fusion} (e.g., combining binary outputs via logical OR/AND to generate a single alarm) and \emph{model agreement used as an uncalibrated policy reliability signal}. The reviewed literature establishes that while probabilistic ensemble calibration requires strong distributional assumptions often violated in non-stationary IoT streams, discrete model agreement ($C \in \{0, 1\}$) can be evaluated with sub-microsecond scalar rule latency and integrated directly into response policy logic.
+
+\subsection{Context-Aware and Risk-Aware Intrusion Response}\label{subsec:rw_contextual_response}
+
+Automated Intrusion Response Systems (IRS) have evolved from static rule-based tables to cost-sensitive and risk-aware optimization frameworks. Foundational models by Stakhanova et al. \citep{stakhanova2012towards}, Shameli-Sendi et al. \citep{shamelisendi2014arito, shamelisendi2018dynamic}, and Nejat and Kabiri \citep{nejat2017adaptive} formulated countermeasure selection as an optimization problem balancing attack damage cost against operational disruption cost. In cyber-physical and vehicle systems, Kholidy \citep{kholidy2021autonomous} and Hamad et al. \citep{hamad2024react} introduced asset-criticality-aware and operational-state-aware mitigation engines. In telecommunications and SDN-based IoT, Gelenbe et al. \citep{gelenbe2020iot} and Al Malwi et al. \citep{almalwi2026safety} developed closed-loop mitigation and safety-aware reinforcement learning shields to prevent disruptive containment. Furthermore, Massaro et al. \citep{massaro2023towards} highlighted the role of contextual vulnerability exposure in IoT risk scoring.
+
+The reviewed literature provides extensive theoretical foundations for risk-aware response; however, existing systems typically require complex linear programming solvers, complete dependency graphs, or calibrated uncertainty estimates. HomeNet-AiSS addresses the narrower, practical question of whether a lightweight, uncalibrated inter-model agreement signal can gate response severity in constrained residential routers under controlled contextual regimes.
+
+\subsection{Cyber Deception and Continual Learning}\label{subsec:rw_deception_adaptation}
+
+Dynamic cyber deception, including adaptive honeypots and Moving Target Defense (MTD), represents a promising avenue for engaging adversaries and collecting attack telemetry in IoT environments. Guan et al. \citep{guan2023honeyiot, guan2025cyberphysical}, Chamotra and Barbhuiya \citep{chamotra2026sage}, and Var Naseri et al. \citep{varnaseri2026qcowrie} demonstrated reinforcement-learning-driven honeypots that dynamically adapt interaction behaviors to prolong attacker engagement. In industrial IoT, Wushishi et al. \citep{wushishi2026d3o} formulated dueling deep Q-networks to orchestrate dynamic deception actions alongside node isolation.
+
+Simultaneously, continual learning frameworks for IoT intrusion detection \citep{prasath2022analysis, wahab2022intrusion} attempt to mitigate concept drift. However, recent empirical evaluations by Banerjee et al. \citep{banerjee2026quantifying} demonstrate that continual learning on constrained IoT devices faces severe catastrophic forgetting risks and stability-plasticity trade-offs. In HomeNet-AiSS, online self-learning, threshold adaptation, and dynamic honeypot deception were formally classified as deferred scope (Phase 00 governance) to prevent non-stationary evaluation confounding and preserve baseline detector reproducibility.
+
+\subsection{Resource-Constrained and Edge Security Evaluation}\label{subsec:rw_edge_evaluation}
+
+Evaluating intrusion response engines on constrained edge platforms requires measuring systems-level properties beyond theoretical algorithmic complexity. Prior works have profiled CPU utilization and memory footprints on single-board computers such as Raspberry Pi \citep{mirsky2018kitsune, sharmila2023qae} and NVIDIA Jetson modules \citep{reis2025edge}. However, the reviewed literature provides limited empirical characterizations of queue dynamics, buffer saturation thresholds, and record-drop dynamics under sustained synthetic load spikes. HomeNet-AiSS addresses this gap by formally establishing the single-worker systems operating envelope across offered loads ranging from 1 to 200 records/s on a verified x86\_64 host platform.
+
+\section{Dataset and Experimental Setup}\label{sec:dataset_setup}
+
+To evaluate lightweight anomaly detection and context-aware mitigation on realistic IoT network traffic, we utilize the widely studied N-BaIoT benchmark dataset (UCI Machine Learning Repository, DOI: \texttt{10.24432/C5RC8J}, archive hash SHA-256: \texttt{64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b}). The dataset encompasses network traffic captured from nine commercial IoT devices spanning four functional categories: doorbells (Danmini, Ennio), a smart thermostat (Ecobee), security cameras (Provision PT-737E, Provision PT-838, SimpleHome 1002b, SimpleHome 1003b), and baby/webcams (Philips B120N10, Samsung SNH-1011-N).
+
+\subsection{Feature Space and Behavioral Statistics}\label{subsec:feature_space}
+
+The benchmark represents traffic flows through 115 continuous statistical features extracted over five decaying time windows ($\Lambda \in \{100\text{ ms}, 500\text{ ms}, 1.5\text{ s}, 10\text{ s}, 1\text{ min}\}$). For each decay factor $\lambda = 1/\Lambda$, twenty-three stream statistics characterize packet counts, packet jitter, and bidirectional packet sizes across five aggregation scopes: outbound source host ($H$), source-destination IP pair ($H\text{-}D$), source-destination socket pair ($S\text{-}S$), socket-to-host pair ($S\text{-}D$), and socket-to-socket neighborhood jitter ($J$). All 115 features are retained in double-precision floating point (\texttt{float64}) matching verified schema hash \texttt{5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983}.
+
+\subsection{Partitioning and Leakage-Controlled Data Split}\label{subsec:partitioning}
+
+To preserve data hygiene and prevent optimistic evaluation bias, each device's benign traffic was partitioned into three contiguous subsets according to its original source recording order: a 60\% training partition ($333,556$ total records across 9 devices), a 20\% validation partition ($111,183$ records), and a 20\% benign final test partition ($111,193$ records), as detailed in Table~\ref{tab:dataset_population}. Shuffling across partitions was strictly prohibited to prevent data leakage between adjacent time slices. We designate this split protocol as \emph{source-order contiguous}; because raw benchmark CSV files omit authoritative per-record absolute timestamps, we avoid asserting temporal indexing beyond verified file-order contiguousness.
+
+All attack traffic---comprising 6,506,674 records spanning 80 attack source files across Mirai and BASHLITE attack vectors (including network scanning, SYN floods, ACK floods, UDP floods, UDPplain floods, combo floods, and junk connections)---was isolated entirely to the final evaluation test partition. Attack traffic was strictly excluded from detector training, autoencoder architecture selection, hyperparameter tuning, and decision threshold estimation.
+
+\begin{table}[htbp]
+\caption{Population breakdown of the 9-device N-BaIoT benchmark dataset across source-order contiguous benign partitions and attack evaluation strata.}\label{tab:dataset_population}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{\extracolsep{\fill}}}
+\toprule
+Device Name & Category & Benign Train (60\%) & Benign Val (20\%) & Benign Test (20\%) & Attack Strata (Files) & Attack Test Rows \\
+\midrule
+Danmini Doorbell & Doorbell & $29,917$ & $9,972$ & $9,973$ & 10 files & $978,418$ \\
+Ecobee Thermostat & Thermostat & $7,867$ & $2,623$ & $2,623$ & 10 files & $784,812$ \\
+Ennio Doorbell & Doorbell & $23,383$ & $7,794$ & $7,795$ & 8 files & $327,600$ \\
+Philips B120N10 & Baby Monitor & $105,142$ & $35,048$ & $35,047$ & 9 files & $946,881$ \\
+Provision PT-737E & Security Camera & $37,288$ & $12,429$ & $12,430$ & 9 files & $788,328$ \\
+Provision PT-838 & Security Camera & $59,109$ & $19,703$ & $19,703$ & 9 files & $788,328$ \\
+Samsung SNH-1011-N & Webcam & $31,288$ & $10,429$ & $10,430$ & 9 files & $340,317$ \\
+SimpleHome 1002b & Security Camera & $27,823$ & $9,274$ & $9,275$ & 8 files & $788,328$ \\
+SimpleHome 1003b & Security Camera & $11,739$ & $3,911$ & $3,917$ & 8 files & $763,662$ \\
+\midrule
+\textbf{Total Benchmark} & \textbf{9 Devices} & $\mathbf{333,556}$ & $\mathbf{111,183}$ & $\mathbf{111,193}$ & \textbf{80 Strata} & $\mathbf{6,506,674}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Preprocessing Protocol}\label{subsec:preprocessing}
+
+Feature preprocessing follows a strict out-of-sample transformation contract to ensure that no validation or test information leaks into the models:
+\begin{enumerate}
+    \item \textbf{Imputation:} Any infinite values are coerced to \texttt{NaN}. Feature-wise medians are computed exclusively on the per-device benign training partition. Missing or corrupted entries in validation and test partitions are imputed using these pre-computed training medians.
+    \item \textbf{Standardization:} A standard z-score normalization transformation (\texttt{StandardScaler}) is fitted strictly on the imputed benign training partition for each device. Validation and test vectors (both benign and attack) are scaled using the training-derived sample mean and sample standard deviation vectors. Robust scaling estimators (\texttt{RobustScaler}) were not employed.
+    \item \textbf{Dimensionality Preservation:} All 115 features are retained throughout preprocessing and model execution without dimensionality reduction or feature elimination.
+\end{enumerate}
+Table~\ref{tab:preprocessing_contract} summarizes the stage-by-stage data transformation and leakage boundaries.
+
+\begin{table}[htbp]
+\caption{Frozen data preprocessing contract, feature representation, and split isolation protocol.}\label{tab:preprocessing_contract}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{\extracolsep{\fill}}}
+\toprule
+Pipeline Stage & Operational Specification & Fitting Scope & Out-of-Sample Application \\
+\midrule
+Type Verification & 115 continuous features, \texttt{float64} & Fixed schema & All partitions verified \\
+Missing/Inf Coercion & Inf $\to$ NaN, median imputation & Benign train only & Benign val, benign test, attack test \\
+Feature Scaling & Standard z-score normalization (\texttt{StandardScaler}) & Benign train only & Benign val, benign test, attack test \\
+Dimensionality & Full 115 features retained & Unmodified & Zero feature elimination \\
+Split Structure & Per-device source-order contiguous (60/20/20) & Benign only & Attack traffic isolated to final test \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{HomeNet-AiSS System Architecture and Design}\label{sec:system_design}
+
+HomeNet-AiSS is designed as a modular, edge-oriented security framework for residential Internet of Things (IoT) gateways. Its primary objective is to evaluate whether lightweight unsupervised anomaly detection and inter-model consensus can guide graduated, context-aware intrusion response without imposing severe computational overhead or causing disruptive false-positive containment on benign smart-home traffic.
+
+The framework architecturally separates into three primary operational and engineering components: (i) the Passive Ingestion and Device Registry Layer, (ii) the Dual Anomaly Detection Pipeline, and (iii) the Contextual Consensus-Gated Decision Engine.
+
+\begin{figure}[htbp]
+\centering
+\input{fig1_system_architecture.tex}
+\caption{HomeNet-AiSS architecture and evaluated system boundary. The governed scientific experiments operate on precomputed 115-feature vectors; the current live ingestion component terminates before the unresolved exact packet-to-115-feature compatibility boundary.}\label{fig:system_architecture}
+\end{figure}
+
+\subsection{System Overview and Operational Decomposition}\label{subsec:system_overview}
+
+To maintain strict scientific transparency, we explicitly delineate between the \emph{offline scientific evaluation pipeline} (which governs the experimental findings for RQ1, RQ2, and RQ4) and the \emph{current live engineering components}:
+
+\begin{enumerate}
+    \item \textbf{Offline Scientific Evaluation Pipeline:} In the governed empirical experiments, the system processes precomputed 115-dimensional statistical feature vectors derived from the benchmark corpus. Standardized vectors pass through train-only median imputation and $z$-score standardization (\texttt{StandardScaler}), followed by parallel anomaly scoring under frozen Isolation Forest (IF) and Autoencoder (AE) models. Discrete inter-model consensus ($C$) is extracted, and the decision engine executes contextual response policies ($P_0, P_1, P_2$) against simulated device context ($V, D$).
+    \item \textbf{Current Live Engineering Components:} The repository's live ingestion increment implements passive packet capture, extracting packet metadata, session statistics, and local device registry mappings without network mutation. In parallel, a clean-room implementation of statistical primitives following the pinned AfterImage reference is maintained for primitive mathematical compatibility. Full live packet-to-115-feature extraction and end-to-end live detector inference remain an active engineering compatibility boundary and are not evaluated as a completed scientific result.
+\end{enumerate}
+
+\subsection{Edge Anomaly Detection Pipeline}\label{subsec:edge_detection_pipeline}
+
+The anomaly detection subsystem relies on lightweight, per-device normality models trained exclusively on benign traffic partitions:
+\begin{itemize}
+    \item \textbf{Tree-Based Partitioning:} An Isolation Forest ensemble ($100$ isolation trees) isolates anomalies via recursive random feature partitioning. The implemented score contract defines anomaly severity as $S_{\text{IF}}(x) = -\texttt{score\_samples}(x)$, where higher values correspond to greater anomaly severity.
+    \item \textbf{Neural Reconstruction:} A shallow PyTorch Autoencoder reconstructs expected normality patterns. The implemented score contract defines anomaly severity as the sample Mean Squared Error (MSE) across the 115 retained features:
+    \begin{equation}
+        S_{\text{AE}}(x) = \frac{1}{115} \sum_{j=1}^{115} (x_j - \hat{x}_j)^2.
+    \end{equation}
+    \item \textbf{Validation-Derived Quantile Thresholds:} Decision thresholds were derived independently for each governed device from benign validation scores at $q = 0.01$ (primary operating threshold) and $q = 0.05$ (secondary operating threshold). We emphasize that validation-derived thresholds provide pre-registered operational cutoffs rather than mathematical guarantees of exact out-of-sample false-positive rates.
+\end{itemize}
+
+\subsection{Contextual Decision and Mitigation Engine}\label{subsec:contextual_decision_engine}
+
+Rather than directly mapping binary anomaly flags to severe containment actions, HomeNet-AiSS decouples anomaly detection from response actuation through a contextual policy layer.
+
+The decision engine evaluates a state tuple $(A, V, D, C)$ at each evaluation epoch:
+\begin{itemize}
+    \item $A \in \{0, 1\}$ represents the primary anomaly indicator generated by the Isolation Forest detector at quantile threshold $q=0.01$.
+    \item $V \in \{0, 1\}$ represents the controlled vulnerability-exposure scenario variable ($\text{CTX\_LOW}: V=0$; $\text{CTX\_HIGH}: V=1$).
+    \item $D \in \{0, 1\}$ represents the operational criticality scenario variable ($\text{CTX\_LOW}: D=0$; $\text{CTX\_HIGH}: D=1$).
+    \item $R = V + D \in \{0, 1, 2\}$ denotes the composite environmental risk score ($\text{CTX\_LOW}: R=0$; $\text{CTX\_HIGH}: R=2$).
+    \item $C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}}) \in \{0, 1\}$ represents discrete inter-model consensus, serving as an uncalibrated reliability proxy.
+\end{itemize}
+
+The framework governs three contrasting response policies:
+\begin{enumerate}
+    \item \textbf{Anomaly-Only Baseline ($P_0$):} A traditional binary policy that immediately emits $\text{BLOCK\_CONTAIN}$ upon detecting an anomaly ($A=1$), ignoring environmental context and model agreement.
+    \item \textbf{Contextual Baseline ($P_1$):} Modulates mitigation severity according to composite environmental risk: low-risk anomalies ($R \le 1$) receive graduated rate limiting ($\text{RATE\_LIMIT}$), while high-risk anomalies ($R \ge 2$) receive $\text{BLOCK\_CONTAIN}$.
+    \item \textbf{Contextual Consensus-Gated Policy ($P_2$):} Incorporates model agreement as a demotion mechanism. When detectors disagree ($C=0$), the policy demotes the mitigation action by one severity tier ($R \ge 2 \to \text{RATE\_LIMIT}$; $R \le 1 \to \text{MONITOR}$), reducing false-positive disruption on benign traffic.
+\end{enumerate}
+
+Action severity is encoded analytically as $\text{MONITOR} = 0$, $\text{RATE\_LIMIT} = 1$, and $\text{BLOCK\_CONTAIN} = 2$. The governed policy emits semantic actions ($\text{MONITOR}, \text{RATE\_LIMIT}, \text{BLOCK\_CONTAIN}$). Live network enforcement is a later engineering phase and was not part of the evaluated RQ evidence.
+
+\subsection{Passive Traffic Ingestion and Device Registry}\label{subsec:ingestion_registry}
+
+The live ingestion increment implements Scapy \texttt{AsyncSniffer}-based passive ingestion across an operator-selected network interface and packet filter. The ingestion worker parses link-layer and network headers into structured \texttt{PacketMetadata}, tracks queue drop statistics, and maintains session accounting without modifying active network packets. The live ingestion increment currently produces packet metadata and device identity records; exact packet-to-frozen-115-feature routing remains under compatibility work.
+
+Device identity is managed via a local JSON registry containing verified attributes: observed MAC address, observed IP addresses, manufacturer hint, operator-assigned device class, mapping source, friendly name, device importance rating ($D$), vulnerability context ($V$), and operational status. We emphasize that local OUI heuristics provide operational identity tags; they do not establish exact hardware identity, operator classes do not imply frozen N-BaIoT model equivalence, and manufacturer hints do not represent live CVE/CVSS scanner evidence.
+
+\subsection{Clean-Room Feature Extraction and Compatibility Boundary}\label{subsec:compatibility_boundary}
+
+To explore live edge feasibility, the repository implements a clean-room statistical primitive engine following the pinned AfterImage reference semantics across the governed decay factors $\Lambda \in \{5, 3, 1, 0.1, 0.01\}$. The frozen N-BaIoT schema contains 115 columns across \texttt{MI\_dir}, \texttt{H}, \texttt{HH}, \texttt{HH\_jit}, and \texttt{HpHp} feature groups, but complete live packet-to-115 routing has not yet been validated.
+
+Mathematical parity of primitive update operators was formally verified against the reference implementation (\texttt{ymirsky/Kitsune-py}, commit \texttt{28a654b}): across 86 sequential event states and 674 scalar metric comparisons (Attempt~002), our implementation achieved numerical equivalence to the pinned upstream AfterImage reference under the predeclared tolerances ($\text{rtol}=10^{-12}, \text{atol}=10^{-12}$, maximum observed absolute error $1.455 \times 10^{-11}$, maximum relative error $3.619 \times 10^{-14}$), with some primitive quantities bit-exact.
+
+However, we explicitly delineate the current engineering boundary: full end-to-end transformation from raw live packet streams to exact 115-dimensional N-BaIoT feature vectors remains an active engineering boundary due to unresolved upstream capture-versioning details (\texttt{N\_BAIOT\_EXACT\_EXTRACTOR\_VERSION} and historical standard-deviation versus variance field mappings \texttt{HH\_HPHP\_STD\_VS_VAR\_SEMANTIC}). Consequently, live feature extraction is documented strictly as an engineering compatibility status rather than a completed scientific evaluation result.
+
+\section{Experimental Methodology}\label{sec:methodology}
+
+\subsection{Anomaly Detector Architectures and Calibration (RQ1)}\label{subsec:rq1_methodology}
+
+To address Research Question 1, we implement two complementary lightweight unsupervised anomaly-detector families suitable for edge deployment: tree-based Isolation Forest (IF) and a deep symmetric Multi-Layer Perceptron Autoencoder (AE). Both detector families are trained exclusively on per-device benign training traffic and calibrated against benign validation partitions.
+
+\subsubsection{Isolation Forest (IF)}
+
+Isolation Forest isolates anomalous data instances by recursively partitioning randomly selected features. We configure the tree ensemble with 100 base estimators ($n_{\text{estimators}} = 100$), sub-sampling size set to $\min(256, N)$ ($\text{max\_samples} = \text{'auto'}$), full feature sampling ($\text{max\_features} = 1.0$), without bootstrap replacement ($\text{bootstrap} = \text{False}$), and automatic contamination estimation ($\text{contamination} = \text{'auto'}$).
+
+For an incoming 115-dimensional standardized feature vector $x \in \mathbb{R}^{115}$, the continuous anomaly score $S_{\text{IF}}(x)$ is defined as the negated path-length decision function:
+\begin{equation}
+    S_{\text{IF}}(x) = -\text{score\_samples}(x)
+\end{equation}
+such that higher values correspond to greater anomaly likelihood.
+
+\subsubsection{Deep Autoencoder (AE)}
+
+The Autoencoder models normal network behavior by learning a compressed latent representation of benign IoT traffic and projecting it back to the original feature space. Among candidate bottleneck architectures ($115\text{-}64\text{-}32\text{-}64\text{-}115$, $115\text{-}48\text{-}16\text{-}48\text{-}115$, and $115\text{-}32\text{-}8\text{-}32\text{-}115$), the $115\text{-}64\text{-}32\text{-}64\text{-}115$ symmetric topology was selected based strictly on achieving the lowest mean benign validation reconstruction MSE across all governed training seeds.
+
+Hidden layers apply LeakyReLU activations ($\alpha = 0.1$), and the output layer utilizes linear activation. Layer weights are initialized via He/Kaiming Uniform initialization. Models are trained using the Adam optimizer with a learning rate of $\eta = 10^{-3}$, weight decay regularization of $\lambda = 10^{-5}$, mini-batch size of 256, and mean squared error (MSE) loss:
+\begin{equation}
+    \mathcal{L}_{\text{MSE}}(x, \hat{x}) = \frac{1}{115} \sum_{i=1}^{115} (x_i - \hat{x}_i)^2
+\end{equation}
+Training proceeds for a maximum of 100 epochs with early stopping monitored on benign validation loss (patience $= 10$ epochs). To account for optimization stochasticity, we evaluate five independent training realizations initialized with governed pseudo-random seeds: $\{42, 1337, 2026, 7, 99\}$. The continuous anomaly score $S_{\text{AE}}(x)$ equals the per-sample reconstruction error:
+\begin{equation}
+    S_{\text{AE}}(x) = \frac{1}{115} \|x - \hat{x}\|_2^2
+\end{equation}
+
+\subsubsection{Operating Threshold Derivation and Logical Ensemble Fusion}
+
+Binary anomaly decisions are derived by thresholding continuous scores against empirical quantile cutoffs estimated exclusively on benign validation partitions:
+\begin{equation}
+    \hat{y}_{\text{IF}}(x) = \mathbb{I}\left(S_{\text{IF}}(x) > \tau_{\text{IF}}^{(q)}\right), \quad \hat{y}_{\text{AE}}(x) = \mathbb{I}\left(S_{\text{AE}}(x) > \tau_{\text{AE}}^{(q, s)}\right)
+\end{equation}
+where $\tau_{\text{IF}}^{(q)}$ represents the $(1-q)$-th empirical score quantile on the benign validation partition for a given device, and $\tau_{\text{AE}}^{(q, s)}$ represents the corresponding $(1-q)$-th quantile for Autoencoder seed $s$. The primary operating threshold is fixed at $q = 0.01$ (allowing at most 1\% nominal benign validation false alarms), with $q = 0.05$ evaluated for secondary sensitivity analysis.
+
+Logical decision fusion combines the hard binary predictions without probabilistic calibration:
+\begin{align}
+    \hat{y}_{\text{OR}}(x) &= \hat{y}_{\text{IF}}(x) \lor \hat{y}_{\text{AE}}(x) \\
+    \hat{y}_{\text{AND}}(x) &= \hat{y}_{\text{IF}}(x) \land \hat{y}_{\text{AE}}(x)
+\end{align}
+Table~\ref{tab:detector_specifications} summarizes the architecture hyperparameters, scoring functions, and calibration scopes.
+
+\begin{table}[htbp]
+\caption{Frozen anomaly detector architectures, hyperparameters, scoring functions, and calibration rules.}\label{tab:detector_specifications}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
+\toprule
+Detector Family & Architecture / Estimators & Scoring Function & Quantile Rule & Calibration Scope \\
+\midrule
+Isolation Forest & 100 trees, $\text{max\_samples}=\text{'auto'}$ & $S_{\text{IF}} = -\text{score\_samples}(x)$ & $q = 0.01$ (primary) & Per-device benign validation \\
+Autoencoder & $115\text{-}64\text{-}32\text{-}64\text{-}115$, LeakyReLU & $S_{\text{AE}} = \frac{1}{115}\|x - \hat{x}\|_2^2$ & $q = 0.01$ (primary) & Per-device $\times$ seed validation \\
+Logical OR & $\hat{y}_{\text{IF}} \lor \hat{y}_{\text{AE}}$ & Discrete boolean OR & Hard decision & Combines thresholded outputs \\
+Logical AND & $\hat{y}_{\text{IF}} \land \hat{y}_{\text{AE}}$ & Discrete boolean AND & Hard decision & Combines thresholded outputs \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Contextual Response Policy Formulation and Evaluation Metrics (RQ2)}\label{subsec:rq2_methodology}
+
+To evaluate whether detector consensus can guide graduated intrusion mitigation without sacrificing containment effectiveness (RQ2), we formulate a matched-pair decision framework that integrates primary anomaly alerts, environmental risk context, and inter-model agreement.
+
+\subsubsection{State Variables and Reliability Proxy}
+
+At each decision epoch, the response engine evaluates a state tuple $(A, V, D, C)$:
+\begin{enumerate}
+    \item \textbf{Primary Anomaly Flag ($A \in \{0, 1\}$):} Binary alert generated by the primary Isolation Forest detector at threshold $q=0.01$ ($A = \hat{y}_{\text{IF}}$).
+    \item \textbf{Vulnerability Context ($V \in \{0, 1\}$):} Controlled binary scenario variable representing environmental vulnerability exposure ($V=1$ in high-risk scenarios, $V=0$ in low-risk scenarios). It is an experimental scenario parameter rather than a real-time output from a production vulnerability scanner.
+    \item \textbf{Device Criticality ($D \in \{0, 1\}$):} Controlled binary scenario variable representing operational device importance ($D=1$ for high-priority devices, $D=0$ for low-priority devices).
+    \item \textbf{Composite Environmental Risk ($R \in \{0, 1, 2\}$):} Additive risk score $R = V + D$.
+    \item \textbf{Detector Consensus ($C \in \{0, 1\}$):} Discrete model agreement indicator between the Isolation Forest and Autoencoder models:
+    \begin{equation}
+        C = \mathbb{I}\left(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}}\right)
+    \end{equation}
+    where $C=1$ denotes model agreement and $C=0$ denotes model disagreement. We explicitly emphasize that $C$ serves as an uncalibrated heuristic reliability proxy; it does not represent a calibrated Bayesian posterior confidence estimate.
+\end{enumerate}
+
+\subsubsection{Controlled Context Regimes}
+
+We evaluate response policies under two controlled contextual stress regimes:
+\begin{itemize}
+    \item $\text{CTX\_LOW}$: Low-risk operational regime where $V=0$ and $D=0$ ($R=0$).
+    \item $\text{CTX\_HIGH}$: High-risk operational regime where $V=1$ and $D=1$ ($R=2$).
+\end{itemize}
+Both regimes are assigned equal evaluation weights ($w_{\text{low}} = 0.5, w_{\text{high}} = 0.5$). These regimes represent controlled experimental boundary scenarios designed to test policy behavior under extreme risk contrasts, rather than an empirical survey of residential home-network prevalence.
+
+\subsubsection{Policy Suite Definitions}
+
+We define three response policies mapping $(A, R, C)$ to discrete mitigation actions $\mathcal{A} \in \{\text{MONITOR}, \text{RATE\_LIMIT}, \text{BLOCK\_CONTAIN}\}$:
+\begin{align}
+    P_0(A) &= \begin{cases}
+        \text{BLOCK\_CONTAIN} & \text{if } A = 1 \\
+        \text{MONITOR} & \text{if } A = 0
+    \end{cases} \\
+    P_1(A, R) &= \begin{cases}
+        \text{MONITOR} & \text{if } A = 0 \\
+        \text{RATE\_LIMIT} & \text{if } A = 1 \land R \le 1 \\
+        \text{BLOCK\_CONTAIN} & \text{if } A = 1 \land R \ge 2
+    \end{cases} \\
+    P_2(A, R, C) &= \begin{cases}
+        \text{MONITOR} & \text{if } A = 0 \\
+        \text{RATE\_LIMIT} & \text{if } A = 1 \land R \le 1 \land C = 1 \\
+        \text{MONITOR} & \text{if } A = 1 \land R \le 1 \land C = 0 \\
+        \text{BLOCK\_CONTAIN} & \text{if } A = 1 \land R \ge 2 \land C = 1 \\
+        \text{RATE\_LIMIT} & \text{if } A = 1 \land R \ge 2 \land C = 0
+    \end{cases}
+\end{align}
+Table~\ref{tab:policy_definitions} summarizes the decision rules and action severity weights.
+
+\begin{table}[htbp]
+\caption{Governed response policy suite rules, controlled context regimes, and action severity weights.}\label{tab:policy_definitions}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{\extracolsep{\fill}}}
+\toprule
+Policy ID & Policy Name & Governing Logic & Context Dependency \\
+\midrule
+$P_0$ & Anomaly-only baseline & $A=1 \to \text{BLOCK}$; $A=0 \to \text{MONITOR}$ & Context-blind \\
+$P_1$ & Contextual baseline & $A=1, R \le 1 \to \text{RATE}$; $A=1, R \ge 2 \to \text{BLOCK}$ & Risk-modulated \\
+$P_2$ & Contextual consensus-gated & $P_1$ modulated by $C$: demotes action when $C=0$ & Risk + consensus \\
+\midrule
+\multicolumn{4}{l}{\textbf{Action Severity Weights:} $\text{MONITOR} = 0, \quad \text{RATE\_LIMIT} = 1, \quad \text{BLOCK\_CONTAIN} = 2$} \\
+\multicolumn{4}{l}{\textbf{Context Regimes:} $\text{CTX\_LOW}\ (V=0, D=0, R=0, w=0.5), \quad \text{CTX\_HIGH}\ (V=1, D=1, R=2, w=0.5)$} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Evaluation Metrics and Statistical Inference}
+
+We quantify policy trade-offs through three primary contrast metrics:
+\begin{enumerate}
+    \item \textbf{Unnecessary Containment Rate ($\Delta\text{UCR}$):} Measures the change in the fraction of benign traffic subjected to unnecessary severe containment ($\text{BLOCK\_CONTAIN}$):
+    \begin{equation}
+        \text{UCR}_{i,s}(P) = 0.5 \cdot \mathbb{I}\left(\text{Action}_{\text{LOW}} = \text{BLOCK\_CONTAIN}\right) + 0.5 \cdot \mathbb{I}\left(\text{Action}_{\text{HIGH}} = \text{BLOCK\_CONTAIN}\right)
+    \end{equation}
+    \begin{equation}
+        \Delta\text{UCR} = \text{UCR}(P_2) - \text{UCR}(P_1)
+    \end{equation}
+    We note that $\text{RATE\_LIMIT}$ actions modulate mitigation severity but are not counted as unnecessary blocking under the frozen $\text{UCR}$ metric. Statistical significance is evaluated using a non-circular Moving Block Bootstrap (MBB; block length $L=100$, $B=2,000$ bootstrap replications, master RNG seed \texttt{20260817}, 95\% percentile CI $[q_{0.025}, q_{0.975}]$) to account for local autocorrelation in benign flow sequences, paired with row-level paired difference centering for matched-null testing.
+    \item \textbf{Attack Containment Rate ($\Delta\text{ACR}$):} Measures the change in the fraction of attack traffic actively contained ($\text{RATE\_LIMIT}$ or $\text{BLOCK\_CONTAIN}$):
+    \begin{equation}
+        \Delta\text{ACR} = \text{ACR}(P_2) - \text{ACR}(P_1)
+    \end{equation}
+    Evaluated using a cluster bootstrap across the 80 attack source-file strata.
+    \item \textbf{Action Severity Score ($\Delta\text{ACS}$):} Measures the difference in expected discrete mitigation disruption across actions weighted as $\text{MONITOR}=0$, $\text{RATE\_LIMIT}=1$, and $\text{BLOCK\_CONTAIN}=2$:
+    \begin{equation}
+        \Delta\text{ACS} = \mathbb{E}[\text{Severity}(P_2)] - \mathbb{E}[\text{Severity}(P_1)]
+    \end{equation}
+\end{enumerate}
+
+\subsection{Systems Operating Envelope Evaluation Methodology (RQ4)}\label{subsec:rq4_methodology}
+
+To evaluate the operational throughput limits and queue dynamics of the integrated HomeNet-AiSS decision pipeline (Research Question 4), we design a rigorous, single-worker synthetic replay benchmark that profiles latency scaling, memory footprint, and buffer saturation behavior under controlled offered traffic loads.
+
+\subsubsection{Evaluated Decision Core Pipeline (Configuration S4)}
+
+The evaluated systems pipeline (designated Configuration S4) integrates the complete sequential decision path within an isolated worker process:
+\begin{enumerate}
+    \item \textbf{Queue Buffer Ingestion:} Ingestion of incoming 115-feature vectors through an in-memory queue buffer.
+    \item \textbf{Preprocessing Transformation:} Application of pre-fitted per-device median imputation and z-score normalization (\texttt{StandardScaler}).
+    \item \textbf{Dual Anomaly Inference:} Execution of the scikit-learn Isolation Forest model and PyTorch symmetric Autoencoder (using representative governed seed 42).
+    \item \textbf{Consensus Determination:} Evaluation of discrete model agreement $C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}})$.
+    \item \textbf{Contextual Policy Execution:} Evaluation of the complete response policy rule set ($P_0, P_1, P_2$) under high-risk environmental context ($V=1, D=1, R=2$).
+    \item \textbf{Mitigation Action Emission:} Emission of the resulting discrete mitigation action.
+\end{enumerate}
+
+\subsubsection{Synthetic Workload Generator and Execution Parameters}
+
+Workloads are generated by an independent producer process that replays standardized 115-feature records sourced from the per-device benign validation partition in source-order contiguous sequence (wrapping to the partition start when exhausted). The benchmark evaluates eight pre-registered offered load rates:
+\begin{equation}
+    \Lambda_{\text{offered}} \in \{1.0, 20.0, 40.0, 50.0, 60.0, 80.0, 100.0, 200.0\}\text{ records/s}
+\end{equation}
+
+Key execution parameters are governed by strict contract constraints:
+\begin{itemize}
+    \item \textbf{Measurement Interval:} Each condition executes for a 10.0-second active measurement window following a 100-record warmup phase.
+    \item \textbf{Queue Buffer Capacity:} The inter-process buffer capacity is fixed at 1,000 records.
+    \item \textbf{Overflow Policy:} A drop-new-on-overflow rule ($\text{DROP\_NEW}$) drops incoming records when the buffer reaches capacity, logging the event for loss accounting.
+    \item \textbf{Experimental Design:} The benchmark evaluates all 9 governed IoT devices across 5 independent repetitions per load point, yielding exactly 360 valid experimental conditions ($8 \times 9 \times 5 = 360$).
+\end{itemize}
+
+\subsubsection{Concurrency Control and Resource Isolation}
+
+To establish reproducible baseline single-core performance, the S4 worker process executes under strict single-thread constraints enforced across all underlying numerical backends:
+\begin{equation}
+    \texttt{OMP\_NUM\_THREADS}=1, \quad \texttt{OPENBLAS\_NUM\_THREADS}=1, \quad \texttt{MKL\_NUM\_THREADS}=1, \quad \texttt{torch.set\_num\_threads}(1)
+\end{equation}
+Process memory is measured by periodically polling the resident set size (RSS) of the isolated worker process, strictly excluding the producer process memory footprint.
+
+\subsubsection{System Evaluation Boundary}
+
+The benchmark measures the compute capacity of the integrated preprocessing, inference, and policy core on an x86\_64 CPU host. It intentionally excludes physical packet capture, live AfterImage stream-statistic extraction, persistent database logging, and physical network switch actuation. Consequently, observed drop losses reflect queue buffer overflow under synthetic replay, rather than live network packet drops.
+
+\subsection{Reproducibility, Audit Trails, and Artifact Governance}\label{subsec:reproducibility}
+
+To guarantee publication-grade reproducibility and eliminate selective reporting bias, all experimental findings in this work are governed by a strict traceability contract implemented directly within the HomeNet-AiSS repository.
+
+\subsubsection{Seven-Point Experiment Traceability Tuple}
+
+Every reported empirical result is bound to an immutable seven-point provenance record:
+\begin{equation}
+    \mathcal{T} = \left(\text{Experiment ID}, \text{Git Commit SHA}, \text{Config Hash}, \text{Dataset Hash}, \text{Random Seed}, \text{Host Environment}, \text{Raw Outputs}\right)
+\end{equation}
+Experiments follow standardized naming identifiers: \texttt{HN-AISS-<PHASE>-<YYYYMMDD>-<NNN>/attempt\_<MMM>}. To ensure total reporting transparency, failed or aborted benchmark attempts (such as preliminary test harness adjustments or transient execution interruptions) are permanently retained in the repository audit log alongside root-cause analyses, preventing the silent omission of unsupportive trials.
+
+\subsubsection{Cryptographic Data and Model Hashes}
+
+Data integrity and model artifact immutability are verified cryptographically:
+\begin{itemize}
+    \item \textbf{Raw Benchmark Archive:} Verified against SHA-256 hash \texttt{64929678b081d8e579a8d7c488cf11cc588403f282d5fb065b4156edbd55de9b}.
+    \item \textbf{115-Feature Schema:} Formally locked to SHA-256 hash \texttt{5ca9a48b31986f98463a7b163c3a262f32cdaaf75059b20fb19b4aa55c547983}.
+    \item \textbf{Trained Weights and Preprocessors:} Exported per-device PyTorch model weights and scikit-learn standard scalers are serialized with SHA-256 integrity checksums referenced in preflight execution manifests.
+\end{itemize}
+
+\subsubsection{Deterministic Random Seed Protocol}
+
+Stochastic components in training and evaluation are controlled using fixed, pre-registered pseudo-random seeds:
+\begin{itemize}
+    \item \textbf{Autoencoder Training:} Evaluated across five governed seeds: $\mathcal{S}_{\text{AE}} = \{42, 1337, 2026, 7, 99\}$.
+    \item \textbf{Resampling and Replay:} Moving block bootstrap and cluster bootstrap iterations are seeded to guarantee identical confidence interval reconstruction.
+\end{itemize}
+
+\subsubsection{Automated Gate Validators and Reproduction Pipelines}
+
+All research phase transitions are enforced via automated validator suites (\texttt{scripts/validate-*.cjs}). These validators programmatically verify dataset row sums, partition boundaries, model threshold consistency, and evidence registry invariants before any experimental phase is formally closed. Complete evaluation pipelines are executable via containerized scripts, enabling independent end-to-end reproduction of all derived metrics, LaTeX tables, and forest plots within the documented host environment.
+
+\section{Experimental Results}\label{sec:results}
+
+\subsection{Anomaly Detection Performance and Trade-offs (RQ1)}\label{subsec:rq1_detection}
+
+To address Research Question 1 (RQ1), we empirically evaluate the detection effectiveness of the retained lightweight anomaly-detector families---standalone Isolation Forest (IF), standalone deep Autoencoder (AE), and their logical combinations ($\text{OR} = \text{IF} \lor \text{AE}$ and $\text{AND} = \text{IF} \land \text{AE}$)---on the 9-device N-BaIoT benchmark test set comprising 6,617,867 evaluated traffic records. Table~\ref{tab:rq1_detection} summarizes the macro-averaged performance metrics across all governed devices at the primary operating threshold ($q = 0.01$) and the secondary sensitivity threshold ($q = 0.05$).
+
+\begin{table}[htbp]
+\caption{Macro-averaged anomaly detection performance on the N-BaIoT final test set across 9 commercial IoT devices at primary ($q=0.01$) and secondary ($q=0.05$) benign-validation quantile thresholds (Mean $\pm$ Sample SD across 5 autoencoder training seeds where applicable). Pareto classification reflects the joint detection--resource multi-objective frontier evaluated in Section~\ref{subsec:rq1_resources}.}\label{tab:rq1_detection}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{\extracolsep{\fill}}}
+\toprule
+Threshold & Detector / Ensemble & Macro-F1 & Macro-TPR & Macro-FPR & Pareto Status \\
+\midrule
+\multirow{4}{*}{$q=0.01$ (Primary)}
+ & Autoencoder (AE) & $\mathbf{0.816423 \pm 0.010233}$ & $0.7207$ & $0.0097$ & Non-dominated (Best F1) \\
+ & Logical OR ($\text{IF} \lor \text{AE}$) & $0.816374 \pm 0.010233$ & $0.7207$ & $0.0162$ & Dominated by AE \\
+ & Isolation Forest (IF) & $0.283235$ & $0.2028$ & $0.0088$ & Non-dominated \\
+ & Logical AND ($\text{IF} \land \text{AE}$) & $0.283247$ & $0.2028$ & $\mathbf{0.0023}$ & Non-dominated (Lowest FPR) \\
+\midrule
+\multirow{4}{*}{$q=0.05$ (Secondary)}
+ & Logical OR ($\text{IF} \lor \text{AE}$) & $\mathbf{0.931417 \pm 0.010655}$ & $\mathbf{0.8990}$ & $0.0841$ & Secondary Operating Point \\
+ & Autoencoder (AE) & $0.928534 \pm 0.006637$ & $0.8877$ & $0.0487$ & Secondary Operating Point \\
+ & Isolation Forest (IF) & $0.731297$ & $0.6015$ & $0.0465$ & Secondary Operating Point \\
+ & Logical AND ($\text{IF} \land \text{AE}$) & $0.728392 \pm 0.006860$ & $0.5902$ & $\mathbf{0.0111}$ & Secondary Operating Point \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Primary Operating Point Evaluation ($q=0.01$)}
+
+At the primary operating threshold ($q = 0.01$), standalone Autoencoder demonstrated the strongest observed balance between detection recall and false alarm suppression, achieving a Macro-F1 score of $0.816423 \pm 0.010233$ with a Macro-TPR of $0.7207$ and a Macro-FPR of $0.0097$.
+
+In contrast, the logical OR ensemble ($\text{IF} \lor \text{AE}$) achieved an identical Macro-TPR of $0.7207$ and a Macro-F1 score of $0.816374 \pm 0.010233$, while increasing the benign false positive rate by 67.0\% relative to standalone AE (Macro-FPR rising from $0.0097$ to $0.0162$). Standalone AE dominates the OR ensemble on both F1 and FPR. Furthermore, in the joint detection--resource Pareto analysis (detailed in Section~\ref{subsec:rq1_resources}), AE strictly dominates OR across detection, latency, and throughput dimensions.
+
+Standalone Isolation Forest achieved a Macro-F1 score of $0.283235$ with a Macro-TPR of $0.2028$ and a Macro-FPR of $0.0088$. The logical AND ensemble ($\text{IF} \land \text{AE}$) achieved a Macro-F1 score of $0.283247$ with identical Macro-TPR of $0.2028$ and a lower Macro-FPR of $0.0023$. In the combined detection--resource multi-objective analysis, IF, AND, and AE occupy distinct non-dominated positions on the empirical Pareto frontier, though IF and AND operate under substantial recall attenuation at this threshold.
+
+\subsubsection{Resolution of Governing Hypothesis H1}
+
+Governed hypothesis $H_1$ posited that a logical ensemble combination of detector families would improve detection performance over individual detector families at the primary operating threshold. Based on the empirical evidence, $H_1$ is \textbf{NOT\_SUPPORTED}. The logical OR combination failed to improve Macro-F1 over standalone Autoencoder (observed difference of $-0.000049$) and resulted in higher benign false positive rates, while the logical AND combination did not improve recall over standalone Isolation Forest. Under the governed primary operating-point evaluation, these results do not support an advantage for simple logical threshold fusion over the best-performing standalone detector.
+
+\subsubsection{Continuous Score Ranking versus Thresholded Discrimination}
+
+The low thresholded recall of Isolation Forest at $q = 0.01$ ($\text{TPR} = 0.2028$) stands in sharp contrast to its continuous score ranking. Evaluated over continuous anomaly scores across all 9 devices, Isolation Forest anomaly scores exhibited strong ranking discrimination, with a mean ROC-AUC of $0.9523$ (device-level range: $0.8911$ to $0.9943$) and a PR-AUC exceeding $0.994$ for every governed device. This indicates that while the continuous score distribution effectively ranks anomalous flows above benign flows in aggregate, the conservative benign-validation quantile threshold ($q=0.01$) intercepts the score distribution at a point that excludes a substantial portion of true attacks.
+
+\subsubsection{Secondary Operating Point Sensitivity ($q=0.05$)}
+
+Relaxing the benign-validation quantile threshold to $q = 0.05$ shifts the operational trade-off across all models. At this secondary operating point, the logical OR ensemble achieved the highest Macro-F1 score ($0.931417 \pm 0.010655$) and highest Macro-TPR ($0.8990$), marginally exceeding standalone AE ($\text{Macro-F1} = 0.928534 \pm 0.006637$, $\text{Macro-TPR} = 0.8877$). However, this marginal gain of $+0.0113$ in TPR incurred a $72.7\%$ increase in false alarms, with OR exhibiting a Macro-FPR of $0.0841$ compared to $0.0487$ for standalone AE. Standalone IF reached $\text{Macro-F1} = 0.731297$ ($\text{TPR} = 0.6015, \text{FPR} = 0.0465$).
+
+\subsubsection{Device-Level Detection Heterogeneity}
+
+Substantial detection heterogeneity was observed across the 9 evaluated commercial IoT devices under standalone Autoencoder at $q=0.01$. For the Danmini Doorbell, AE achieved an F1 score of $1.0000$, TPR of $1.0000$, and FPR of $0.0061$. For some devices, lower detection recall was observed: Ennio Doorbell exhibited an F1 score of $0.5197$ ($\text{TPR} = 0.3512$), and Samsung SNH-1011-N Webcam exhibited an F1 score of $0.5241$ ($\text{TPR} = 0.3552$). These device-level differences support retaining the governed per-device calibration strategy and caution against assuming that a common threshold would transfer uniformly across devices.
+
+\subsection{Computational Cost and Cross-Architecture Portability (RQ1)}\label{subsec:rq1_resources}
+
+To evaluate the operational feasibility of anomaly detection on edge-class processing infrastructure, we benchmark the execution latency, throughput scaling, memory footprint, and cross-architecture portability of the standalone detectors and the combined inference pipeline. Timing benchmarks were executed on an AMD Ryzen 5 5600H host CPU running Linux (kernel 7.1.8, Python 3.14.7, PyTorch CPU single-threaded execution) over 1,125,000 total timing observations.
+
+\begin{table}[htbp]
+\caption{Single-threaded x86\_64 CPU execution cost, throughput scaling across batch sizes, and pipeline latency component decomposition for anomaly detectors (Mean $\pm$ Sample SD).}\label{tab:rq1_resources}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{\extracolsep{\fill}}}
+\toprule
+Batch Size & Detector / Pipeline & Throughput (records/s) & Pipeline Latency ($\mu$s) & Component Inference ($\mu$s) \\
+\midrule
+\multirow{3}{*}{$b=1$}
+ & Standalone AE & $\mathbf{703.64}$ & $\mathbf{1451.79}$ & $\mathbf{466.77 \pm 71.82}$ \\
+ & Standalone IF & $65.31$ & $15364.41$ & $14379.39 \pm 293.06$ \\
+ & Combined Pipeline ($\text{IF}+\text{AE}$) & $63.34$ & $15846.50$ & $14861.48$ \\
+\midrule
+\multirow{3}{*}{$b=16$}
+ & Standalone AE & $\mathbf{10538.05}$ & $\mathbf{1548.10}$ & $522.04$ \\
+ & Standalone IF & $1074.30$ & $14938.79$ & $13912.74$ \\
+ & Combined Pipeline ($\text{IF}+\text{AE}$) & $1037.16$ & $15476.75$ & $14450.69$ \\
+\midrule
+\multirow{3}{*}{$b=64$}
+ & Standalone AE & $\mathbf{38924.46}$ & $\mathbf{1672.27}$ & $587.51$ \\
+ & Standalone IF & $4181.74$ & $15347.62$ & $14262.85$ \\
+ & Combined Pipeline ($\text{IF}+\text{AE}$) & $4024.16$ & $15951.28$ & $14866.51$ \\
+\midrule
+\multirow{3}{*}{$b=256$}
+ & Standalone AE & $\mathbf{121813.70}$ & $\mathbf{2129.80}$ & $838.25$ \\
+ & Standalone IF & $15247.47$ & $16837.18$ & $15545.63$ \\
+ & Combined Pipeline ($\text{IF}+\text{AE}$) & $14511.79$ & $17692.24$ & $16400.69$ \\
+\midrule
+\multirow{3}{*}{$b=1024$}
+ & Standalone AE & $\mathbf{267547.73}$ & $\mathbf{3846.56}$ & $1776.89$ \\
+ & Standalone IF & $48554.39$ & $21145.88$ & $19076.21$ \\
+ & Combined Pipeline ($\text{IF}+\text{AE}$) & $44746.65$ & $22942.20$ & $20872.54$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Throughput Scaling and Latency Component Decomposition}
+
+As detailed in Table~\ref{tab:rq1_resources}, standalone Autoencoder achieved substantially higher throughput and lower per-record latency than standalone Isolation Forest across all evaluated batch sizes. At unit batch size ($b=1$), standalone AE processed $703.64$ records/s with a total pipeline latency of $1451.79 \ \mu\text{s}$, compared to $65.31$ records/s and $15364.41 \ \mu\text{s}$ for standalone IF.
+
+Component-level timing at $b=1$ reveals that input preprocessing (median imputation and standard scaling) accounted for $985.02 \pm 86.09 \ \mu\text{s}$ across all pipelines. Model inference time differed markedly between architectures: standalone AE inference required $466.77 \pm 71.82 \ \mu\text{s}$, whereas Isolation Forest tree traversal required $14379.39 \pm 293.06 \ \mu\text{s}$.
+
+Because the combined ensemble pipeline evaluates both models on each incoming vector, its $b=1$ latency reached $15846.50 \ \mu\text{s}$ (throughput of $63.34$ records/s). When batch size was scaled to $b=1024$, vectorization amortized overheads across all models, increasing standalone AE throughput to $267547.73$ records/s, standalone IF throughput to $48554.39$ records/s, and combined pipeline throughput to $44746.65$ records/s.
+
+\subsubsection{Memory Footprint and Core Utilization}
+
+During benchmark execution under single-threaded CPU control, whole-process resident set size (RSS) averaged $1222.4 \pm 10.2 \ \text{MB}$ with CPU utilization of approximately $98.8\%$ on one active core. This memory consumption reflects the complete runtime environment, including the Python runtime, NumPy/SciPy buffers, PyTorch core libraries, and benchmark data arrays, rather than isolated detector parameter memory.
+
+\subsubsection{Multi-Objective Detection--Resource Pareto Frontier}
+
+Integrating the computational resource measurements with the detection metrics from Section~\ref{subsec:rq1_detection} establishes the four-dimensional empirical Pareto frontier across Macro-F1, Macro-FPR, pipeline latency, and throughput.
+
+Standalone Autoencoder, standalone Isolation Forest, and the logical AND ensemble occupy distinct non-dominated positions on this multi-objective surface. Specifically, AE provides the highest throughput ($703.64$ records/s at $b=1$), lowest latency ($1451.79 \ \mu\text{s}$), and highest Macro-F1 ($0.8164$). IF and AND provide lower Macro-FPR ($0.0088$ and $0.0023$) at the cost of higher latency ($15364.41 \ \mu\text{s}$ and $15846.50 \ \mu\text{s}$).
+
+In contrast, the logical OR ensemble is strictly dominated by standalone AE across all four dimensions: relative to OR, AE achieves higher Macro-F1 ($0.8164$ vs. $0.8164$), lower Macro-FPR ($0.0097$ vs. $0.0162$), lower pipeline latency ($1451.79 \ \mu\text{s}$ vs. $15846.50 \ \mu\text{s}$), and higher throughput ($703.64$ vs. $63.34$ records/s).
+
+\subsubsection{Linux Userspace Portability Check (ARM64)}
+
+To verify numerical portability across processor instruction set architectures, we executed an independent cross-platform portability check on an ARM64 Linux userspace environment using a governed $100 \times 115$ validation fixture from the Danmini Doorbell device (`HN-AISS-PORT-ARM64-20260817-001`). Across all 100 benchmark vectors, the ARM64 execution achieved a 100.0\% prediction match rate with maximum absolute score difference of $0.0$ relative to the x86\_64 baseline across preprocessing, Isolation Forest outputs, 5-seed Autoencoder outputs, decision thresholds, and categorical actions (`ARM64_PASS_A_BIT_EXACT_ON_TESTED_FIXTURE`).
+
+We note that this check confirms userspace software portability on the tested fixture; hardware-specific physical resource benchmarking on embedded NVIDIA Jetson platforms remains deferred due to hardware unavailability (`DEFERRED_HARDWARE_UNAVAILABLE`).
+
+\subsection{Contextual Policy Evaluation and Containment Trade-offs (RQ2)}\label{subsec:rq2_results}
+
+Research Question 2 (RQ2) evaluates whether detector-consensus-gated demotion reduces unnecessary containment relative to the matched contextual policy and quantifies the associated changes in attack containment and action severity. We contrast the contextual baseline policy ($P_1$) with the contextual consensus-gated policy ($P_2$) under controlled contextual evaluation regimes ($\text{CTX\_LOW}$ with $V=0, D=0$ and $\text{CTX\_HIGH}$ with $V=1, D=1$, each weighted equally at $0.5$). Table~\ref{tab:rq2_policy} reports the empirical contrast metrics across 5 autoencoder training realizations on the N-BaIoT test set.
+
+\begin{table}[htbp]
+\caption{Empirical contrast between contextual consensus-gated policy ($P_2$) and contextual baseline policy ($P_1$) on unnecessary containment rate ($\Delta\text{UCR}$), attack containment rate ($\Delta\text{ACR}$), action severity score ($\Delta\text{ACS}$), and CPU rule-evaluation latency.}\label{tab:rq2_policy}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{\extracolsep{\fill}}}
+\toprule
+Metric Contrast ($P_2 - P_1$) & Evaluated Stratum & Mean $\pm$ Sample SD & 95\% Resampling Interval & Empirical Finding \\
+\midrule
+Unnecessary Containment ($\Delta\text{UCR}$) & Benign Test ($N=111,193$) & $\mathbf{-0.003217 \pm 0.000038}$ & $[-0.004445, -0.002266]^\dagger$ & Reduction in unnecessary blocking \\
+Attack Containment ($\Delta\text{ACR}$) & Attack Strata (80 files) & $0.000000 \pm 0.000000$ & $[0.000000, 0.000000]^\ddagger$ & No difference observed \\
+Action Severity ($\Delta\text{ACS}_{\text{benign}}$) & Benign Test ($N=111,193$) & $\mathbf{-0.006434 \pm 0.000076}$ & --- & Attenuation of benign disruption \\
+Action Severity ($\Delta\text{ACS}_{\text{attack}}$) & Attack Strata (80 files) & $0.000000 \pm 0.000000$ & --- & Identical attack response level \\
+Incremental Policy Latency & CPU Microbenchmark & $+80.09\text{ ns}$ (mean) & $+119.00\text{ ns}$ (median) & Measured incremental rule-evaluation cost \\
+\bottomrule
+\end{tabular*}
+\vspace{1mm}
+\raggedright\footnotesize $^\dagger$ Moving block bootstrap (MBB; $L=100, B=2,000$) 95\% interval for representative Seed 42 ($p = 0.00049975$ under matched-null permutation); all 5 per-seed intervals lie strictly below zero. $^\ddagger$ Stratified cluster bootstrap across 80 attack source-file strata.
+\end{table}
+
+\subsubsection{Unnecessary Containment Rate Reduction ($\Delta\text{UCR}$)}
+
+Under the governed matched-pair evaluation, the contextual consensus-gated policy $P_2$ achieved a consistent reduction in unnecessary containment relative to $P_1$. Across 5 autoencoder seeds, the cross-seed mean difference was $\Delta\text{UCR} = -0.00321694 \pm 0.00003822$ (mean $\pm$ sample SD). Moving block bootstrap (MBB) resampling confirmed that the 95\% percentile confidence intervals for every individual seed lie strictly below zero (e.g., Seed 42: $[-0.004445, -0.002266]$ with matched-null permutation $p = 0.00049975$).
+
+The reduction is structurally enabled by $P_2$'s demotion rule for $A=1, C=0$ cases; in the governed benign final-test population, such Isolation Forest-positive and model-disagreement cases occurred with sufficient frequency to establish a measurable reduction in unnecessary $\text{BLOCK\_CONTAIN}$ actions.
+
+\subsubsection{Attack Containment Rate Observation ($\Delta\text{ACR}$)}
+
+Across all 6,506,674 evaluated attack test vectors spanning 80 distinct device-attack source files, the observed attack containment rate was identical between $P_1$ and $P_2$, yielding $\Delta\text{ACR} = 0.000000 \pm 0.000000$ (cluster bootstrap 95\% CI: $[0.000000, 0.000000]$). No difference in attack containment rate was observed under the governed evaluation. We emphasize that this empirical sample observation on the benchmark does not constitute a formal statistical proof of equivalence or universal non-inferiority across unseen attack distributions.
+
+\subsubsection{Action Severity Score Analysis ($\Delta\text{ACS}$)}
+
+Evaluating discrete mitigation severity (where $\text{MONITOR} = 0$, $\text{RATE\_LIMIT} = 1$, and $\text{BLOCK\_CONTAIN} = 2$) demonstrates that $P_2$ reduced mean benign action severity by $\Delta\text{ACS}_{\text{benign}} = -0.00643387 \pm 0.00007643$ relative to $P_1$. On attack traffic, containment actions remained identical ($\Delta\text{ACS}_{\text{attack}} = 0.000000 \pm 0.000000$). Combined action severity across benign and attack populations is undefined because benign and attack evaluations are governed by separate partition protocols.
+
+\subsubsection{Policy Decision Latency Microbenchmark}
+
+To measure the execution cost of evaluating consensus rules, we executed CPU microbenchmarks on an x86\_64 CPU host. After 10,000 warmup invocations, each policy was evaluated over 100,000 timed scalar invocations. Anomaly-only baseline policy $P_0$ exhibited a mean evaluation latency of $335.92\text{ ns}$ (median $301.0\text{ ns}$, p99 $851.0\text{ ns}$). Contextual baseline policy $P_1$ required a mean latency of $641.51\text{ ns}$ (median $612.0\text{ ns}$, p99 $1323.0\text{ ns}$). Contextual consensus-gated policy $P_2$ required a mean latency of $721.60\text{ ns}$ (median $731.0\text{ ns}$, p99 $1533.0\text{ ns}$).
+
+Comparing $P_2$ to $P_1$, the incremental decision latency incurred by consensus gating was a mean difference of $80.09036\text{ ns}$ (and a median difference of $119.00\text{ ns}$). We emphasize that these microbenchmarks isolate scalar CPU rule-evaluation execution; they do not reflect upstream feature extraction, model inference, or downstream network packet filtering latencies.
+
+\subsubsection{Resolution of Governing Hypothesis H2}
+
+Governed hypothesis $H_2$ posited that consensus-gated response demotion would reduce unnecessary $\text{BLOCK\_CONTAIN}$ actions relative to the matched contextual policy. Under the governed controlled offline evaluation, $H_2$ is \textbf{SUPPORTED}.
+
+\subsection{Systems Operating Envelope and Saturation Dynamics (RQ4)}\label{subsec:rq4_results}
+
+To characterize the systems-level operating boundaries of the integrated HomeNet-AiSS decision core on a tested x86\_64 CPU host, we evaluate throughput completion, saturation dynamics, queue backlog, input-record drop loss, and worker memory consumption under controlled synthetic replay workloads (Research Question 4).
+
+The benchmark was executed on an x86\_64 CPU host using the integrated S4 decision core under single-worker control across 8 offered load points ($1, 20, 40, 50, 60, 80, 100, 200\text{ records/s}$) for all 9 governed IoT devices over 5 repetitions (360/360 valid experimental conditions). Each condition evaluated a 10-second half-open offered load interval following 100 warmup records, with a queue buffer capacity of 1,000 records governed by a drop-new-on-overflow policy ($\text{DROP\_NEW}$). Across the entire benchmark execution, exact record accounting was maintained: 247,995 total records were submitted, 228,774 were accepted and processed, 19,221 were dropped due to queue overflow, and 0 residual records remained in the pipeline. Table~\ref{tab:rq4_envelope} presents the empirical systems operating envelope metrics.
+
+\begin{table}[htbp]
+\caption{Systems operating envelope for the integrated single-worker S4 decision pipeline across offered synthetic loads on tested x86\_64 CPU host (Mean $\pm$ Sample SD across 9 devices and 5 repetitions).}\label{tab:rq4_envelope}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{\extracolsep{\fill}}}
+\toprule
+Offered Load (rec/s) & Completion (rec/s) & End Backlog & $\text{DROP\_NEW}$ Loss (\%) & Service Median (ms) & p99 Queue Wait & Peak RSS (MB) \\
+\midrule
+$1$ & $1.00 \pm 0.00$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ & $17.37 \pm 0.35$ & $0.67\text{ ms}$ & $572.2 \pm 14.1$ \\
+$20$ & $20.00 \pm 0.01$ & $0.02 \pm 0.15$ & $0.00 \pm 0.00$ & $17.18 \pm 0.28$ & $2.24\text{ ms}$ & $576.4 \pm 13.8$ \\
+$40$ & $39.98 \pm 0.04$ & $0.18 \pm 0.38$ & $0.00 \pm 0.00$ & $17.06 \pm 0.25$ & $14.15\text{ ms}$ & $581.1 \pm 14.0$ \\
+$50$ & $\mathbf{49.95 \pm 0.05}$ & $0.47 \pm 0.36$ & $\mathbf{0.00 \pm 0.00}$ & $17.04 \pm 0.24$ & $55.80\text{ ms}$ & $583.5 \pm 14.2$ \\
+$60$ & $57.56 \pm 0.72$ & $\mathbf{25.40 \pm 8.02}$ & $0.00 \pm 0.00$ & $16.97 \pm 0.21$ & $444.10\text{ ms}$ & $588.9 \pm 14.5$ \\
+$80$ & $57.72 \pm 0.65$ & $225.20 \pm 10.40$ & $0.00 \pm 0.00$ & $17.12 \pm 0.22$ & $3.89\text{ s}$ & $612.4 \pm 15.0$ \\
+$100$ & $57.78 \pm 0.61$ & $423.80 \pm 12.10$ & $0.00 \pm 0.00$ & $17.21 \pm 0.23$ & $7.34\text{ s}$ & $645.2 \pm 14.8$ \\
+$200$ & $57.84 \pm 0.58$ & $1000.00 \pm 0.00$ & $\mathbf{21.36 \pm 0.40}$ & $17.58 \pm 0.29$ & $17.34\text{ s}$ & $\mathbf{711.0 \pm 5.2}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Tracking and Saturation Transition Dynamics}
+
+At the tested $50\text{ records/s}$ load point, the single-worker pipeline approximately tracked the offered workload with near-zero queue backlog ($0.47 \pm 0.36$ records) and zero observed $\text{DROP\_NEW}$ record loss, achieving an empirical completion rate of $49.95 \pm 0.05\text{ records/s}$ (Finding A).
+
+At the tested $60\text{ records/s}$ point, persistent backlog was observed across all 9 devices, characterized by end-of-interval queued records ($25.40 \pm 8.02$ records), post-interval drain duration ($0.44 \pm 0.14\text{ s}$), completion rate falling below offered load ($57.56 \pm 0.72\text{ records/s}$), and worker CPU core saturation (~100\%) (Finding B).
+
+These observations bracket the empirical saturation transition of the single-worker decision pipeline between the tested \textbf{50 and 60 records/s} load points (Finding C).
+
+\subsubsection{Completion Plateau, Buffer Overflow, and Latency Scaling}
+
+Under sustained higher offered loads ($80$ to $200\text{ records/s}$), processing completion reached a descriptive plateau of approximately \textbf{57–58 records/s} (Finding D).
+
+When offered load reached $200\text{ records/s}$, the 1,000-record queue capacity was completely saturated, causing the $\text{DROP\_NEW}$ overflow policy to shed incoming records. Across all 9 devices, macro input-record drop loss reached $21.36 \pm 0.40\%$ (19,221 total dropped records across the benchmark) (Finding E).
+
+Decomposing response times indicates that per-record worker service time remained stable across all loads, with medians ranging tightly between $16.9\text{ ms}$ and $17.6\text{ ms}$. In contrast, 99th-percentile queue wait time escalated by over four orders of magnitude, rising from $0.67\text{ ms}$ at $1\text{ rec/s}$ to $55.80\text{ ms}$ at $50\text{ rec/s}$, and reaching $17.34\text{ s}$ at $200\text{ rec/s}$ (Finding F).
+
+\subsubsection{Worker Memory Footprint}
+
+The resident set size (RSS) of the isolated S4 worker process remained within the observed x86\_64 benchmark envelope, averaging $578.1 \pm 14.5\text{ MB}$ across the evaluated conditions and reaching a peak of $711.0 \pm 5.2\text{ MB}$ under severe queue saturation at $200\text{ rec/s}$ (Finding G).
+
+\subsubsection{Evaluation Scope and Hypothesis H5 Disposition}
+
+Governing hypothesis $H_5$ addressed the operational feasibility of the decision pipeline. Because no formal numerical acceptability threshold was pre-registered prior to benchmark execution, $H_5$ is classified as \textbf{H5\_NOT\_FORMALLY\_TESTABLE\_AGAINST\_PREDEFINED\_ACCEPTABILITY\_THRESHOLD}. The empirical results provide a descriptive characterization of the single-worker operating envelope.
+
+\subsubsection{System Evaluation Boundaries}
+
+We explicitly delineate the system boundary of this evaluation: the S4 decision core benchmark measures the integrated Python preprocessing, Isolation Forest inference, Autoencoder inference, and consensus-gated response policy evaluation under synthetic queue replay on a verified x86\_64 CPU host. It intentionally excludes physical network packet capture, live 115-feature extraction, external database/API logging, and downstream network firewall/VLAN actuation. Consequently, observed input-record drops reflect synthetic queue buffer overflow rather than physical network packet loss.
+
+\section{Discussion}\label{sec:discussion}
+
+The empirical findings from HomeNet-AiSS provide concrete insights into the operational trade-offs of lightweight anomaly detection, multi-model consensus, and contextual intrusion mitigation on edge gateways. This section analyzes the underlying mechanisms driving our observed results, compares them against literature expectations, and delineates their architectural implications.
+
+\subsection{Why Simple Detector Fusion Did Not Benefit the Primary Operating Point}\label{subsec:disc_fusion_failure}
+
+In the intrusion detection literature, ensemble combinations are frequently hypothesized to improve overall classification accuracy by merging the distinct decision boundaries of diverse model families. However, our empirical evaluation of Research Question 1 yielded a negative result: under the governed primary operating threshold ($q = 0.01$), the logical OR ensemble ($\hat{y}_{\text{OR}} = \hat{y}_{\text{IF}} \lor \hat{y}_{\text{AE}}$) was strictly Pareto-dominated by the standalone Autoencoder across macro-F1, macro-FPR, inference latency, and throughput.
+
+Analyzing individual model predictions clarifies why logical fusion failed to improve detection performance on the N-BaIoT benchmark. At $q = 0.01$, the standalone Autoencoder achieved a macro-TPR of $0.7207$ and a low macro-FPR of $0.0097$ ($\text{Macro-F1} = 0.816423 \pm 0.010233$). In contrast, the standalone Isolation Forest achieved a lower macro-TPR of $0.2028$ with an FPR of $0.0088$ ($\text{Macro-F1} = 0.283235$). When combined via logical OR, the ensemble achieved an identical macro-TPR of $0.7207$ but increased the false positive rate to $0.0162$ ($\text{Macro-F1} = 0.816374 \pm 0.010233$). At the reported macro operating point, OR matched AE's macro TPR but increased macro FPR, so the additional OR-positive decisions did not translate into an improvement in the reported macro F1.
+
+Conversely, the logical AND ensemble ($\hat{y}_{\text{AND}} = \hat{y}_{\text{IF}} \land \hat{y}_{\text{AE}}$) substantially reduced false alarms ($\text{Macro-FPR} = 0.0023$), but at the cost of severely restricting attack recall ($\text{Macro-TPR} = 0.2028$, $\text{Macro-F1} = 0.283247$). These observations demonstrate that while hard logical fusion alters operating points along the precision-recall curve, it does not expand the underlying Pareto frontier beyond the capabilities of the best-performing standalone detector.
+
+\subsection{Ranking Metric Quality Versus Operating-Threshold Behavior}\label{subsec:disc_ranking_vs_threshold}
+
+Our findings underscore a critical methodological insight: high ranking performance across an entire receiver operating characteristic (ROC) curve does not guarantee effective anomaly detection at a fixed, low-false-alarm operating threshold.
+
+When evaluated via threshold-independent ranking metrics, the Isolation Forest demonstrated strong discrimination ability, achieving a mean macro ROC-AUC of $\approx 0.9523$ (device range $\approx 0.8911$--$0.9943$) and PR-AUC exceeding $0.994$ on every governed device class. However, when evaluated at the per-device benign-validation $q = 0.01$ quantile threshold, its empirical detection recall dropped to $\text{TPR} = 0.2028$. The ranking metrics and $q = 0.01$ threshold result demonstrate that strong global ranking does not guarantee high recall at the selected operating threshold.
+
+This result reinforces the necessity of evaluating edge NIDS at explicit, pre-registered operating thresholds rather than relying solely on global ranking area-under-the-curve metrics.
+
+\subsection{When Contextual Consensus Gating Reduces Unnecessary Containment}\label{subsec:disc_consensus_mechanisms}
+
+While multi-detector combination failed as a hard binary classification fusion mechanism in RQ1, incorporating detector agreement as a soft, uncalibrated reliability proxy ($C \in \{0, 1\}$) in RQ2 proved effective for modulating response severity.
+
+Under policy $P_2$, the decision engine demotes $P_1$'s action whenever the primary Isolation Forest flags an anomaly ($A=1$) but the secondary Autoencoder disagrees ($C=0$), demoting the severity tier ($R \ge 2 \to \text{RATE\_LIMIT}$; $R \le 1 \to \text{MONITOR}$). The governed benign population contained such cases, producing the observed negative $\Delta\text{UCR}$ ($\Delta\text{UCR} = -0.00322 \pm 0.00004$) and attenuating benign operational disruption ($\Delta\text{ACS}_{\text{benign}} = -0.00643$). The per-seed resampling analyses consistently supported a nonzero UCR reduction, with each seed exhibiting a matched-null $p \approx 0.00050$ and 95\% bootstrap percentile intervals strictly below zero.
+
+Importantly, no attack-containment-rate difference was observed in the governed tested population ($\Delta\text{ACR} = 0.00000$) across the 80 evaluated attack strata. We emphasize the boundaries of this finding: observed sample equality on the benchmark establishes an empirical observation under tested conditions, but it does not constitute a mathematical proof of universal non-inferiority across unseen attack distributions. Furthermore, detector consensus operates as a discrete heuristic agreement flag, not a calibrated Bayesian confidence estimate.
+
+\subsection{Computational Trade-offs in Edge Deployment}\label{subsec:disc_computational_tradeoffs}
+
+Benchmarking component latencies on an x86\_64 CPU host revealed significant differences between detector families. Standalone Autoencoder inference required a mean per-vector latency of $466.77 \pm 71.82\ \mu\text{s}$, whereas Isolation Forest inference required $14,379.39 \pm 293.06\ \mu\text{s}$.
+
+In this implementation and environment, AE inference was substantially faster than IF inference. The benchmark does not isolate which low-level software or microarchitectural factors account for that difference. When both detectors execute in the integrated decision core, total decision latency is heavily constrained by the slower Isolation Forest path. We caution against generalizing that neural networks are universally faster than tree models; runtime performance depends heavily on tree depth, vector dimensionality, floating-point acceleration, and software implementation backends.
+
+\subsection{Systems Operating Envelope and Saturation Dynamics}\label{subsec:disc_queue_dynamics}
+
+Our systems-envelope evaluation (RQ4) reveals how queue dynamics and buffer saturation behave under synthetic replay stress. At tested loads through 50\,records/s, the single-worker pipeline tracked incoming workloads with near-zero backlog. At 60\,records/s, persistent worker core saturation triggered queue accumulation, bracketing the empirical saturation transition between the tested 50 and 60 records/s load points and establishing a descriptive completion plateau of 57–58 records/s.
+
+Decomposing response times illustrates that per-record service execution remained stable ($16.9$–$17.6\text{ ms}$) across all load points; in contrast, 99th-percentile queue wait time increased sharply from $0.67\text{ ms}$ at 1\,rec/s to $17.34\text{ s}$ at 200\,rec/s. This demonstrates that within the measured S4 boundary, queue wait became the dominant measured delay component under overload.
+
+\subsection{Deployment Boundaries and Continual Adaptation Challenges}\label{subsec:disc_deployment_boundaries}
+
+Finally, translating these empirical findings to production edge gateways requires acknowledging clear engineering and operational boundaries. While mathematical primitive parity for AfterImage stream statistics was verified in software, end-to-end live packet-to-feature extraction and detector inference on physical testbeds remains an active engineering boundary.
+
+Furthermore, while online threshold adaptation and dynamic honeypot deception (RQ3) represent appealing theoretical directions, recent literature \citep{banerjee2026quantifying} demonstrates that continuous online model updating risks catastrophic forgetting and adversarial poisoning in uncurated edge environments. These literature-reported risks motivate caution and remain relevant to the deferred RQ3 design. Formally deferring post-deployment model self-learning under Phase 00 governance preserved baseline detector stability and ensured publication-grade evaluation reproducibility.
+
+\section{Limitations, Threats to Validity, and Scope Boundaries}\label{sec:limitations}
+
+To ensure scientific integrity and define the exact boundary of our empirical findings, this section transparently details the scientific, statistical, architectural, and experimental limitations of HomeNet-AiSS. Table~\ref{tab:governance_scope} summarizes the formal disposition and boundaries of each research question.
+
+\begin{table}[htbp]
+\caption{Summary of research questions, governing hypotheses, evidence status, experimental boundaries, and formal scope deferrals.}\label{tab:governance_scope}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
+\toprule
+RQ & Hypothesis & Gate Status & Empirical Outcome & Governing Scope Boundary \\
+\midrule
+RQ1 & $H_1$ & CLOSED & NOT\_SUPPORTED & N-BaIoT benchmark; x86 CPU single-thread timing \\
+RQ2 & $H_2$ & CLOSED & SUPPORTED & Controlled contexts ($w=0.5$); uncalibrated consensus \\
+RQ3 & $H_3, H_4$ & DEFERRED & DEFERRED\_PHASE00 & Online adaptation and dynamic honeypots deferred \\
+RQ4 & $H_5$ & CLOSED & DESCRIPTIVE\_ONLY & x86 synthetic decision core; excludes live capture/actuation \\
+Portability & --- & CLOSED & VERIFIED & ARM64 Linux userspace bit-exact on tested fixture \\
+Jetson Bench & --- & DEFERRED & DEFERRED\_HARDWARE & Physical Jetson hardware unavailable \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Threats to Construct and Dataset Validity}\label{subsec:dataset_limitations}
+
+\begin{enumerate}
+    \item \textbf{Dataset Age and Threat Diversity:} The evaluation relies on the N-BaIoT (2018) benchmark. While standard in IoT anomaly detection literature, it encompasses traffic from nine commercial device classes and two botnet families (Mirai and BASHLITE). It does not reflect contemporary zero-day exploit payloads, industrial IoT protocols, or evasive adversarial attacks.
+    \item \textbf{Per-Device Specialization:} Models and standardization scalers are trained independently per device class. Our findings do not support claims of zero-shot transferability across distinct unprofiled hardware models without retraining.
+    \item \textbf{Partitioning Semantics:} Benign traffic is partitioned into source-order contiguous subsets. Because the raw benchmark CSV files do not provide verified per-record timestamps, we do not claim strict temporal sequence modeling.
+    \item \textbf{Synthesized Environmental Context:} The vulnerability ($V$) and device criticality ($D$) parameters are controlled experimental constructs designed to evaluate policy logic across extreme risk regimes ($\text{CTX\_LOW}$ vs. $\text{CTX\_HIGH}$, weighted equally at $0.5$). They do not represent an empirical census of residential IoT vulnerability distributions.
+    \item \textbf{Uncalibrated Consensus Construct:} The detector consensus signal $C = \mathbb{I}(\hat{y}_{\text{IF}} = \hat{y}_{\text{AE}})$ is an uncalibrated discrete agreement indicator. It must not be interpreted as a calibrated posterior confidence metric.
+\end{enumerate}
+
+\subsection{Threats to Statistical and Inferential Validity}\label{subsec:statistical_limitations}
+
+\begin{enumerate}
+    \item \textbf{Attack Containment Invariance ($\Delta\text{ACR} = 0$):} The observed sample equality in attack containment between $P_1$ and $P_2$ across the 80 evaluated attack strata reflects empirical performance on the benchmark. It does not constitute a mathematical proof of statistical equivalence or universal non-inferiority on unseen attack distributions.
+    \item \textbf{Inferential Scope of RQ1:} RQ1 findings represent descriptive multi-objective comparisons across the 9 evaluated devices. Attack bootstrap resampling quantifies stratum-level variability across the 80 source files rather than within-capture micro-stochasticity.
+    \item \textbf{Combined Severity Undefined:} Action severity score differences ($\Delta\text{ACS}$) are reported separately for benign and attack populations; aggregate combined scores are undefined because benign and attack evaluations are governed by distinct partition protocols.
+\end{enumerate}
+
+\subsection{Threats to System and Execution Validity}\label{subsec:systems_limitations}
+
+\begin{enumerate}
+    \item \textbf{Host-Specific Benchmarking:} Timing, throughput, and memory measurements for RQ1 and RQ4 were conducted on an x86\_64 CPU host (AMD Ryzen 5 5600H) under single-worker execution. Performance will differ on heterogeneous embedded microarchitectures.
+    \item \textbf{Portability versus Hardware Benchmarking:} ARM64 verification establishes userspace numerical portability on a governed $100 \times 115$ validation fixture. It does not establish physical execution performance on embedded NVIDIA Jetson platforms, which remains formally deferred due to hardware unavailability (\texttt{DEFERRED\_HARDWARE\_UNAVAILABLE}).
+    \item \textbf{Decision Core Boundary:} The S4 systems benchmark evaluates the integrated preprocessing, inference, consensus, and policy decision core under synthetic queue replay. It intentionally excludes physical packet capture, live 115-feature extraction, database transactions, and network switch actuation.
+    \item \textbf{Synthetic Input Drop vs. Network Packet Loss:} The $\text{DROP\_NEW}$ metric reflects queue buffer overflow within the Python decision core under severe synthetic overload; it does not correspond to physical Ethernet or Wi-Fi packet drop.
+    \item \textbf{Live Feature Extraction Parity:} While mathematical primitive parity for clean-room stream statistics has been verified in software, end-to-end live packet ingestion and feature transformation remain an active engineering boundary.
+\end{enumerate}
+
+\subsection{Formally Deferred Research Scope}\label{subsec:deferred_scope}
+
+To maintain rigorous scientific focus and prevent premature overclaims, several proposed extensions were formally deferred under Phase 00 project governance:
+\begin{itemize}
+    \item \textbf{Online Adaptation and Dynamic Deception (RQ3):} Online model retraining, threshold self-adaptation, and dynamic honeypot interaction were deferred to protect baseline detector stability and avoid non-stationary confounding factors. No empirical adaptation results are claimed.
+    \item \textbf{Production Infrastructure:} Automated 802.1Q VLAN trunk reconfiguration, enterprise SIEM integrations, and commercial cloud dashboards are classified as future engineering milestones outside the evaluated academic contribution.
+\end{itemize}
+
+\section{Conclusion and Future Directions}\label{sec:conclusion}
+
+This paper presented an empirical, edge-oriented evaluation of HomeNet-AiSS, investigating lightweight per-device anomaly detection, multi-detector consensus gating, and contextual intrusion mitigation for residential IoT networks. Through a strictly governed, leakage-controlled evaluation across nine commercial IoT device classes from the N-BaIoT benchmark and a single-worker systems characterization on an x86\_64 host, we established several concrete empirical findings.
+
+First, evaluating detector families at a pre-registered operating quantile threshold ($q = 0.01$) revealed that simple logical OR ensemble fusion between Isolation Forests and Autoencoders was strictly Pareto-dominated by standalone Autoencoders. Standalone Autoencoders achieved the strongest balance between detection recall and false alarms ($\text{Macro-F1} = 0.816423 \pm 0.010233$, $\text{Macro-FPR} = 0.0097$). Combining detectors via logical OR matched the Autoencoder's detection recall but increased false alarms to $\text{Macro-FPR} = 0.0162$, failing to improve primary Macro-F1.
+
+Second, incorporating discrete inter-model agreement ($C \in \{0, 1\}$) as an uncalibrated reliability proxy within a matched contextual response policy ($P_2$) produced a statistically supported reduction in unnecessary containment on benign traffic ($\Delta\text{UCR} = -0.00322 \pm 0.00004$, per-seed matched-null $p \approx 0.00050$). Under the governed 80 attack strata, no difference in attack containment rate was observed ($\Delta\text{ACR} = 0.00000$), demonstrating that model disagreement can structurally demote response severity on benign false alarms under the evaluated scenario conditions.
+
+Third, benchmarking the decision pipeline under synthetic replay workloads characterized the single-worker systems operating envelope. The empirical saturation transition was bracketed between the tested 50 and 60 records/s load points, reaching a descriptive completion plateau of 57–58 records/s. Decomposing response latency confirmed that per-sample service execution remained stable ($\approx 17\text{ ms}$), whereas queue buffer accumulation under overload became the dominant delay component.
+
+\subsection{Future Directions}\label{subsec:future_directions}
+
+Several operational and architectural avenues remain open for future investigation:
+\begin{enumerate}
+    \item \textbf{End-to-End Live Ingestion and Routing:} Resolving upstream feature extraction ambiguities to validate full packet-to-115-vector transformation and closed-loop detector inference on live gateway traffic.
+    \item \textbf{Physical Embedded Platform Benchmarking:} Deploying the integrated decision pipeline on constrained ARM and NVIDIA Jetson edge platforms to evaluate physical thermal, cache, and hardware-accelerated inference profiles.
+    \item \textbf{Safe Live Actuation and Network Enforcement:} Implementing and stress-testing dynamic firewall filtering rules and socket throttling in real-time gateway kernels.
+    \item \textbf{Controlled Online Adaptation and Deception:} Developing safe, drift-aware model updating protocols that guard against catastrophic forgetting and adversarial poisoning, alongside evaluating dynamic honeypot interactions.
+    \item \textbf{Broader Environmental and Protocol Validation:} Extending contextual consensus evaluation across multi-vendor IoT deployments and diverse communication protocols (e.g., Zigbee, Z-Wave, BLE).
+\end{enumerate}
+
+
+\bibliography{sn-bibliography}
+
+\end{document}
