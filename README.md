@@ -147,26 +147,15 @@ Contracts: [M6 API matrix](docs/capstone/m6/M6_API_CONTRACT_MATRIX.md), [offline
 
 A security tool that can reconfigure a network is itself a risk. HomeNet-AiSS is built so that **a detector can propose, but cannot act**.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<img src="docs/assets/diagrams/fig-trust.png" alt="Three trust zones. Decision zone with no kernel effect: policy proposal, typed action request, and a simulated receipt by default. Authorisation boundary: the request is checked against the reviewed approval, action ID, owner, watchdog, worker, expiry and namespace; any failure rejects it and nothing is applied. Enforcement zone, disposable namespaces only: the worker applies one owned object; on TTL expiry or controller death it removes it and verifies absence.">
-
-</td>
-<td width="50%" valign="top">
+<p align="center">
+  <img src="docs/assets/diagrams/fig-trust.png" alt="Three trust zones. Decision zone with no kernel effect: policy proposal, typed action request, and a simulated receipt by default. Authorisation boundary: the request is checked against the reviewed approval, action ID, owner, watchdog, worker, expiry and namespace; any failure rejects it and nothing is applied. Enforcement zone, disposable namespaces only: the worker applies one owned object; on TTL expiry or controller death it removes it and verifies absence." width="560">
+</p>
 
 **1. Decision zone: no kernel effect.** Policy output is a typed action request. By default it ends in a `SIMULATED_OFFLINE` receipt.
 
 **2. Authorisation boundary.** A real action needs a reviewed approval bound to *this* action: exact owner, ID, TTL, namespace and watchdog. Any failed check rejects it, and nothing is applied.
 
-**3. Enforcement zone: disposable namespaces only.** The worker applies one owned object. If the TTL expires or the controller dies, an independent watchdog removes it, then verifies absence by comparing host state.
-
-The host firewall, routes, DNS and physical NICs are never modified.
-
-</td>
-</tr>
-</table>
+**3. Enforcement zone: disposable namespaces only.** The worker applies one owned object. If the TTL expires or the controller dies, an independent watchdog removes it, then verifies absence by comparing host state. The host firewall, routes, DNS and physical NICs are never modified.
 
 Every action moves through an explicit lifecycle, and every claim in the project traces back to sealed evidence:
 
@@ -273,16 +262,13 @@ Worker service time stayed near 16.9–17.6 ms (median) while queue waiting domi
 
 Bounded, authorised experiments in the disposable-namespace laboratory. These are different populations and measurement boundaries, so do not combine their rates or latencies.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/diagrams/fig-m5-l1.png" alt="Live ingestion latency by offered ICMP interval (200, 50 and 10 ms): detector p50 about 13.5 ms and end-to-end p50 about 26 ms, 25 of 25 packets delivered and persisted per interval, zero application drops and zero kernel drops.">
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/diagrams/fig-m5-throughput.png" alt="Throughput of the rootless pipeline at 100, 500 and 1,000 packets: complete non-adaptive 1,262, 5,056 and 8,244 per second; inference, policy and simulated receipt 1,605, 6,038 and 9,431 per second. Every packet accepted, zero queue or overflow drops.">
-</td>
-</tr>
-</table>
+<p align="center">
+  <img src="docs/assets/diagrams/fig-m5-l1.png" alt="Live ingestion latency by offered ICMP interval (200, 50 and 10 ms): detector p50 about 13.5 ms and end-to-end p50 about 26 ms, 25 of 25 packets delivered and persisted per interval, zero application drops and zero kernel drops." width="620">
+</p>
+
+<p align="center">
+  <img src="docs/assets/diagrams/fig-m5-throughput.png" alt="Throughput of the rootless pipeline at 100, 500 and 1,000 packets: complete non-adaptive 1,262, 5,056 and 8,244 per second; inference, policy and simulated receipt 1,605, 6,038 and 9,431 per second. Every packet accepted, zero queue or overflow drops." width="620">
+</p>
 
 | Experiment | Outcome | Qualification |
 |---|---|---|
