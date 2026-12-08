@@ -2,7 +2,7 @@
 
 **Audit baseline:** `main` at `905657a69059aff585d85bb278e755f738d25139`; documentation refresh PR #24 subsequently merged, current `main` is `c9d4a710420f15b4fbc36b08aee7c9f156713f28`  
 **Release merged:** PR #23 — M6 final dashboard release audit and hardening  
-**Repository:** `OWNER/homenet-aiss`  
+**Repository:** `speghetimafia/homenet-aiss-capstone`  
 **Audit type:** GitHub repository, architecture, control-documentation, evidence-index and workflow-state audit
 
 > **Scope limitation:** This audit inspected the live GitHub tree, repository metadata, branches, pull requests, issues, README, GSD/control documents, M0–M6 acceptance records, API contracts and report handoff. It did not clone the repository, execute Python/JavaScript tests, inspect the operator's current host, or independently re-hash external evidence directories. Test results below are attributed to committed acceptance records, not represented as newly executed by this audit.

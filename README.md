@@ -337,8 +337,8 @@ Source: [RQ4 accepted analysis](research/results/rq4/analysis/attempt_004-analys
 - Trusted model artifacts (deliberately **not** committed to Git) for frozen offline inference or operational model execution.
 
 ```bash
-git clone https://github.com/OWNER/homenet-aiss.git
-cd homenet-aiss
+git clone https://github.com/speghetimafia/homenet-aiss-capstone.git
+cd homenet-aiss-capstone
 
 python3 -m venv .venv
 source .venv/bin/activate

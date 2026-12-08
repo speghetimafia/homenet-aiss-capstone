@@ -2,7 +2,7 @@
 
 **Workstream:** `DEMO-PHYSICAL-20261205-001`  
 **Checkpoint:** 2026-12-05  
-**Control repository:** `OWNER/homenet-aiss`  
+**Control repository:** `speghetimafia/homenet-aiss-capstone`  
 **Baseline branch / commit:** `main` / `6c4bc58169a05ec8506f009f7c0b85934b77aa2d`  
 **Status:** `D2_AP_BROADCAST_VERIFIED_CLIENT_ASSOCIATION_PENDING`  
 **Execution status:** `AP_STARTED`  
